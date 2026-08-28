@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS Learning Hub — Start from Zero</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">🎓 CS Learning Hub</div>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="programming.html">Programming</a>
+      <a href="web.html">Web Dev</a>
+      <a href="data.html">Data & Algorithms</a>
+      <a href="ai.html">AI & ML</a>
+      <a href="resources.html">Resources</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>Learn Computer Science <span class="gradient-text">From Scratch</span></h1>
+    <p class="subtitle">No prior experience needed. Step-by-step paths from absolute beginner to building real projects.</p>
+    <div class="hero-stats" id="heroStats">
+      <div class="stat"><span id="completedModules">0</span><small>Modules Completed</small></div>
+      <div class="stat"><span id="totalLessons">0</span><small>Lessons Available</small></div>
+      <div class="stat"><span id="hoursContent">0</span><small>Hours of Content</small></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="learning-paths">
+      <h2>🗺️ Choose Your Path</h2>
+      <div class="path-grid">
+        <a href="programming.html" class="path-card" data-path="programming">
+          <div class="path-icon">💻</div>
+          <h3>Programming Fundamentals</h3>
+          <p>Learn to code with Python. Variables, loops, functions, and problem-solving.</p>
+          <div class="progress-bar"><div class="progress" id="prog-programming"></div></div>
+          <span class="path-meta">12 lessons · Beginner</span>
+        </a>
+
+        <a href="web.html" class="path-card" data-path="web">
+          <div class="path-icon">🌐</div>
+          <h3>Web Development</h3>
+          <p>Build websites with HTML, CSS, and JavaScript. From static pages to interactive apps.</p>
+          <div class="progress-bar"><div class="progress" id="prog-web"></div></div>
+          <span class="path-meta">10 lessons · Beginner</span>
+        </a>
+
+        <a href="data.html" class="path-card" data-path="data">
+          <div class="path-icon">📊</div>
+          <h3>Data Structures & Algorithms</h3>
+          <p>Understand how data is organized and how to solve problems efficiently.</p>
+          <div class="progress-bar"><div class="progress" id="prog-data"></div></div>
+          <span class="path-meta">8 lessons · Intermediate</span>
+        </a>
+
+        <a href="ai.html" class="path-card" data-path="ai">
+          <div class="path-icon">🤖</div>
+          <h3>AI & Machine Learning</h3>
+          <p>What is AI? How do machines learn? Build your first neural network.</p>
+          <div class="progress-bar"><div class="progress" id="prog-ai"></div></div>
+          <span class="path-meta">8 lessons · Intermediate</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="getting-started">
+      <h2>🚀 New Here? Start With This</h2>
+      <div class="start-cards">
+        <div class="start-card">
+          <div class="step-num">1</div>
+          <h3>What is Computer Science?</h3>
+          <p>CS isn't just programming — it's about problem-solving with computers. Learn the big picture first.</p>
+          <button class="btn-mark" onclick="markDone('cs-intro')" id="btn-cs-intro">✓ Mark as Read</button>
+        </div>
+        <div class="start-card">
+          <div class="step-num">2</div>
+          <h3>How Computers Work</h3>
+          <p>Bits, bytes, memory, CPUs — understand the machine before you command it.</p>
+          <button class="btn-mark" onclick="markDone('how-computers-work')" id="btn-how-computers-work">✓ Mark as Read</button>
+        </div>
+        <div class="start-card">
+          <div class="step-num">3</div>
+          <h3>Setting Up Your Environment</h3>
+          <p>Install Python, a code editor (VS Code), and run your first program.</p>
+          <button class="btn-mark" onclick="markDone('setup-env')" id="btn-setup-env">✓ Mark as Read</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="roadmap">
+      <h2>📅 Suggested Roadmap</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h4>Week 1–2: Foundations</h4>
+            <p>Read "What is CS?", set up environment, learn Python basics (variables, types, input/output).</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h4>Week 3–4: Programming Logic</h4>
+            <p>If/else statements, loops, functions. Build a calculator and a number guessing game.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h4>Week 5–6: Web Basics</h4>
+            <p>HTML structure, CSS styling, JavaScript interactivity. Build your first portfolio page.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h4>Week 7–8: Data & Algorithms</h4>
+            <p>Arrays, lists, searching, sorting. Understand why some solutions are faster than others.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h4>Week 9–10: Introduction to AI</h4>
+            <p>What is machine learning? Types of AI. Build a simple image classifier with Python.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h4>Week 11+: Build Projects</h4>
+            <p>Apply everything. Pick a project: a web app, a data analysis tool, or an AI experiment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made for Yuen Hui · No experience required · Just start.</p>
+  </footer>
+
+  <script src="progress.js"></script>
+</body>
+</html>

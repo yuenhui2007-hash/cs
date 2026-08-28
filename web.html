@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Development — CS Learning Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">🎓 CS Learning Hub</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="programming.html">Programming</a>
+      <a href="web.html" class="active">Web Dev</a>
+      <a href="data.html">Data & Algorithms</a>
+      <a href="ai.html">AI & ML</a>
+      <a href="resources.html">Resources</a>
+    </div>
+  </nav>
+
+  <main class="lesson-container">
+    <div class="lesson-header">
+      <div class="breadcrumb">CS Learning Hub / Web Development</div>
+      <h1>🌐 Web Development</h1>
+      <p style="color: var(--text-muted);">Build websites with HTML, CSS, and JavaScript.</p>
+    </div>
+
+    <div class="lesson-content">
+      <h2>1. How the Web Works</h2>
+      <p>When you visit a website, your browser asks a server for files. The server sends back HTML (structure), CSS (style), and JavaScript (interactivity). Your browser reads these and renders the page.</p>
+
+      <div class="tip-box">
+        <strong>💡 Think of a house:</strong> HTML is the structure (walls, rooms), CSS is the paint and decoration, JavaScript is the electricity and appliances that do things.
+      </div>
+
+      <h2>2. HTML — Structure</h2>
+      <p>HTML uses "tags" to define elements. Every webpage starts with this skeleton:</p>
+
+      <div class="code-block">
+<pre><span class="comment">&lt;!DOCTYPE html&gt;</span>
+&lt;<span class="keyword">html</span>&gt;
+&lt;<span class="keyword">head</span>&gt;
+    &lt;<span class="keyword">title</span>&gt;My First Page&lt;/<span class="keyword">title</span>&gt;
+&lt;/<span class="keyword">head</span>&gt;
+&lt;<span class="keyword">body</span>&gt;
+    &lt;<span class="keyword">h1</span>&gt;Hello, World!&lt;/<span class="keyword">h1</span>&gt;
+    &lt;<span class="keyword">p</span>&gt;This is my first webpage.&lt;/<span class="keyword">p</span>&gt;
+&lt;/<span class="keyword">body</span>&gt;
+&lt;/<span class="keyword">html</span>&gt;</pre>
+      </div>
+
+      <p>Common HTML tags:</p>
+      <ul>
+        <li><code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code> — Headings (big to small)</li>
+        <li><code>&lt;p&gt;</code> — Paragraph</li>
+        <li><code>&lt;a href="..."&gt;</code> — Link</li>
+        <li><code>&lt;img src="..."&gt;</code> — Image</li>
+        <li><code>&lt;div&gt;</code> — Container/section</li>
+        <li><code>&lt;ul&gt;</code> and <code>&lt;li&gt;</code> — Bullet lists</li>
+      </ul>
+
+      <h2>3. CSS — Style</h2>
+      <p>CSS changes how HTML looks. You can write it inside a <code>&lt;style&gt;</code> tag or a separate <code>.css</code> file:</p>
+
+      <div class="code-block">
+<pre><span class="comment">/* Make all paragraphs blue and centered */</span>
+<span class="keyword">p</span> {
+    <span class="function">color</span>: blue;
+    <span class="function">text-align</span>: center;
+    <span class="function">font-size</span>: <span class="number">18px</span>;
+}
+
+<span class="comment">/* Style a class */</span>
+.<span class="function">highlight</span> {
+    <span class="function">background-color</span>: yellow;
+    <span class="function">padding</span>: <span class="number">10px</span>;
+}</pre>
+      </div>
+
+      <p>Use CSS in HTML like this:</p>
+      <div class="code-block">
+<pre>&lt;<span class="keyword">p</span> <span class="function">class</span>="highlight"&gt;This text is highlighted!&lt;/<span class="keyword">p</span>&gt;</pre>
+      </div>
+
+      <h2>4. JavaScript — Interactivity</h2>
+      <p>JavaScript makes your page respond to user actions:</p>
+
+      <div class="code-block">
+<pre><span class="comment">&lt;!-- In your HTML --&gt;</span>
+&lt;<span class="keyword">button</span> <span class="function">onclick</span>="sayHello()"&gt;Click me!&lt;/<span class="keyword">button</span>&gt;
+&lt;<span class="keyword">p</span> <span class="function">id</span>="message"&gt;&lt;/<span class="keyword">p</span>&gt;
+
+&lt;<span class="keyword">script</span>&gt;
+<span class="keyword">function</span> <span class="function">sayHello</span>() {
+    <span class="function">document</span>.getElementById(<span class="string">"message"</span>).innerText = <span class="string">"Hello! 👋"</span>;
+}
+&lt;/<span class="keyword">script</span>&gt;</pre>
+      </div>
+
+      <h2>5. Your First Real Page</h2>
+      <p>Create a file called <code>portfolio.html</code>:</p>
+
+      <div class="code-block">
+<pre><span class="comment">&lt;!DOCTYPE html&gt;</span>
+&lt;<span class="keyword">html</span>&gt;
+&lt;<span class="keyword">head</span>&gt;
+    &lt;<span class="keyword">title</span>&gt;Yuen Hui - Portfolio&lt;/<span class="keyword">title</span>&gt;
+    &lt;<span class="keyword">style</span>&gt;
+        <span class="keyword">body</span> {
+            <span class="function">font-family</span>: Arial, sans-serif;
+            <span class="function">max-width</span>: <span class="number">600px</span>;
+            <span class="function">margin</span>: <span class="number">0</span> auto;
+            <span class="function">padding</span>: <span class="number">20px</span>;
+        }
+        <span class="keyword">h1</span> { <span class="function">color</span>: #333; }
+        <span class="function">.card</span> {
+            <span class="function">border</span>: <span class="number">1px</span> solid #ddd;
+            <span class="function">padding</span>: <span class="number">15px</span>;
+            <span class="function">margin</span>: <span class="number">10px</span> <span class="number">0</span>;
+            <span class="function">border-radius</span>: <span class="number">8px</span>;
+        }
+    &lt;/<span class="keyword">style</span>&gt;
+&lt;/<span class="keyword">head</span>&gt;
+&lt;<span class="keyword">body</span>&gt;
+    &lt;<span class="keyword">h1</span>&gt;Yuen Hui&lt;/<span class="keyword">h1</span>&gt;
+    &lt;<span class="keyword">p</span>&gt;Monash University · Actuarial Studies&lt;/<span class="keyword">p</span>&gt;
+
+    &lt;<span class="keyword">div</span> <span class="function">class</span>="card"&gt;
+        &lt;<span class="keyword">h3</span>&gt;Subjects&lt;/<span class="keyword">h3</span>&gt;
+        &lt;<span class="keyword">ul</span>&gt;
+            &lt;<span class="keyword">li</span>&gt;ETC2430 - Actuarial cash flow modelling&lt;/<span class="keyword">li</span>&gt;
+            &lt;<span class="keyword">li</span>&gt;ETC2440 - Mathematics for economics&lt;/<span class="keyword">li</span>&gt;
+        &lt;/<span class="keyword">ul</span>&gt;
+    &lt;/<span class="keyword">div</span>&gt;
+&lt;/<span class="keyword">body</span>&gt;
+&lt;/<span class="keyword">html</span>&gt;</pre>
+      </div>
+
+      <h2>6. Responsive Design</h2>
+      <p>Your site should look good on phones too. Use this in your CSS:</p>
+
+      <div class="code-block">
+<pre><span class="comment">/* Mobile-first: default styles for small screens */</span>
+<span class="keyword">body</span> { <span class="function">padding</span>: <span class="number">10px</span>; }
+
+<span class="comment">/* Bigger screens */</span>
+<span class="keyword">@media</span> (min-width: <span class="number">768px</span>) {
+    <span class="keyword">body</span> { <span class="function">padding</span>: <span class="number">40px</span>; }
+}</pre>
+      </div>
+
+      <h2>✅ Lesson Checklist</h2>
+      <ul class="check-list">
+        <li><input type="checkbox" data-id="web-html"> I understand basic HTML tags</li>
+        <li><input type="checkbox" data-id="web-css"> I can style elements with CSS</li>
+        <li><input type="checkbox" data-id="web-layout"> I can build a simple layout</li>
+        <li><input type="checkbox" data-id="web-js"> I can add basic JavaScript</li>
+        <li><input type="checkbox" data-id="web-project"> I built a portfolio page</li>
+      </ul>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="programming.html">← Programming</a>
+      <a href="data.html">Next: Data & Algorithms →</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>Made for Yuen Hui · Build things that work.</p>
+  </footer>
+
+  <script src="progress.js"></script>
+</body>
+</html>

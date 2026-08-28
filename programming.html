@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programming Fundamentals — CS Learning Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">🎓 CS Learning Hub</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="programming.html" class="active">Programming</a>
+      <a href="web.html">Web Dev</a>
+      <a href="data.html">Data & Algorithms</a>
+      <a href="ai.html">AI & ML</a>
+      <a href="resources.html">Resources</a>
+    </div>
+  </nav>
+
+  <main class="lesson-container">
+    <div class="lesson-header">
+      <div class="breadcrumb">CS Learning Hub / Programming Fundamentals</div>
+      <h1>💻 Programming Fundamentals</h1>
+      <p style="color: var(--text-muted);">Learn Python from scratch. No prior coding experience needed.</p>
+    </div>
+
+    <div class="lesson-content">
+      <h2>1. What is Programming?</h2>
+      <p>Programming is giving instructions to a computer. Think of it like writing a recipe — the computer follows each step exactly. Python is a great first language because it reads almost like English.</p>
+
+      <div class="tip-box">
+        <strong>💡 Why Python?</strong> It's beginner-friendly, used everywhere (AI, web, data science), and has a huge community. If you get stuck, someone has already asked your question online.
+      </div>
+
+      <h2>2. Your First Program</h2>
+      <p>The classic first program prints "Hello, World!" to the screen. In Python, it's beautifully simple:</p>
+
+      <div class="code-block">
+<pre><span class="comment"># This is a comment — Python ignores it</span>
+<span class="function">print</span>(<span class="string">"Hello, World!"</span>)</pre>
+      </div>
+
+      <p>Run this in a Python environment (we'll set that up below) and you'll see <code>Hello, World!</code> appear.</p>
+
+      <h2>3. Setting Up Python</h2>
+      <ol>
+        <li><strong>Install Python:</strong> Go to <a href="https://python.org" target="_blank">python.org</a> and download the latest version. During installation, check "Add Python to PATH."</li>
+        <li><strong>Install VS Code:</strong> Download from <a href="https://code.visualstudio.com" target="_blank">code.visualstudio.com</a>. It's a free code editor.</li>
+        <li><strong>Install the Python extension</strong> in VS Code (search "Python" in the Extensions tab).</li>
+        <li><strong>Test it:</strong> Create a file called <code>hello.py</code>, type <code>print("Hello")</code>, and press the play button in VS Code.</li>
+      </ol>
+
+      <div class="warning-box">
+        <strong>⚠️ Common Mistake:</strong> If you see "python is not recognized," you forgot to check "Add to PATH" during installation. Reinstall Python and check that box.
+      </div>
+
+      <h2>4. Variables — Storing Data</h2>
+      <p>A variable is like a labeled box. You put a value in it, and you can use the label later:</p>
+
+      <div class="code-block">
+<pre>name = <span class="string">"Yuen Hui"</span>      <span class="comment"># Text (string)</span>
+age = <span class="number">19</span>             <span class="comment"># Whole number (integer)</span>
+height = <span class="number">1.75</span>        <span class="comment"># Decimal number (float)</span>
+is_student = <span class="keyword">True</span>    <span class="comment"># True or False (boolean)</span>
+
+<span class="function">print</span>(name)
+<span class="function">print</span>(age + <span class="number">1</span>)        <span class="comment"># You can do math!</span></pre>
+      </div>
+
+      <h2>5. Getting User Input</h2>
+      <p>Programs become interactive when they ask the user for information:</p>
+
+      <div class="code-block">
+<pre>name = <span class="function">input</span>(<span class="string">"What's your name? "</span>)
+<span class="function">print</span>(<span class="string">"Hello, "</span> + name + <span class="string">"!"</span>)
+
+<span class="comment"># For numbers, you need to convert:</span>
+age = <span class="function">int</span>(<span class="function">input</span>(<span class="string">"How old are you? "</span>))
+<span class="function">print</span>(<span class="string">"Next year you'll be"</span>, age + <span class="number">1</span>)</pre>
+      </div>
+
+      <h2>6. Making Decisions (If/Else)</h2>
+      <p>Your program can make choices based on conditions:</p>
+
+      <div class="code-block">
+<pre>score = <span class="number">85</span>
+
+<span class="keyword">if</span> score >= <span class="number">90</span>:
+    <span class="function">print</span>(<span class="string">"HD! 🎉"</span>)
+<span class="keyword">elif</span> score >= <span class="number">80</span>:
+    <span class="function">print</span>(<span class="string">"Distinction"</span>)
+<span class="keyword">elif</span> score >= <span class="number">70</span>:
+    <span class="function">print</span>(<span class="string">"Credit"</span>)
+<span class="keyword">else</span>:
+    <span class="function">print</span>(<span class="string">"Keep studying! 📚"</span>)</pre>
+      </div>
+
+      <div class="tip-box">
+        <strong>💡 Indentation Matters!</strong> In Python, spaces at the beginning of a line have meaning. Always use 4 spaces (or press Tab in VS Code). This is Python's way of grouping code.
+      </div>
+
+      <h2>7. Repeating Things (Loops)</h2>
+      <p>Loops let you repeat code without copying and pasting:</p>
+
+      <div class="code-block">
+<pre><span class="comment"># Print numbers 1 to 5</span>
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">1</span>, <span class="number">6</span>):
+    <span class="function">print</span>(i)
+
+<span class="comment"># Do something 3 times</span>
+<span class="keyword">for</span> _ <span class="keyword">in</span> <span class="function">range</span>(<span class="number">3</span>):
+    <span class="function">print</span>(<span class="string">"Study!"</span>)</pre>
+      </div>
+
+      <h2>8. Functions — Reusable Code</h2>
+      <p>A function is a named block of code you can run whenever you need it:</p>
+
+      <div class="code-block">
+<pre><span class="keyword">def</span> <span class="function">greet</span>(name):
+    <span class="keyword">return</span> <span class="string">"Hello, "</span> + name + <span class="string">"!"</span>
+
+<span class="function">print</span>(greet(<span class="string">"Yuen Hui"</span>))
+<span class="function">print</span>(greet(<span class="string">"Monash"</span>))
+
+<span class="comment"># A function with math</span>
+<span class="keyword">def</span> <span class="function">calculate_gpa</span>(grades):
+    <span class="keyword">return</span> <span class="function">sum</span>(grades) / <span class="function">len</span>(grades)
+
+<span class="function">print</span>(calculate_gpa([<span class="number">80</span>, <span class="number">85</span>, <span class="number">90</span>, <span class="number">78</span>]))</pre>
+      </div>
+
+      <h2>9. Lists — Collections of Items</h2>
+      <p>A list stores multiple values in one variable:</p>
+
+      <div class="code-block">
+<pre>subjects = [<span class="string">"ETC2430"</span>, <span class="string">"ETC2440"</span>, <span class="string">"ETC2560"</span>]
+<span class="function">print</span>(subjects[<span class="number">0</span>])      <span class="comment"># ETC2430 (first item)</span>
+<span class="function">print</span>(subjects[-<span class="number">1</span>])     <span class="comment"># ETC2560 (last item)</span>
+
+subjects.append(<span class="string">"ETC2520"</span>)  <span class="comment"># Add item</span>
+subjects.remove(<span class="string">"ETC2440"</span>)  <span class="comment"># Remove item</span>
+
+<span class="comment"># Loop through a list</span>
+<span class="keyword">for</span> subject <span class="keyword">in</span> subjects:
+    <span class="function">print</span>(<span class="string">"Studying: "</span> + subject)</pre>
+      </div>
+
+      <h2>10. Mini Project: Grade Calculator</h2>
+      <p>Put it all together! Build a program that calculates your average grade:</p>
+
+      <div class="code-block">
+<pre><span class="keyword">def</span> <span class="function">grade_calculator</span>():
+    grades = []
+    <span class="keyword">while True</span>:
+        score = <span class="function">input</span>(<span class="string">"Enter grade (or 'done'): "</span>)
+        <span class="keyword">if</span> score == <span class="string">"done"</span>:
+            <span class="keyword">break</span>
+        grades.append(<span class="function">int</span>(score))
+
+    <span class="keyword">if</span> <span class="function">len</span>(grades) == <span class="number">0</span>:
+        <span class="function">print</span>(<span class="string">"No grades entered."</span>)
+        <span class="keyword">return</span>
+
+    average = <span class="function">sum</span>(grades) / <span class="function">len</span>(grades)
+    <span class="function">print</span>(<span class="string">f"Average: {average:.1f}"</span>)
+
+    <span class="keyword">if</span> average >= <span class="number">80</span>:
+        <span class="function">print</span>(<span class="string">"Great job! 🎉"</span>)
+    <span class="keyword">else</span>:
+        <span class="function">print</span>(<span class="string">"Keep studying! 📚"</span>)
+
+grade_calculator()</pre>
+      </div>
+
+      <h2>✅ Lesson Checklist</h2>
+      <ul class="check-list">
+        <li><input type="checkbox" data-id="prog-variables"> I understand what a variable is</li>
+        <li><input type="checkbox" data-id="prog-input"> I can get input from the user</li>
+        <li><input type="checkbox" data-id="prog-conditionals"> I can use if/else statements</li>
+        <li><input type="checkbox" data-id="prog-loops"> I understand loops</li>
+        <li><input type="checkbox" data-id="prog-functions"> I can write and call functions</li>
+        <li><input type="checkbox" data-id="prog-lists"> I can create and use lists</li>
+        <li><input type="checkbox" data-id="prog-project"> I built the grade calculator</li>
+      </ul>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="index.html">← Back to Home</a>
+      <a href="web.html">Next: Web Development →</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>Made for Yuen Hui · Learn by doing.</p>
+  </footer>
+
+  <script src="progress.js"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI & Machine Learning — CS Learning Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">🎓 CS Learning Hub</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="programming.html">Programming</a>
+      <a href="web.html">Web Dev</a>
+      <a href="data.html">Data & Algorithms</a>
+      <a href="ai.html" class="active">AI & ML</a>
+      <a href="resources.html">Resources</a>
+    </div>
+  </nav>
+
+  <main class="lesson-container">
+    <div class="lesson-header">
+      <div class="breadcrumb">CS Learning Hub / AI & Machine Learning</div>
+      <h1>🤖 AI & Machine Learning</h1>
+      <p style="color: var(--text-muted);">What is AI? How do machines learn? Build your first model.</p>
+    </div>
+
+    <div class="lesson-content">
+      <h2>1. What is Artificial Intelligence?</h2>
+      <p>AI is when computers do tasks that normally require human intelligence — recognizing speech, understanding images, making predictions, or playing chess. But AI doesn't "think" like humans. It finds patterns in data and uses them to make decisions.</p>
+
+      <div class="tip-box">
+        <strong>💡 Key Insight:</strong> AI is not magic. It's statistics + computing power + lots of data. The "intelligence" comes from finding patterns humans might miss.
+      </div>
+
+      <h2>2. Types of AI</h2>
+      <ul>
+        <li><strong>Narrow AI (Weak AI):</strong> Does one specific task well. Examples: Siri, Netflix recommendations, spam filters. This is all we have today.</li>
+        <li><strong>General AI (Strong AI):</strong> Can do anything a human can. Doesn't exist yet — this is science fiction for now.</li>
+        <li><strong>Super AI:</strong> Smarter than all humans combined. Pure speculation.</li>
+      </ul>
+
+      <h2>3. Machine Learning vs Traditional Programming</h2>
+      <p><strong>Traditional programming:</strong> You write rules. Computer follows them.</p>
+      <p><strong>Machine learning:</strong> You give the computer examples. It figures out the rules itself.</p>
+
+      <div class="code-block">
+<pre><span class="comment"># Traditional: YOU write the rule</span>
+<span class="keyword">def</span> <span class="function">is_spam</span>(email):
+    <span class="keyword">if</span> <span class="string">"buy now"</span> <span class="keyword">in</span> email <span class="keyword">or</span> <span class="string">"free money"</span> <span class="keyword">in</span> email:
+        <span class="keyword">return</span> <span class="keyword">True</span>
+    <span class="keyword">return</span> <span class="keyword">False</span>
+
+<span class="comment"># Machine Learning: Computer learns the rule from 10,000 labeled emails</span>
+<span class="comment"># You just provide: (email_text, is_spam) pairs</span>
+<span class="comment"># Model learns: which words indicate spam</span></pre>
+      </div>
+
+      <h2>4. Types of Machine Learning</h2>
+
+      <h3>Supervised Learning — Learning from Labeled Examples</h3>
+      <p>You give the model input-output pairs. It learns to predict the output for new inputs.</p>
+      <ul>
+        <li><strong>Classification:</strong> Predict a category. Example: Is this email spam or not? Will this student pass or fail?</li>
+        <li><strong>Regression:</strong> Predict a number. Example: What will the stock price be? What grade will this student get?</li>
+      </ul>
+
+      <div class="code-block">
+<pre><span class="comment"># Example: Predicting house prices (regression)</span>
+<span class="comment"># Features (inputs): size, bedrooms, location score</span>
+<span class="comment"># Label (output): price</span>
+
+<span class="keyword">from</span> sklearn.linear_model <span class="keyword">import</span> LinearRegression
+
+<span class="comment"># X = features, y = prices</span>
+model = LinearRegression()
+model.fit(X, y)
+
+<span class="comment"># Predict price for a new house</span>
+predicted_price = model.predict([[<span class="number">1200</span>, <span class="number">3</span>, <span class="number">8</span>]])
+<span class="function">print</span>(<span class="string">f"Predicted price: ${predicted_price[0]:,.0f}"</span>)</pre>
+      </div>
+
+      <h3>Unsupervised Learning — Finding Hidden Patterns</h3>
+      <p>No labels provided. The model finds structure in the data on its own.</p>
+      <ul>
+        <li><strong>Clustering:</strong> Group similar items together. Example: Group customers by purchasing behavior.</li>
+        <li><strong>Dimensionality Reduction:</strong> Simplify complex data while keeping important information.</li>
+      </ul>
+
+      <h2>5. Neural Networks — The Brain Metaphor</h2>
+      <p>Neural networks are loosely inspired by how brains work. They consist of layers of "neurons" that process information:</p>
+
+      <ul>
+        <li><strong>Input layer:</strong> Receives raw data (e.g., pixel values of an image)</li>
+        <li><strong>Hidden layers:</strong> Transform the data, learning increasingly complex features</li>
+        <li><strong>Output layer:</strong> Produces the final prediction (e.g., "cat" or "dog")</li>
+      </ul>
+
+      <div class="code-block">
+<pre><span class="comment"># A simple neural network with Python (Keras/TensorFlow)</span>
+<span class="keyword">from</span> tensorflow.keras <span class="keyword">import</span> models, layers
+
+model = models.Sequential([
+    layers.Dense(<span class="number">64</span>, activation=<span class="string">"relu"</span>, input_shape=(<span class="number">784</span>,)),
+    layers.Dense(<span class="number">64</span>, activation=<span class="string">"relu"</span>),
+    layers.Dense(<span class="number">10</span>, activation=<span class="string">"softmax"</span>)  <span class="comment"># 10 output classes</span>
+])
+
+model.compile(optimizer=<span class="string">"adam"</span>,
+              loss=<span class="string">"categorical_crossentropy"</span>,
+              metrics=[<span class="string">"accuracy"</span>])
+
+model.fit(X_train, y_train, epochs=<span class="number">5</span>)</pre>
+      </div>
+
+      <div class="warning-box">
+        <strong>⚠️ Don't worry if this looks complex!</strong> The code above is just 10 lines, but understanding <em>why</em> it works takes time. Start with simple models (like linear regression) before diving into neural networks.
+      </div>
+
+      <h2>6. Your First ML Project: Predict Student Pass/Fail</h2>
+      <p>Build a simple classifier using study hours and past scores:</p>
+
+      <div class="code-block">
+<pre><span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">from</span> sklearn.model_selection <span class="keyword">import</span> train_test_split
+<span class="keyword">from</span> sklearn.linear_model <span class="keyword">import</span> LogisticRegression
+
+<span class="comment"># Sample data: study hours, past avg, result</span>
+data = {
+    <span class="string">"hours"</span>: [<span class="number">2</span>, <span class="number">3</span>, <span class="number">5</span>, <span class="number">8</span>, <span class="number">1</span>, <span class="number">6</span>, <span class="number">4</span>, <span class="number">7</span>],
+    <span class="string">"past_avg"</span>: [<span class="number">60</span>, <span class="number">65</span>, <span class="number">70</span>, <span class="number">85</span>, <span class="number">55</span>, <span class="number">75</span>, <span class="number">68</span>, <span class="number">80</span>],
+    <span class="string">"passed"</span>: [<span class="number">0</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">1</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">0</span>, <span class="number">1</span>]
+}
+
+df = pd.DataFrame(data)
+X = df[[<span class="string">"hours"</span>, <span class="string">"past_avg"</span>]]
+y = df[<span class="string">"passed"</span>]
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=<span class="number">0.25</span>)
+
+model = LogisticRegression()
+model.fit(X_train, y_train)
+
+<span class="comment"># Predict for a new student</span>
+new_student = [[<span class="number">5</span>, <span class="number">72</span>]]
+prediction = model.predict(new_student)
+<span class="function">print</span>(<span class="string">"Will pass:"</span>, <span class="string">"Yes"</span> <span class="keyword">if</span> prediction[<span class="number">0</span>] <span class="keyword">else</span> <span class="string">"No"</span>)</pre>
+      </div>
+
+      <h2>7. AI Ethics — Important to Know</h2>
+      <ul>
+        <li><strong>Bias:</strong> AI learns from data. If the data is biased, the AI will be too. Example: A hiring AI trained on mostly male resumes might discriminate against women.</li>
+        <li><strong>Privacy:</strong> AI often needs personal data. Where is it stored? Who can see it?</li>
+        <li><strong>Transparency:</strong> Should AI explain its decisions? If an AI denies your loan, shouldn't you know why?</li>
+        <li><strong>Job displacement:</strong> As AI improves, some jobs change or disappear. New jobs are created too, but transitions can be hard.</li>
+      </ul>
+
+      <div class="tip-box">
+        <strong>💡 As an actuarial student:</strong> AI is transforming insurance (automated claims, risk prediction, fraud detection). Understanding both the math and the ethics will make you valuable.
+      </div>
+
+      <h2>✅ Lesson Checklist</h2>
+      <ul class="check-list">
+        <li><input type="checkbox" data-id="ai-what"> I can explain what AI is to a friend</li>
+        <li><input type="checkbox" data-id="ai-types"> I know the difference between supervised and unsupervised learning</li>
+        <li><input type="checkbox" data-id="ai-neural"> I understand what a neural network is at a high level</li>
+        <li><input type="checkbox" data-id="ai-ml-project"> I ran the student pass/fail example</li>
+        <li><input type="checkbox" data-id="ai-ethics"> I can name 2 ethical concerns about AI</li>
+      </ul>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="data.html">← Data & Algorithms</a>
+      <a href="resources.html">Next: Resources →</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>Made for Yuen Hui · Build responsibly.</p>
+  </footer>
+
+  <script src="progress.js"></script>
+</body>
+</html>

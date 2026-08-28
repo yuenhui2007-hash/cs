@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Structures & Algorithms — CS Learning Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">🎓 CS Learning Hub</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="programming.html">Programming</a>
+      <a href="web.html">Web Dev</a>
+      <a href="data.html" class="active">Data & Algorithms</a>
+      <a href="ai.html">AI & ML</a>
+      <a href="resources.html">Resources</a>
+    </div>
+  </nav>
+
+  <main class="lesson-container">
+    <div class="lesson-header">
+      <div class="breadcrumb">CS Learning Hub / Data Structures & Algorithms</div>
+      <h1>📊 Data Structures & Algorithms</h1>
+      <p style="color: var(--text-muted);">How to organize data and solve problems efficiently.</p>
+    </div>
+
+    <div class="lesson-content">
+      <h2>1. Why Does This Matter?</h2>
+      <p>Writing code that "works" is easy. Writing code that works <em>fast</em> and uses <em>less memory</em> is the skill that separates good programmers from great ones. This is especially important in actuarial work where you process large datasets.</p>
+
+      <div class="tip-box">
+        <strong>💡 Real-world example:</strong> Finding one name in a list of 1 million students. A naive approach checks every name (slow). A smart approach sorts first, then uses binary search (lightning fast).
+      </div>
+
+      <h2>2. Arrays and Lists</h2>
+      <p>An array stores items in a row. Accessing any item is instant if you know its position:</p>
+
+      <div class="code-block">
+<pre><span class="comment"># Python list (dynamic array)</span>
+scores = [<span class="number">85</span>, <span class="number">92</span>, <span class="number">78</span>, <span class="number">90</span>, <span class="number">88</span>]
+
+<span class="function">print</span>(scores[<span class="number">0</span>])      <span class="comment"># 85 — instant access!</span>
+scores.append(<span class="number">95</span>)    <span class="comment"># Add to end</span>
+
+<span class="comment"># Finding the maximum</span>
+max_score = scores[<span class="number">0</span>]
+<span class="keyword">for</span> s <span class="keyword">in</span> scores:
+    <span class="keyword">if</span> s > max_score:
+        max_score = s
+<span class="function">print</span>(max_score)       <span class="comment"># 95</span></pre>
+      </div>
+
+      <h2>3. Big O Notation — Measuring Speed</h2>
+      <p>Big O describes how runtime grows as data grows. Don't worry about the math — just know these:</p>
+
+      <table style="width:100%; border-collapse: collapse; margin: 1rem 0; color: var(--text-muted);">
+        <tr style="border-bottom: 1px solid var(--border);">
+          <th style="text-align:left; padding: 0.5rem;">Notation</th>
+          <th style="text-align:left; padding: 0.5rem;">Name</th>
+          <th style="text-align:left; padding: 0.5rem;">Meaning</th>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--border);">
+          <td style="padding: 0.5rem;"><code>O(1)</code></td>
+          <td style="padding: 0.5rem;">Constant</td>
+          <td style="padding: 0.5rem;">Same speed no matter the size</td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--border);">
+          <td style="padding: 0.5rem;"><code>O(log n)</code></td>
+          <td style="padding: 0.5rem;">Logarithmic</td>
+          <td style="padding: 0.5rem;">Doubling data barely slows it down</td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--border);">
+          <td style="padding: 0.5rem;"><code>O(n)</code></td>
+          <td style="padding: 0.5rem;">Linear</td>
+          <td style="padding: 0.5rem;">Twice the data = twice the time</td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--border);">
+          <td style="padding: 0.5rem;"><code>O(n²)</code></td>
+          <td style="padding: 0.5rem;">Quadratic</td>
+          <td style="padding: 0.5rem;">Twice the data = 4x the time (slow!)</td>
+        </tr>
+      </table>
+
+      <h2>4. Searching Algorithms</h2>
+
+      <h3>Linear Search — Check Everything</h3>
+      <div class="code-block">
+<pre><span class="keyword">def</span> <span class="function">linear_search</span>(items, target):
+    <span class="keyword">for</span> i, item <span class="keyword">in</span> <span class="function">enumerate</span>(items):
+        <span class="keyword">if</span> item == target:
+            <span class="keyword">return</span> i
+    <span class="keyword">return</span> -<span class="number">1</span>
+
+<span class="comment"># O(n) — may need to check every item</span></pre>
+      </div>
+
+      <h3>Binary Search — Divide and Conquer</h3>
+      <p>Only works on <strong>sorted</strong> data. Cut the search space in half each time:</p>
+      <div class="code-block">
+<pre><span class="keyword">def</span> <span class="function">binary_search</span>(items, target):
+    left, right = <span class="number">0</span>, <span class="function">len</span>(items) - <span class="number">1</span>
+    <span class="keyword">while</span> left <= right:
+        mid = (left + right) // <span class="number">2</span>
+        <span class="keyword">if</span> items[mid] == target:
+            <span class="keyword">return</span> mid
+        <span class="keyword">elif</span> items[mid] < target:
+            left = mid + <span class="number">1</span>
+        <span class="keyword">else</span>:
+            right = mid - <span class="number">1</span>
+    <span class="keyword">return</span> -<span class="number">1</span>
+
+<span class="comment"># O(log n) — incredibly fast on large datasets!</span></pre>
+      </div>
+
+      <div class="tip-box">
+        <strong>💡 The Trade-off:</strong> Binary search is faster, but requires sorted data. If you search once, linear is fine. If you search 1000 times, sorting first + binary search wins.
+      </div>
+
+      <h2>5. Sorting Algorithms</h2>
+
+      <h3>Bubble Sort — Simple but Slow</h3>
+      <div class="code-block">
+<pre><span class="keyword">def</span> <span class="function">bubble_sort</span>(items):
+    n = <span class="function">len</span>(items)
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(n):
+        <span class="keyword">for</span> j <span class="keyword">in</span> <span class="function">range</span>(<span class="number">0</span>, n - i - <span class="number">1</span>):
+            <span class="keyword">if</span> items[j] > items[j+<span class="number">1</span>]:
+                items[j], items[j+<span class="number">1</span>] = items[j+<span class="number">1</span>], items[j]
+    <span class="keyword">return</span> items
+
+<span class="comment"># O(n²) — fine for small lists, terrible for big ones</span></pre>
+      </div>
+
+      <h3>Python's Built-in Sort — Use This!</h3>
+      <div class="code-block">
+<pre>scores = [<span class="number">85</span>, <span class="number">92</span>, <span class="number">78</span>, <span class="number">90</span>]
+scores.sort()                <span class="comment"># Sorts in place</span>
+sorted_scores = <span class="function">sorted</span>(scores)  <span class="comment"># Returns new sorted list</span>
+
+<span class="comment"># O(n log n) — very efficient, written in C</span></pre>
+      </div>
+
+      <h2>6. Dictionaries (Hash Maps)</h2>
+      <p>Dictionaries store key-value pairs. Looking up a value by key is <code>O(1)</code> — instant:</p>
+
+      <div class="code-block">
+<pre><span class="comment"># Store student grades by subject</span>
+grades = {
+    <span class="string">"ETC2430"</span>: <span class="number">85</span>,
+    <span class="string">"ETC2440"</span>: <span class="number">92</span>,
+    <span class="string">"ETC2560"</span>: <span class="number">78</span>
+}
+
+<span class="function">print</span>(grades[<span class="string">"ETC2440"</span>])   <span class="comment"># 92 — instant lookup!</span>
+grades[<span class="string">"ETC2520"</span>] = <span class="number">88</span>     <span class="comment"># Add new entry</span>
+
+<span class="comment"># Check if subject exists</span>
+<span class="keyword">if</span> <span class="string">"ETC3420"</span> <span class="keyword">in</span> grades:
+    <span class="function">print</span>(<span class="string">"Grade recorded"</span>)</pre>
+      </div>
+
+      <h2>7. Recursion — Functions That Call Themselves</h2>
+      <p>Recursion breaks a problem into smaller versions of itself:</p>
+
+      <div class="code-block">
+<pre><span class="comment"># Factorial: 5! = 5 × 4 × 3 × 2 × 1 = 120</span>
+<span class="keyword">def</span> <span class="function">factorial</span>(n):
+    <span class="keyword">if</span> n <= <span class="number">1</span>:
+        <span class="keyword">return</span> <span class="number">1</span>
+    <span class="keyword">return</span> n * factorial(n - <span class="number">1</span>)
+
+<span class="function">print</span>(factorial(<span class="number">5</span>))  <span class="comment"># 120</span></pre>
+      </div>
+
+      <div class="warning-box">
+        <strong>⚠️ Every recursive function needs a "base case"</strong> (the stopping condition). Without it, the function calls itself forever and crashes.
+      </div>
+
+      <h2>✅ Lesson Checklist</h2>
+      <ul class="check-list">
+        <li><input type="checkbox" data-id="data-arrays"> I understand arrays and lists</li>
+        <li><input type="checkbox" data-id="data-big-o"> I know what Big O means</li>
+        <li><input type="checkbox" data-id="data-searching"> I can explain linear vs binary search</li>
+        <li><input type="checkbox" data-id="data-sorting"> I understand sorting trade-offs</li>
+        <li><input type="checkbox" data-id="data-dicts"> I can use dictionaries effectively</li>
+        <li><input type="checkbox" data-id="data-recursion"> I understand recursion basics</li>
+      </ul>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="web.html">← Web Development</a>
+      <a href="ai.html">Next: AI & ML →</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>Made for Yuen Hui · Think efficiently.</p>
+  </footer>
+
+  <script src="progress.js"></script>
+</body>
+</html>

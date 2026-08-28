@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Web Development — CS Learning Hub</title>
+  <title>Build Websites — CS Learning Hub</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -11,165 +11,318 @@
     <div class="nav-brand">🎓 CS Learning Hub</div>
     <div class="nav-links">
       <a href="index.html">Home</a>
-      <a href="programming.html">Programming</a>
-      <a href="web.html" class="active">Web Dev</a>
-      <a href="data.html">Data & Algorithms</a>
-      <a href="ai.html">AI & ML</a>
-      <a href="resources.html">Resources</a>
+      <a href="start.html">🚀 Start Here</a>
+      <a href="programming.html">💻 Code</a>
+      <a href="algorithms.html">📊 Logic</a>
+      <a href="web.html" class="active">🌐 Web</a>
+      <a href="ai.html">🤖 AI</a>
     </div>
   </nav>
 
   <main class="lesson-container">
     <div class="lesson-header">
-      <div class="breadcrumb">CS Learning Hub / Web Development</div>
-      <h1>🌐 Web Development</h1>
-      <p style="color: var(--text-muted);">Build websites with HTML, CSS, and JavaScript.</p>
+      <div class="breadcrumb">CS Learning Hub / Build Websites</div>
+      <h1>🌐 Build Websites</h1>
+      <p style="color: var(--text-muted);">Make real web pages. See your code come alive as you type.</p>
     </div>
 
-    <div class="lesson-content">
-      <h2>1. How the Web Works</h2>
-      <p>When you visit a website, your browser asks a server for files. The server sends back HTML (structure), CSS (style), and JavaScript (interactivity). Your browser reads these and renders the page.</p>
+    <!-- LESSON 1 -->
+    <div class="lesson-section" id="lesson-1">
+      <div class="lesson-number">Lesson 1</div>
+      <h2>A Website Is Just Text Files</h2>
+      <p>Every website you visit is just text files your browser reads and displays. Three types:</p>
+
+      <div class="viz-container" style="padding:1.5rem;">
+        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+          <div style="background:var(--bg); border:2px solid #e34c26; border-radius:var(--radius); padding:1.5rem; text-align:center; min-width:150px;">
+            <div style="font-size:2rem; margin-bottom:0.5rem;">🏗️</div>
+            <div style="font-weight:700; color:#e34c26;">HTML</div>
+            <div style="color:var(--text-muted); font-size:0.85rem; margin-top:0.5rem;">Structure<br>"What is on the page?"</div>
+          </div>
+          <div style="background:var(--bg); border:2px solid #264de4; border-radius:var(--radius); padding:1.5rem; text-align:center; min-width:150px;">
+            <div style="font-size:2rem; margin-bottom:0.5rem;">🎨</div>
+            <div style="font-weight:700; color:#264de4;">CSS</div>
+            <div style="color:var(--text-muted); font-size:0.85rem; margin-top:0.5rem;">Style<br>"How does it look?"</div>
+          </div>
+          <div style="background:var(--bg); border:2px solid #f7df1e; border-radius:var(--radius); padding:1.5rem; text-align:center; min-width:150px;">
+            <div style="font-size:2rem; margin-bottom:0.5rem;">⚡</div>
+            <div style="font-weight:700; color:#f7df1e;">JavaScript</div>
+            <div style="color:var(--text-muted); font-size:0.85rem; margin-top:0.5rem;">Behavior<br>"What happens when I click?"</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="analogy-box">
+        <strong>🏠 Real Life:</strong> HTML is like the skeleton of a house. CSS is the paint, furniture, and decorations. JavaScript is the electricity — lights, doorbells, anything that responds to you.
+      </div>
+    </div>
+
+    <!-- LESSON 2 -->
+    <div class="lesson-section" id="lesson-2">
+      <div class="lesson-number">Lesson 2</div>
+      <h2>HTML: Tags Are Like Labels</h2>
+      <p>HTML uses <strong>tags</strong> — words inside angle brackets — to label content:</p>
+
+      <div class="code-block">
+<pre><span class="comment">&lt;!-- Tags wrap content --&gt;</span>
+<span class="keyword">&lt;h1&gt;</span>This is a big heading<span class="keyword">&lt;/h1&gt;</span>
+<span class="keyword">&lt;p&gt;</span>This is a paragraph of text.<span class="keyword">&lt;/p&gt;</span>
+<span class="keyword">&lt;a</span> <span class="function">href</span>=<span class="string">"https://google.com"</span><span class="keyword">&gt;</span>This is a link<span class="keyword">&lt;/a&gt;</span>
+<span class="keyword">&lt;img</span> <span class="function">src</span>=<span class="string">"photo.jpg"</span> <span class="function">alt</span>=<span class="string">"My photo"</span><span class="keyword">&gt;</span>
+<span class="keyword">&lt;button&gt;</span>Click me<span class="keyword">&lt;/button&gt;</span></pre>
+      </div>
 
       <div class="tip-box">
-        <strong>💡 Think of a house:</strong> HTML is the structure (walls, rooms), CSS is the paint and decoration, JavaScript is the electricity and appliances that do things.
+        <strong>💡 Common Tags:</strong> <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code> (headings), <code>&lt;p&gt;</code> (paragraph), <code>&lt;a&gt;</code> (link), <code>&lt;img&gt;</code> (image), <code>&lt;div&gt;</code> (box/container), <code>&lt;button&gt;</code> (button), <code>&lt;ul&gt;/&lt;li&gt;</code> (lists).
+      </div>
+    </div>
+
+    <!-- LESSON 3 -->
+    <div class="lesson-section" id="lesson-3">
+      <div class="lesson-number">Lesson 3</div>
+      <h2>Live HTML Editor</h2>
+      <p>Type HTML on the left, see the result instantly on the right:</p>
+
+      <div class="code-runner" style="display:grid; grid-template-columns:1fr 1fr; gap:0;">
+        <div style="border-right:1px solid var(--border);">
+          <div class="code-runner-header">
+            <span>✏️ HTML Code</span>
+            <button class="run-btn" onclick="updatePreview()">▶ Update</button>
+          </div>
+          <textarea class="code-input" id="html-input" spellcheck="false" style="min-height:250px;">&lt;h1&gt;My First Page&lt;/h1&gt;
+&lt;p&gt;Hi, I'm &lt;strong&gt;learning&lt;/strong&gt; web development!&lt;/p&gt;
+
+&lt;h2&gt;My Favorite Things&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;Coding&lt;/li&gt;
+  &lt;li&gt;AI&lt;/li&gt;
+  &lt;li&gt;Music&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;a href="https://github.com"&gt;Visit GitHub&lt;/a&gt;
+
+&lt;button&gt;Click Me!&lt;/button&gt;</textarea>
+        </div>
+        <div>
+          <div class="code-runner-header">
+            <span>👁️ Result</span>
+          </div>
+          <div id="html-preview" style="padding:1rem; min-height:250px; background:white; color:#333;"></div>
+        </div>
       </div>
 
-      <h2>2. HTML — Structure</h2>
-      <p>HTML uses "tags" to define elements. Every webpage starts with this skeleton:</p>
-
-      <div class="code-block">
-<pre><span class="comment">&lt;!DOCTYPE html&gt;</span>
-&lt;<span class="keyword">html</span>&gt;
-&lt;<span class="keyword">head</span>&gt;
-    &lt;<span class="keyword">title</span>&gt;My First Page&lt;/<span class="keyword">title</span>&gt;
-&lt;/<span class="keyword">head</span>&gt;
-&lt;<span class="keyword">body</span>&gt;
-    &lt;<span class="keyword">h1</span>&gt;Hello, World!&lt;/<span class="keyword">h1</span>&gt;
-    &lt;<span class="keyword">p</span>&gt;This is my first webpage.&lt;/<span class="keyword">p</span>&gt;
-&lt;/<span class="keyword">body</span>&gt;
-&lt;/<span class="keyword">html</span>&gt;</pre>
+      <div class="tip-box">
+        <strong>💡 Try This:</strong> Change the heading text. Add more items to the list. Change the link URL. Hit Update after each change.
       </div>
+    </div>
 
-      <p>Common HTML tags:</p>
-      <ul>
-        <li><code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code> — Headings (big to small)</li>
-        <li><code>&lt;p&gt;</code> — Paragraph</li>
-        <li><code>&lt;a href="..."&gt;</code> — Link</li>
-        <li><code>&lt;img src="..."&gt;</code> — Image</li>
-        <li><code>&lt;div&gt;</code> — Container/section</li>
-        <li><code>&lt;ul&gt;</code> and <code>&lt;li&gt;</code> — Bullet lists</li>
-      </ul>
-
-      <h2>3. CSS — Style</h2>
-      <p>CSS changes how HTML looks. You can write it inside a <code>&lt;style&gt;</code> tag or a separate <code>.css</code> file:</p>
+    <!-- LESSON 4 -->
+    <div class="lesson-section" id="lesson-4">
+      <div class="lesson-number">Lesson 4</div>
+      <h2>CSS: Make It Pretty</h2>
+      <p>CSS selects HTML elements and applies styles to them:</p>
 
       <div class="code-block">
-<pre><span class="comment">/* Make all paragraphs blue and centered */</span>
-<span class="keyword">p</span> {
-    <span class="function">color</span>: blue;
-    <span class="function">text-align</span>: center;
-    <span class="function">font-size</span>: <span class="number">18px</span>;
+<pre><span class="comment">/* Select all h1 tags */</span>
+<span class="function">h1</span> {
+    <span class="keyword">color</span>: blue;
+    <span class="keyword">font-size</span>: 32px;
+    <span class="keyword">text-align</span>: center;
 }
 
-<span class="comment">/* Style a class */</span>
-.<span class="function">highlight</span> {
-    <span class="function">background-color</span>: yellow;
-    <span class="function">padding</span>: <span class="number">10px</span>;
-}</pre>
-      </div>
-
-      <p>Use CSS in HTML like this:</p>
-      <div class="code-block">
-<pre>&lt;<span class="keyword">p</span> <span class="function">class</span>="highlight"&gt;This text is highlighted!&lt;/<span class="keyword">p</span>&gt;</pre>
-      </div>
-
-      <h2>4. JavaScript — Interactivity</h2>
-      <p>JavaScript makes your page respond to user actions:</p>
-
-      <div class="code-block">
-<pre><span class="comment">&lt;!-- In your HTML --&gt;</span>
-&lt;<span class="keyword">button</span> <span class="function">onclick</span>="sayHello()"&gt;Click me!&lt;/<span class="keyword">button</span>&gt;
-&lt;<span class="keyword">p</span> <span class="function">id</span>="message"&gt;&lt;/<span class="keyword">p</span>&gt;
-
-&lt;<span class="keyword">script</span>&gt;
-<span class="keyword">function</span> <span class="function">sayHello</span>() {
-    <span class="function">document</span>.getElementById(<span class="string">"message"</span>).innerText = <span class="string">"Hello! 👋"</span>;
+<span class="comment">/* Select by class (use .) */</span>
+<span class="function">.card</span> {
+    <span class="keyword">background</span>: white;
+    <span class="keyword">padding</span>: 20px;
+    <span class="keyword">border-radius</span>: 10px;
 }
-&lt;/<span class="keyword">script</span>&gt;</pre>
-      </div>
 
-      <h2>5. Your First Real Page</h2>
-      <p>Create a file called <code>portfolio.html</code>:</p>
-
-      <div class="code-block">
-<pre><span class="comment">&lt;!DOCTYPE html&gt;</span>
-&lt;<span class="keyword">html</span>&gt;
-&lt;<span class="keyword">head</span>&gt;
-    &lt;<span class="keyword">title</span>&gt;Yuen Hui - Portfolio&lt;/<span class="keyword">title</span>&gt;
-    &lt;<span class="keyword">style</span>&gt;
-        <span class="keyword">body</span> {
-            <span class="function">font-family</span>: Arial, sans-serif;
-            <span class="function">max-width</span>: <span class="number">600px</span>;
-            <span class="function">margin</span>: <span class="number">0</span> auto;
-            <span class="function">padding</span>: <span class="number">20px</span>;
-        }
-        <span class="keyword">h1</span> { <span class="function">color</span>: #333; }
-        <span class="function">.card</span> {
-            <span class="function">border</span>: <span class="number">1px</span> solid #ddd;
-            <span class="function">padding</span>: <span class="number">15px</span>;
-            <span class="function">margin</span>: <span class="number">10px</span> <span class="number">0</span>;
-            <span class="function">border-radius</span>: <span class="number">8px</span>;
-        }
-    &lt;/<span class="keyword">style</span>&gt;
-&lt;/<span class="keyword">head</span>&gt;
-&lt;<span class="keyword">body</span>&gt;
-    &lt;<span class="keyword">h1</span>&gt;Yuen Hui&lt;/<span class="keyword">h1</span>&gt;
-    &lt;<span class="keyword">p</span>&gt;Monash University · Actuarial Studies&lt;/<span class="keyword">p</span>&gt;
-
-    &lt;<span class="keyword">div</span> <span class="function">class</span>="card"&gt;
-        &lt;<span class="keyword">h3</span>&gt;Subjects&lt;/<span class="keyword">h3</span>&gt;
-        &lt;<span class="keyword">ul</span>&gt;
-            &lt;<span class="keyword">li</span>&gt;ETC2430 - Actuarial cash flow modelling&lt;/<span class="keyword">li</span>&gt;
-            &lt;<span class="keyword">li</span>&gt;ETC2440 - Mathematics for economics&lt;/<span class="keyword">li</span>&gt;
-        &lt;/<span class="keyword">ul</span>&gt;
-    &lt;/<span class="keyword">div</span>&gt;
-&lt;/<span class="keyword">body</span>&gt;
-&lt;/<span class="keyword">html</span>&gt;</pre>
-      </div>
-
-      <h2>6. Responsive Design</h2>
-      <p>Your site should look good on phones too. Use this in your CSS:</p>
-
-      <div class="code-block">
-<pre><span class="comment">/* Mobile-first: default styles for small screens */</span>
-<span class="keyword">body</span> { <span class="function">padding</span>: <span class="number">10px</span>; }
-
-<span class="comment">/* Bigger screens */</span>
-<span class="keyword">@media</span> (min-width: <span class="number">768px</span>) {
-    <span class="keyword">body</span> { <span class="function">padding</span>: <span class="number">40px</span>; }
+<span class="comment">/* Select by ID (use #) */</span>
+<span class="function">#main-title</span> {
+    <span class="keyword">color</span>: red;
 }</pre>
       </div>
+    </div>
 
-      <h2>✅ Lesson Checklist</h2>
-      <ul class="check-list">
-        <li><input type="checkbox" data-id="web-html"> I understand basic HTML tags</li>
-        <li><input type="checkbox" data-id="web-css"> I can style elements with CSS</li>
-        <li><input type="checkbox" data-id="web-layout"> I can build a simple layout</li>
-        <li><input type="checkbox" data-id="web-js"> I can add basic JavaScript</li>
-        <li><input type="checkbox" data-id="web-project"> I built a portfolio page</li>
-      </ul>
+    <!-- LESSON 5 -->
+    <div class="lesson-section" id="lesson-5">
+      <div class="lesson-number">Lesson 5</div>
+      <h2>Live CSS Editor</h2>
+      <p>Add CSS to style your HTML — see changes live:</p>
+
+      <div class="code-runner" style="display:grid; grid-template-columns:1fr 1fr; gap:0;">
+        <div style="border-right:1px solid var(--border);">
+          <div class="code-runner-header">
+            <span>✏️ HTML + CSS</span>
+            <button class="run-btn" onclick="updateCSSPreview()">▶ Update</button>
+          </div>
+          <textarea class="code-input" id="css-input" spellcheck="false" style="min-height:280px;">&lt;style&gt;
+  body {
+    font-family: Arial;
+    background: #f0f0f0;
+    padding: 20px;
+  }
+  h1 {
+    color: #333;
+    text-align: center;
+  }
+  .card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin: 10px 0;
+  }
+  button {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #0056b3;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;My Styled Page&lt;/h1&gt;
+&lt;div class="card"&gt;
+  &lt;h2&gt;Welcome!&lt;/h2&gt;
+  &lt;p&gt;This card has a shadow and rounded corners.&lt;/p&gt;
+  &lt;button&gt;Learn More&lt;/button&gt;
+&lt;/div&gt;</textarea>
+        </div>
+        <div>
+          <div class="code-runner-header">
+            <span>👁️ Result</span>
+          </div>
+          <iframe id="css-preview" style="width:100%; min-height:280px; border:none; background:white;"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- LESSON 6 -->
+    <div class="lesson-section" id="lesson-6">
+      <div class="lesson-number">Lesson 6</div>
+      <h2>JavaScript: Make It Interactive</h2>
+      <p>JavaScript responds to user actions. Here's how to make a button do something:</p>
+
+      <div class="code-block">
+<pre><span class="comment">// Find the button on the page</span>
+<span class="keyword">const</span> button = document.querySelector(<span class="string">'button'</span>);
+
+<span class="comment">// When clicked, do this:</span>
+button.addEventListener(<span class="string">'click'</span>, () => {
+    alert(<span class="string">'You clicked me!'</span>);
+});
+
+<span class="comment">// Change text on the page</span>
+<span class="keyword">const</span> heading = document.querySelector(<span class="string">'h1'</span>);
+heading.textContent = <span class="string">'New Title!'</span>;
+heading.style.color = <span class="string">'red'</span>;</pre>
+      </div>
+
+      <div class="analogy-box">
+        <strong>🏠 Real Life:</strong> HTML is the light switch on the wall. CSS makes it look nice. JavaScript is the wiring that actually turns the light on when you flip the switch.
+      </div>
+    </div>
+
+    <!-- LESSON 7 -->
+    <div class="lesson-section" id="lesson-7">
+      <div class="lesson-number">Lesson 7</div>
+      <h2>Project: Build a Counter</h2>
+      <p>A button that counts up when clicked — a classic first project:</p>
+
+      <div class="code-runner" style="display:grid; grid-template-columns:1fr 1fr; gap:0;">
+        <div style="border-right:1px solid var(--border);">
+          <div class="code-runner-header">
+            <span>✏️ Code</span>
+            <button class="run-btn" onclick="updateProjectPreview()">▶ Update</button>
+          </div>
+          <textarea class="code-input" id="project-input" spellcheck="false" style="min-height:250px;">&lt;style&gt;
+  body { font-family: Arial; text-align: center; padding: 40px; }
+  #counter { font-size: 64px; color: #333; margin: 20px; }
+  button { 
+    font-size: 20px; padding: 12px 24px; margin: 5px;
+    border: none; border-radius: 8px; cursor: pointer;
+  }
+  #up { background: #28a745; color: white; }
+  #down { background: #dc3545; color: white; }
+  #reset { background: #6c757d; color: white; }
+&lt;/style&gt;
+
+&lt;h1&gt;Counter&lt;/h1&gt;
+&lt;div id="counter"&gt;0&lt;/div&gt;
+&lt;button id="up"&gt;+1&lt;/button&gt;
+&lt;button id="down"&gt;-1&lt;/button&gt;
+&lt;button id="reset"&gt;Reset&lt;/button&gt;
+
+&lt;script&gt;
+  let count = 0;
+  const counter = document.getElementById('counter');
+  
+  document.getElementById('up').onclick = () =&gt; {
+    count++;
+    counter.textContent = count;
+  };
+  
+  document.getElementById('down').onclick = () =&gt; {
+    count--;
+    counter.textContent = count;
+  };
+  
+  document.getElementById('reset').onclick = () =&gt; {
+    count = 0;
+    counter.textContent = count;
+  };
+&lt;/script&gt;</textarea>
+        </div>
+        <div>
+          <div class="code-runner-header">
+            <span>👁️ Result</span>
+          </div>
+          <iframe id="project-preview" style="width:100%; min-height:250px; border:none; background:white;"></iframe>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>💡 Challenge:</strong> Add a "×2" button that doubles the count. Add a limit so it can't go below 0. Change the color when the number gets high!
+      </div>
     </div>
 
     <div class="lesson-nav">
-      <a href="programming.html">← Programming</a>
-      <a href="data.html">Next: Data & Algorithms →</a>
+      <a href="algorithms.html">← Algorithms</a>
+      <a href="ai.html">AI →</a>
     </div>
   </main>
 
   <footer>
-    <p>Made for Yuen Hui · Build things that work.</p>
+    <p>Made for Yuen Hui · Learn by doing</p>
   </footer>
 
-  <script src="progress.js"></script>
+  <script>
+    function updatePreview() {
+      const html = document.getElementById('html-input').value;
+      document.getElementById('html-preview').innerHTML = html;
+    }
+
+    function updateCSSPreview() {
+      const code = document.getElementById('css-input').value;
+      const iframe = document.getElementById('css-preview');
+      iframe.srcdoc = code;
+    }
+
+    function updateProjectPreview() {
+      const code = document.getElementById('project-input').value;
+      const iframe = document.getElementById('project-preview');
+      iframe.srcdoc = code;
+    }
+
+    // Init previews
+    updatePreview();
+    updateCSSPreview();
+    updateProjectPreview();
+  </script>
 </body>
 </html>

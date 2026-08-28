@@ -1,4 +1,4 @@
-// Simple progress tracking using localStorage
+// Progress tracking using localStorage
 const STORAGE_KEY = 'cs-learning-progress';
 
 function getProgress() {
@@ -9,81 +9,90 @@ function getProgress() {
   }
 }
 
-function saveProgress(progress) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+function saveProgress(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function markLessonDone(lessonId) {
+  const p = getProgress();
+  p[lessonId] = { done: true, date: new Date().toISOString() };
+  saveProgress(p);
   updateUI();
 }
 
-function markDone(id) {
-  const progress = getProgress();
-  progress[id] = true;
-  saveProgress(progress);
-
-  const btn = document.getElementById('btn-' + id);
-  if (btn) {
-    btn.classList.add('done');
-    btn.textContent = '✓ Done';
-    btn.disabled = true;
-  }
+function isLessonDone(lessonId) {
+  return !!getProgress()[lessonId]?.done;
 }
 
-function isDone(id) {
-  return !!getProgress()[id];
+function recordQuizScore(quizId, score, total) {
+  const p = getProgress();
+  if (!p.quizzes) p.quizzes = {};
+  p.quizzes[quizId] = { score, total, date: new Date().toISOString() };
+  saveProgress(p);
+  updateUI();
+}
+
+function recordCodeRun() {
+  const p = getProgress();
+  p.codeRuns = (p.codeRuns || 0) + 1;
+  saveProgress(p);
+  updateUI();
+}
+
+function getCompletedLessons() {
+  const p = getProgress();
+  return Object.keys(p).filter(k => p[k].done).length;
+}
+
+function getAverageQuizScore() {
+  const p = getProgress();
+  if (!p.quizzes) return 0;
+  const quizzes = Object.values(p.quizzes);
+  if (quizzes.length === 0) return 0;
+  const total = quizzes.reduce((sum, q) => sum + (q.score / q.total), 0);
+  return Math.round((total / quizzes.length) * 100);
+}
+
+function getCodeRuns() {
+  return getProgress().codeRuns || 0;
 }
 
 function updateUI() {
-  const progress = getProgress();
-  const doneIds = Object.keys(progress).filter(k => progress[k]);
+  // Update hero stats
+  const completedEl = document.getElementById('completedModules');
+  const quizEl = document.getElementById('quizScore');
+  const runsEl = document.getElementById('codeRuns');
 
-  // Update buttons
-  doneIds.forEach(id => {
-    const btn = document.getElementById('btn-' + id);
-    if (btn && !btn.classList.contains('done')) {
-      btn.classList.add('done');
-      btn.textContent = '✓ Done';
-      btn.disabled = true;
-    }
-  });
+  if (completedEl) completedEl.textContent = getCompletedLessons();
+  if (quizEl) quizEl.textContent = getAverageQuizScore() + '%';
+  if (runsEl) runsEl.textContent = getCodeRuns();
 
-  // Update path progress bars
+  // Update progress bars on path cards
   const paths = {
-    programming: ['prog-variables', 'prog-datatypes', 'prog-input', 'prog-conditionals', 'prog-loops', 'prog-functions', 'prog-lists', 'prog-dicts', 'prog-files', 'prog-error', 'prog-modules', 'prog-project'],
-    web: ['web-html', 'web-css', 'web-layout', 'web-responsive', 'web-js', 'web-dom', 'web-events', 'web-fetch', 'web-project', 'web-deploy'],
-    data: ['data-arrays', 'data-lists', 'data-stacks', 'data-queues', 'data-sorting', 'data-searching', 'data-recursion', 'data-complexity'],
-    ai: ['ai-what', 'ai-types', 'ai-data', 'ai-supervised', 'ai-unsupervised', 'ai-nn', 'ai-ml-project', 'ai-ethics']
+    programming: ['prog-hello', 'prog-variables', 'prog-input', 'prog-ifelse', 'prog-loops', 'prog-functions', 'prog-lists', 'prog-dicts'],
+    algorithms: ['algo-sorting', 'algo-searching', 'algo-big-o', 'algo-stacks', 'algo-queues', 'algo-recursion'],
+    web: ['web-html', 'web-css', 'web-js', 'web-dom', 'web-events', 'web-fetch', 'web-project'],
+    ai: ['ai-what', 'ai-ml', 'ai-perceptron', 'ai-training', 'ai-project']
   };
 
-  Object.entries(paths).forEach(([path, lessons]) => {
-    const done = lessons.filter(id => progress[id]).length;
-    const pct = Math.round((done / lessons.length) * 100);
+  for (const [path, lessons] of Object.entries(paths)) {
     const bar = document.getElementById('prog-' + path);
-    if (bar) bar.style.width = pct + '%';
+    if (bar) {
+      const done = lessons.filter(l => isLessonDone(l)).length;
+      const pct = Math.round((done / lessons.length) * 100);
+      bar.style.width = pct + '%';
+    }
+  }
+
+  // Update lesson checkboxes
+  document.querySelectorAll('[data-lesson]').forEach(el => {
+    const id = el.dataset.lesson;
+    if (isLessonDone(id)) {
+      el.classList.add('done');
+      el.textContent = '✓ Completed';
+    }
   });
-
-  // Update hero stats
-  const totalLessons = Object.values(paths).flat().length + 3; // +3 for intro items
-  const completedModules = doneIds.length;
-  const hoursContent = Math.round(totalLessons * 0.75);
-
-  const elCompleted = document.getElementById('completedModules');
-  const elTotal = document.getElementById('totalLessons');
-  const elHours = document.getElementById('hoursContent');
-
-  if (elCompleted) elCompleted.textContent = completedModules;
-  if (elTotal) elTotal.textContent = totalLessons;
-  if (elHours) elHours.textContent = hoursContent;
 }
 
-// Checkbox tracking
-document.addEventListener('change', function(e) {
-  if (e.target.matches('.check-list input[type="checkbox"]')) {
-    const id = e.target.dataset.id;
-    if (!id) return;
-    const progress = getProgress();
-    progress[id] = e.target.checked;
-    saveProgress(progress);
-  }
-});
-
-// Init on load
+// Initialize
 document.addEventListener('DOMContentLoaded', updateUI);

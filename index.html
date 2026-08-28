@@ -11,139 +11,93 @@
     <div class="nav-brand">🎓 CS Learning Hub</div>
     <div class="nav-links">
       <a href="index.html" class="active">Home</a>
-      <a href="programming.html">Programming</a>
-      <a href="web.html">Web Dev</a>
-      <a href="data.html">Data & Algorithms</a>
-      <a href="ai.html">AI & ML</a>
-      <a href="resources.html">Resources</a>
+      <a href="start.html">🚀 Start Here</a>
+      <a href="programming.html">💻 Code</a>
+      <a href="algorithms.html">📊 Logic</a>
+      <a href="web.html">🌐 Web</a>
+      <a href="ai.html">🤖 AI</a>
     </div>
   </nav>
 
   <header class="hero">
-    <h1>Learn Computer Science <span class="gradient-text">From Scratch</span></h1>
-    <p class="subtitle">No prior experience needed. Step-by-step paths from absolute beginner to building real projects.</p>
-    <div class="hero-stats" id="heroStats">
-      <div class="stat"><span id="completedModules">0</span><small>Modules Completed</small></div>
-      <div class="stat"><span id="totalLessons">0</span><small>Lessons Available</small></div>
-      <div class="stat"><span id="hoursContent">0</span><small>Hours of Content</small></div>
+    <h1>Learn to Code <span class="gradient-text">From Absolute Zero</span></h1>
+    <p class="subtitle">No jargon. No assumptions. Just simple explanations with pictures, analogies, and hands-on practice.</p>
+    <div style="margin-top:1.5rem;">
+      <a href="start.html" class="cta-btn">🚀 I Know Nothing — Start Me Here</a>
+      <a href="programming.html" class="cta-btn secondary">💻 Skip to Coding</a>
     </div>
   </header>
 
   <main class="container">
+    <section class="features">
+      <h2 style="text-align:center;">How This Works</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎨</div>
+          <h3>Pictures & Diagrams</h3>
+          <p>Every concept has a visual. No wall of text.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🏠</div>
+          <h3>Real-Life Analogies</h3>
+          <p>Variables are like labeled boxes. Functions are like recipes.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">✋</div>
+          <h3>Try It Immediately</h3>
+          <p>Run real code in your browser. No installation.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧩</div>
+          <h3>Tiny Lessons</h3>
+          <p>5 minutes each. Stop anytime. Resume where you left off.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="learning-paths">
-      <h2>🗺️ Choose Your Path</h2>
+      <h2 style="text-align:center;">Your Learning Paths</h2>
       <div class="path-grid">
-        <a href="programming.html" class="path-card" data-path="programming">
-          <div class="path-icon">💻</div>
-          <h3>Programming Fundamentals</h3>
-          <p>Learn to code with Python. Variables, loops, functions, and problem-solving.</p>
-          <div class="progress-bar"><div class="progress" id="prog-programming"></div></div>
-          <span class="path-meta">12 lessons · Beginner</span>
+        <a href="start.html" class="path-card" style="border-color:var(--success);">
+          <div class="path-icon">🚀</div>
+          <h3>Start Here (5 min)</h3>
+          <p>What even is "coding"? What is a computer? Read this first.</p>
+          <span class="path-meta">1 lesson · Absolute Beginner</span>
         </a>
 
-        <a href="web.html" class="path-card" data-path="web">
-          <div class="path-icon">🌐</div>
-          <h3>Web Development</h3>
-          <p>Build websites with HTML, CSS, and JavaScript. From static pages to interactive apps.</p>
-          <div class="progress-bar"><div class="progress" id="prog-web"></div></div>
+        <a href="programming.html" class="path-card">
+          <div class="path-icon">💻</div>
+          <h3>Learn to Code (Python)</h3>
+          <p>Variables, math, decisions, loops — one tiny lesson at a time.</p>
           <span class="path-meta">10 lessons · Beginner</span>
         </a>
 
-        <a href="data.html" class="path-card" data-path="data">
+        <a href="algorithms.html" class="path-card">
           <div class="path-icon">📊</div>
-          <h3>Data Structures & Algorithms</h3>
-          <p>Understand how data is organized and how to solve problems efficiently.</p>
-          <div class="progress-bar"><div class="progress" id="prog-data"></div></div>
-          <span class="path-meta">8 lessons · Intermediate</span>
+          <h3>Think Like a Computer</h3>
+          <p>How do computers sort lists? Find things fast? See it happen.</p>
+          <span class="path-meta">6 lessons · Beginner</span>
         </a>
 
-        <a href="ai.html" class="path-card" data-path="ai">
+        <a href="web.html" class="path-card">
+          <div class="path-icon">🌐</div>
+          <h3>Build Websites</h3>
+          <p>Make real web pages. See your code turn into a website live.</p>
+          <span class="path-meta">7 lessons · Beginner</span>
+        </a>
+
+        <a href="ai.html" class="path-card">
           <div class="path-icon">🤖</div>
-          <h3>AI & Machine Learning</h3>
-          <p>What is AI? How do machines learn? Build your first neural network.</p>
-          <div class="progress-bar"><div class="progress" id="prog-ai"></div></div>
-          <span class="path-meta">8 lessons · Intermediate</span>
+          <h3>How AI Actually Works</h3>
+          <p>What is ChatGPT? How do computers "learn"? Demystified.</p>
+          <span class="path-meta">5 lessons · Curious Beginner</span>
         </a>
-      </div>
-    </section>
-
-    <section class="getting-started">
-      <h2>🚀 New Here? Start With This</h2>
-      <div class="start-cards">
-        <div class="start-card">
-          <div class="step-num">1</div>
-          <h3>What is Computer Science?</h3>
-          <p>CS isn't just programming — it's about problem-solving with computers. Learn the big picture first.</p>
-          <button class="btn-mark" onclick="markDone('cs-intro')" id="btn-cs-intro">✓ Mark as Read</button>
-        </div>
-        <div class="start-card">
-          <div class="step-num">2</div>
-          <h3>How Computers Work</h3>
-          <p>Bits, bytes, memory, CPUs — understand the machine before you command it.</p>
-          <button class="btn-mark" onclick="markDone('how-computers-work')" id="btn-how-computers-work">✓ Mark as Read</button>
-        </div>
-        <div class="start-card">
-          <div class="step-num">3</div>
-          <h3>Setting Up Your Environment</h3>
-          <p>Install Python, a code editor (VS Code), and run your first program.</p>
-          <button class="btn-mark" onclick="markDone('setup-env')" id="btn-setup-env">✓ Mark as Read</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="roadmap">
-      <h2>📅 Suggested Roadmap</h2>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <h4>Week 1–2: Foundations</h4>
-            <p>Read "What is CS?", set up environment, learn Python basics (variables, types, input/output).</p>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <h4>Week 3–4: Programming Logic</h4>
-            <p>If/else statements, loops, functions. Build a calculator and a number guessing game.</p>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <h4>Week 5–6: Web Basics</h4>
-            <p>HTML structure, CSS styling, JavaScript interactivity. Build your first portfolio page.</p>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <h4>Week 7–8: Data & Algorithms</h4>
-            <p>Arrays, lists, searching, sorting. Understand why some solutions are faster than others.</p>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <h4>Week 9–10: Introduction to AI</h4>
-            <p>What is machine learning? Types of AI. Build a simple image classifier with Python.</p>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <h4>Week 11+: Build Projects</h4>
-            <p>Apply everything. Pick a project: a web app, a data analysis tool, or an AI experiment.</p>
-          </div>
-        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>Made for Yuen Hui · No experience required · Just start.</p>
+    <p>Made for Yuen Hui · Start at zero · Go at your own pace</p>
   </footer>
-
-  <script src="progress.js"></script>
 </body>
 </html>

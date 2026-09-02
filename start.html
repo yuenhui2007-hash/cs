@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Start Here — CS Learning Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">🎓 CS Learning Hub</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="start.html" class="active">🚀 Start Here</a>
+      <a href="programming.html">💻 Code</a>
+      <a href="algorithms.html">📊 Logic</a>
+      <a href="web.html">🌐 Web</a>
+      <a href="ai.html">🤖 AI</a>
+    </div>
+  </nav>
+
+  <main class="lesson-container">
+    <div class="lesson-header">
+      <h1>🚀 Start Here: Before You Code</h1>
+      <p style="color: var(--text-muted);">Read this if you've never coded before. ~5 minutes.</p>
+    </div>
+
+    <div class="lesson-content">
+      <h2>1. What Is a Computer, Really?</h2>
+      <p>A computer is a machine that follows instructions <em>exactly</em>. It never gets tired, never guesses, and never "kind of" understands.</p>
+
+      <div class="viz-container" style="text-align:center; padding:2rem;">
+        <svg width="400" height="160" viewBox="0 0 400 160">
+          <rect x="20" y="40" width="120" height="80" rx="8" fill="#1a1d23" stroke="#60a5fa" stroke-width="2"/>
+          <text x="80" y="85" text-anchor="middle" fill="#e2e8f0" font-size="14">Human</text>
+          <text x="80" y="105" text-anchor="middle" fill="#8b95a8" font-size="11">writes instructions</text>
+          
+          <path d="M 150 80 L 200 80" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)"/>
+          <defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#60a5fa"/>
+            </marker>
+          </defs>
+          <text x="175" y="70" text-anchor="middle" fill="#8b95a8" font-size="10">instructions</text>
+          
+          <rect x="220" y="30" width="150" height="100" rx="8" fill="#1a1d23" stroke="#34d399" stroke-width="2"/>
+          <text x="295" y="65" text-anchor="middle" fill="#e2e8f0" font-size="14">Computer</text>
+          <text x="295" y="85" text-anchor="middle" fill="#8b95a8" font-size="11">follows them</text>
+          <text x="295" y="105" text-anchor="middle" fill="#8b95a8" font-size="11">exactly</text>
+        </svg>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.5rem;">You write instructions → Computer follows them → You get a result</p>
+      </div>
+
+      <div class="tip-box">
+        <strong>💡 Key Insight:</strong> Computers are incredibly fast but incredibly dumb. They do exactly what you tell them — even if you tell them wrong. A bug is just a wrong instruction.
+      </div>
+
+      <h2>2. What Is "Code"?</h2>
+      <p>Code is just a set of instructions written in a language the computer understands.</p>
+
+      <div class="viz-container" style="padding:1.5rem;">
+        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; align-items:center;">
+          <div style="background:var(--bg); padding:1rem; border-radius:var(--radius-sm); text-align:center; min-width:140px;">
+            <div style="font-size:1.5rem; margin-bottom:0.5rem;">🧠</div>
+            <div style="font-weight:600;">Your Idea</div>
+            <div style="font-size:0.8rem; color:var(--text-muted);">"Count to 10"</div>
+          </div>
+          <div style="font-size:1.5rem;">→</div>
+          <div style="background:var(--bg); padding:1rem; border-radius:var(--radius-sm); text-align:center; min-width:140px; border:1px solid var(--accent);">
+            <div style="font-size:1.5rem; margin-bottom:0.5rem;">⌨️</div>
+            <div style="font-weight:600;">Code</div>
+            <div style="font-size:0.8rem; color:var(--text-muted);">for i in range(10):</div>
+          </div>
+          <div style="font-size:1.5rem;">→</div>
+          <div style="background:var(--bg); padding:1rem; border-radius:var(--radius-sm); text-align:center; min-width:140px;">
+            <div style="font-size:1.5rem; margin-bottom:0.5rem;">💻</div>
+            <div style="font-weight:600;">Result</div>
+            <div style="font-size:0.8rem; color:var(--text-muted);">1, 2, 3, 4, 5...</div>
+          </div>
+        </div>
+      </div>
+
+      <h2>3. Why Python?</h2>
+      <p>Python reads almost like English. Compare:</p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1rem 0;">
+        <div class="code-block">
+          <div style="color:var(--text-muted); font-size:0.8rem; margin-bottom:0.5rem;">Other language (Java):</div>
+          <pre style="font-size:0.8rem;"><span class="keyword">public static void</span> <span class="function">main</span>(String[] args) {
+    System.out.println(<span class="string">"Hello"</span>);
+}</pre>
+        </div>
+        <div class="code-block">
+          <div style="color:var(--text-muted); font-size:0.8rem; margin-bottom:0.5rem;">Python:</div>
+          <pre style="font-size:0.8rem;"><span class="function">print</span>(<span class="string">"Hello"</span>)</pre>
+        </div>
+      </div>
+
+      <p>Same result. Way less clutter. That's why we start with Python.</p>
+
+      <h2>4. What Will You Build?</h2>
+      <p>By the end of these lessons, you'll have built:</p>
+      <ul>
+        <li>✅ A calculator that does math for you</li>
+        <li>✅ A number guessing game</li>
+        <li>✅ A grade tracker</li>
+        <li>✅ Your own website</li>
+        <li>✅ A tiny AI that recognizes patterns</li>
+      </ul>
+
+      <h2>5. How to Use This Site</h2>
+      <div class="viz-container">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <div style="background:var(--accent); color:var(--bg); width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; flex-shrink:0;">1</div>
+            <div><strong>Read the lesson</strong> — Each one is 2-3 minutes max.</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <div style="background:var(--accent); color:var(--bg); width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; flex-shrink:0;">2</div>
+            <div><strong>Run the code</strong> — Click the ▶ Run button. Change things. Break things. Fix them.</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <div style="background:var(--accent); color:var(--bg); width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; flex-shrink:0;">3</div>
+            <div><strong>Take the quiz</strong> — Just 1-2 questions to check you got it.</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <div style="background:var(--accent); color:var(--bg); width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; flex-shrink:0;">4</div>
+            <div><strong>Move on</strong> — Or come back later. Your progress is saved.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin:3rem 0;">
+        <a href="programming.html" class="cta-btn" style="font-size:1.1rem; padding:1rem 2.5rem;">Start Lesson 1: Your First Code →</a>
+      </div>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="index.html">← Home</a>
+      <a href="programming.html">Code Lesson 1 →</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>Made for Yuen Hui · Learn by doing</p>
+  </footer>
+</body>
+</html>

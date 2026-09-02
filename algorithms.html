@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Think Like a Computer — CS Learning Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">🎓 CS Learning Hub</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="start.html">🚀 Start Here</a>
+      <a href="programming.html">💻 Code</a>
+      <a href="algorithms.html" class="active">📊 Logic</a>
+      <a href="web.html">🌐 Web</a>
+      <a href="ai.html">🤖 AI</a>
+    </div>
+  </nav>
+
+  <main class="lesson-container">
+    <div class="lesson-header">
+      <div class="breadcrumb">CS Learning Hub / Think Like a Computer</div>
+      <h1>📊 Think Like a Computer</h1>
+      <p style="color: var(--text-muted);">How do computers sort, search, and organize data? See it happen.</p>
+    </div>
+
+    <!-- LESSON 1 -->
+    <div class="lesson-section" id="lesson-1">
+      <div class="lesson-number">Lesson 1</div>
+      <h2>Why Do We Need Algorithms?</h2>
+      <p>Imagine you have 1000 books to sort alphabetically. You could check every book against every other book... but that would take forever.</p>
+
+      <div class="viz-container" style="text-align:center; padding:2rem;">
+        <svg width="420" height="180" viewBox="0 0 420 180">
+          <text x="210" y="25" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="600">Finding One Item in 1000</text>
+          
+          <rect x="30" y="50" width="160" height="100" rx="8" fill="#13161f" stroke="#f87171" stroke-width="2"/>
+          <text x="110" y="80" text-anchor="middle" fill="#e2e8f0" font-size="13">Method A: Check One by One</text>
+          <text x="110" y="105" text-anchor="middle" fill="#8b95a8" font-size="11">Look at book 1, then 2, then 3...</text>
+          <text x="110" y="125" text-anchor="middle" fill="#f87171" font-size="12">~500 steps on average</text>
+          
+          <rect x="230" y="50" width="160" height="100" rx="8" fill="#13161f" stroke="#34d399" stroke-width="2"/>
+          <text x="310" y="80" text-anchor="middle" fill="#e2e8f0" font-size="13">Method B: Split in Half</text>
+          <text x="310" y="105" text-anchor="middle" fill="#8b95a8" font-size="11">Check middle, eliminate half...</text>
+          <text x="310" y="125" text-anchor="middle" fill="#34d399" font-size="12">~10 steps maximum!</text>
+        </svg>
+      </div>
+
+      <p>An <strong>algorithm</strong> is just a smart strategy for solving a problem. The right algorithm can turn "impossible" into "instant."</p>
+    </div>
+
+    <!-- LESSON 2 -->
+    <div class="lesson-section" id="lesson-2">
+      <div class="lesson-number">Lesson 2</div>
+      <h2>Big O: How Slow Is It?</h2>
+      <p>Big O tells you how much slower something gets as your data grows. It's like comparing cars by how they handle long trips:</p>
+
+      <div class="viz-container" style="padding:1.5rem;">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <div style="background:var(--success); color:var(--bg); padding:0.5rem 1rem; border-radius:var(--radius-sm); font-weight:700; min-width:80px; text-align:center;">O(1)</div>
+            <div>
+              <div style="font-weight:600;">Constant Time</div>
+              <div style="color:var(--text-muted); font-size:0.9rem;">Same speed no matter how big the data. Like looking at your watch — doesn't matter if 10 or 10,000 people are in the room.</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <div style="background:var(--accent); color:var(--bg); padding:0.5rem 1rem; border-radius:var(--radius-sm); font-weight:700; min-width:80px; text-align:center;">O(n)</div>
+            <div>
+              <div style="font-weight:600;">Linear Time</div>
+              <div style="color:var(--text-muted); font-size:0.9rem;">Double the data = double the time. Like handing out flyers to every person in line.</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <div style="background:var(--warning); color:var(--bg); padding:0.5rem 1rem; border-radius:var(--radius-sm); font-weight:700; min-width:80px; text-align:center;">O(n²)</div>
+            <div>
+              <div style="font-weight:600;">Quadratic Time</div>
+              <div style="color:var(--text-muted); font-size:0.9rem;">Double the data = 4× the time. Like comparing every person to every other person. Gets slow fast!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LESSON 3 -->
+    <div class="lesson-section" id="lesson-3">
+      <div class="lesson-number">Lesson 3</div>
+      <h2>Bubble Sort: The Simple (Slow) Way</h2>
+      <p>Imagine sorting books on a shelf by repeatedly swapping neighbors that are out of order.</p>
+
+      <div class="viz-container">
+        <div class="viz-bars" id="bubble-bars"></div>
+        <div class="viz-controls">
+          <button class="viz-btn primary" onclick="bubbleSort()">▶ Sort</button>
+          <button class="viz-btn" onclick="resetBubble()">🔄 Reset</button>
+          <div class="viz-speed">
+            <label>Speed:</label>
+            <input type="range" id="bubble-speed" min="50" max="800" value="300" style="width:100px;">
+          </div>
+        </div>
+        <p style="color:var(--text-muted); font-size:0.85rem; text-align:center; margin-top:0.5rem;">
+          <span style="color:var(--accent)">■</span> Normal
+          <span style="color:var(--warning)">■</span> Comparing
+          <span style="color:var(--danger)">■</span> Swapping
+          <span style="color:var(--success)">■</span> Sorted
+        </p>
+      </div>
+
+      <div class="analogy-box">
+        <strong>🏠 Real Life:</strong> Bubble sort is like organizing a line of people by height. You walk along the line, and whenever two neighbors are in the wrong order, you swap them. You keep doing passes until nobody needs swapping.
+      </div>
+
+      <div class="warning-box">
+        <strong>⚠️ The Catch:</strong> Bubble sort is simple but slow: O(n²). For 100 items, it might need ~10,000 comparisons. We can do better!
+      </div>
+    </div>
+
+    <!-- LESSON 4 -->
+    <div class="lesson-section" id="lesson-4">
+      <div class="lesson-number">Lesson 4</div>
+      <h2>Selection Sort: Smarter Swapping</h2>
+      <p>Instead of swapping neighbors constantly, find the smallest item and put it at the front. Repeat.</p>
+
+      <div class="viz-container">
+        <div class="viz-bars" id="selection-bars"></div>
+        <div class="viz-controls">
+          <button class="viz-btn primary" onclick="selectionSort()">▶ Sort</button>
+          <button class="viz-btn" onclick="resetSelection()">🔄 Reset</button>
+          <div class="viz-speed">
+            <label>Speed:</label>
+            <input type="range" id="selection-speed" min="100" max="1000" value="400" style="width:100px;">
+          </div>
+        </div>
+      </div>
+
+      <div class="analogy-box">
+        <strong>🏠 Real Life:</strong> Selection sort is like sorting your laundry. You scan the whole pile, grab the smallest item, and put it in a new "sorted" pile. Then repeat with what's left.
+      </div>
+    </div>
+
+    <!-- LESSON 5 -->
+    <div class="lesson-section" id="lesson-5">
+      <div class="lesson-number">Lesson 5</div>
+      <h2>Binary Search: The Fast Way</h2>
+      <p>If your list is already sorted, you can find things incredibly fast by cutting the search space in half each time.</p>
+
+      <div class="viz-container">
+        <div style="display:flex; gap:4px; justify-content:center; flex-wrap:wrap; margin:1rem 0;" id="search-bars"></div>
+        <div class="viz-controls">
+          <label style="color:var(--text-muted); font-size:0.9rem;">Find:</label>
+          <input type="number" id="search-target" value="42" style="width:60px; padding:0.3rem; border-radius:4px; border:1px solid var(--border); background:var(--bg); color:var(--text);">
+          <button class="viz-btn primary" onclick="binarySearch()">▶ Search</button>
+          <button class="viz-btn" onclick="resetSearch()">🔄 Reset</button>
+          <div class="viz-speed">
+            <label>Speed:</label>
+            <input type="range" id="search-speed" min="200" max="1500" value="600" style="width:100px;">
+          </div>
+        </div>
+        <p id="search-result" style="text-align:center; color:var(--text-muted); margin-top:0.5rem; min-height:1.5rem;"></p>
+      </div>
+
+      <div class="viz-container" style="text-align:center; padding:1.5rem;">
+        <svg width="400" height="120" viewBox="0 0 400 120">
+          <text x="200" y="20" text-anchor="middle" fill="#e2e8f0" font-size="13">Binary Search in Action</text>
+          <rect x="20" y="40" width="360" height="30" rx="4" fill="#1a1d23" stroke="#60a5fa" stroke-width="1"/>
+          <text x="200" y="60" text-anchor="middle" fill="#8b95a8" font-size="11">Step 1: Check middle of 1000 items → eliminate 500</text>
+          <rect x="20" y="80" width="180" height="30" rx="4" fill="#1a1d23" stroke="#60a5fa" stroke-width="1"/>
+          <text x="110" y="100" text-anchor="middle" fill="#8b95a8" font-size="11">Step 2: Check middle of 500 → eliminate 250</text>
+        </svg>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.5rem;">After just 10 steps, you've searched 1,000 items!</p>
+      </div>
+
+      <div class="analogy-box">
+        <strong>🏠 Real Life:</strong> Binary search is like finding a word in a dictionary. You don't check every page — you open to the middle, see if your word is before or after, and repeat. Way faster than checking page by page!
+      </div>
+    </div>
+
+    <!-- LESSON 6 -->
+    <div class="lesson-section" id="lesson-6">
+      <div class="lesson-number">Lesson 6</div>
+      <h2>Stacks & Queues: Two Ways to Organize</h2>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1rem 0;">
+        <div class="viz-container" style="text-align:center;">
+          <div style="font-weight:600; color:var(--accent); margin-bottom:1rem;">Stack (LIFO)</div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:0.25rem;">
+            <div style="font-size:0.75rem; color:var(--text-muted);">last in</div>
+            <div style="border:2px solid var(--danger); padding:0.5rem 1.5rem; border-radius:4px; background:var(--bg);">Newest</div>
+            <div style="border:2px solid var(--border); padding:0.5rem 1.5rem; border-radius:4px; background:var(--bg);">Middle</div>
+            <div style="border:2px solid var(--border); padding:0.5rem 1.5rem; border-radius:4px; background:var(--bg);">Oldest</div>
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.25rem;">first out ← No, bottom stays!</div>
+          </div>
+          <div style="margin-top:1rem; color:var(--text-muted); font-size:0.85rem;">Like a stack of plates.<br>You add to the top, remove from the top.</div>
+        </div>
+        <div class="viz-container" style="text-align:center;">
+          <div style="font-weight:600; color:var(--accent); margin-bottom:1rem;">Queue (FIFO)</div>
+          <div style="display:flex; align-items:center; justify-content:center; gap:0.25rem;">
+            <div style="font-size:0.75rem; color:var(--text-muted);">in →</div>
+            <div style="border:2px solid var(--border); padding:0.5rem 1rem; border-radius:4px; background:var(--bg);">1st</div>
+            <div style="border:2px solid var(--border); padding:0.5rem 1rem; border-radius:4px; background:var(--bg);">2nd</div>
+            <div style="border:2px solid var(--border); padding:0.5rem 1rem; border-radius:4px; background:var(--bg);">3rd</div>
+            <div style="border:2px solid var(--danger); padding:0.5rem 1rem; border-radius:4px; background:var(--bg);">New</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">→ out</div>
+          </div>
+          <div style="margin-top:1rem; color:var(--text-muted); font-size:0.85rem;">Like a line at a store.<br>First person in line is first to be served.</div>
+        </div>
+      </div>
+
+      <div class="code-block">
+<pre><span class="comment"># Stack: Last In, First Out</span>
+stack = []
+stack.append(<span class="string">"A"</span>)   <span class="comment"># push</span>
+stack.append(<span class="string">"B"</span>)
+stack.append(<span class="string">"C"</span>)
+<span class="function">print</span>(stack.pop())   <span class="comment"># C (last in, first out)</span>
+
+<span class="comment"># Queue: First In, First Out</span>
+<span class="keyword">from</span> collections <span class="keyword">import</span> deque
+queue = deque()
+queue.append(<span class="string">"A"</span>)
+queue.append(<span class="string">"B"</span>)
+queue.append(<span class="string">"C"</span>)
+<span class="function">print</span>(queue.popleft()) <span class="comment"># A (first in, first out)</span></pre>
+      </div>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="programming.html">← Code</a>
+      <a href="web.html">Web Dev →</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>Made for Yuen Hui · Learn by doing</p>
+  </footer>
+
+  <script>
+    // Bubble Sort Viz
+    let bubbleArray = [64, 34, 25, 12, 89, 45, 72, 18, 56, 9];
+    let sorting = false;
+
+    function renderBubbleBars(highlight = [], swap = [], sorted = []) {
+      const container = document.getElementById('bubble-bars');
+      container.innerHTML = '';
+      const max = Math.max(...bubbleArray);
+      bubbleArray.forEach((val, i) => {
+        const bar = document.createElement('div');
+        bar.className = 'viz-bar';
+        bar.style.height = (val / max * 180) + 'px';
+        bar.textContent = val;
+        if (swap.includes(i)) bar.classList.add('swapping');
+        else if (highlight.includes(i)) bar.classList.add('comparing');
+        else if (sorted.includes(i)) bar.classList.add('sorted');
+        container.appendChild(bar);
+      });
+    }
+
+    async function bubbleSort() {
+      if (sorting) return;
+      sorting = true;
+      const n = bubbleArray.length;
+      const speed = 1050 - parseInt(document.getElementById('bubble-speed').value);
+
+      for (let i = 0; i < n; i++) {
+        for (let j = 0; j < n - i - 1; j++) {
+          renderBubbleBars([j, j + 1], [], Array.from({length: i}, (_, k) => n - 1 - k));
+          await sleep(speed);
+          if (bubbleArray[j] > bubbleArray[j + 1]) {
+            renderBubbleBars([], [j, j + 1], Array.from({length: i}, (_, k) => n - 1 - k));
+            await sleep(speed);
+            [bubbleArray[j], bubbleArray[j + 1]] = [bubbleArray[j + 1], bubbleArray[j]];
+            renderBubbleBars([], [], Array.from({length: i}, (_, k) => n - 1 - k));
+            await sleep(speed);
+          }
+        }
+      }
+      renderBubbleBars([], [], Array.from({length: n}, (_, k) => k));
+      sorting = false;
+    }
+
+    function resetBubble() {
+      if (sorting) return;
+      bubbleArray = [64, 34, 25, 12, 89, 45, 72, 18, 56, 9];
+      renderBubbleBars();
+    }
+
+    // Selection Sort Viz
+    let selectionArray = [64, 34, 25, 12, 89, 45, 72, 18, 56, 9];
+    let selSorting = false;
+
+    function renderSelectionBars(minIdx = -1, curr = -1, sorted = []) {
+      const container = document.getElementById('selection-bars');
+      container.innerHTML = '';
+      const max = Math.max(...selectionArray);
+      selectionArray.forEach((val, i) => {
+        const bar = document.createElement('div');
+        bar.className = 'viz-bar';
+        bar.style.height = (val / max * 180) + 'px';
+        bar.textContent = val;
+        if (sorted.includes(i)) bar.classList.add('sorted');
+        else if (i === minIdx) bar.classList.add('swapping');
+        else if (i === curr) bar.classList.add('comparing');
+        container.appendChild(bar);
+      });
+    }
+
+    async function selectionSort() {
+      if (selSorting) return;
+      selSorting = true;
+      const n = selectionArray.length;
+      const speed = 1100 - parseInt(document.getElementById('selection-speed').value);
+
+      for (let i = 0; i < n; i++) {
+        let minIdx = i;
+        for (let j = i + 1; j < n; j++) {
+          renderSelectionBars(minIdx, j, Array.from({length: i}, (_, k) => k));
+          await sleep(speed);
+          if (selectionArray[j] < selectionArray[minIdx]) {
+            minIdx = j;
+          }
+        }
+        if (minIdx !== i) {
+          renderSelectionBars(minIdx, i, Array.from({length: i}, (_, k) => k));
+          await sleep(speed);
+          [selectionArray[i], selectionArray[minIdx]] = [selectionArray[minIdx], selectionArray[i]];
+        }
+        renderSelectionBars(-1, -1, Array.from({length: i + 1}, (_, k) => k));
+        await sleep(speed);
+      }
+      selSorting = false;
+    }
+
+    function resetSelection() {
+      if (selSorting) return;
+      selectionArray = [64, 34, 25, 12, 89, 45, 72, 18, 56, 9];
+      renderSelectionBars();
+    }
+
+    // Binary Search Viz
+    const searchData = [2, 5, 8, 12, 16, 23, 38, 45, 56, 67, 78, 89, 95, 101, 120];
+    let searching = false;
+
+    function renderSearchBars(low = -1, high = -1, mid = -1, found = -1) {
+      const container = document.getElementById('search-bars');
+      container.innerHTML = '';
+      searchData.forEach((val, i) => {
+        const bar = document.createElement('div');
+        bar.className = 'viz-bar';
+        bar.style.height = '50px';
+        bar.style.width = '40px';
+        bar.style.fontSize = '0.7rem';
+        bar.textContent = val;
+        if (i === found) bar.classList.add('sorted');
+        else if (i === mid) bar.classList.add('swapping');
+        else if (i >= low && i <= high) bar.classList.add('comparing');
+        else bar.style.opacity = '0.3';
+        container.appendChild(bar);
+      });
+    }
+
+    async function binarySearch() {
+      if (searching) return;
+      searching = true;
+      const target = parseInt(document.getElementById('search-target').value);
+      const speed = 1700 - parseInt(document.getElementById('search-speed').value);
+      const result = document.getElementById('search-result');
+
+      let left = 0, right = searchData.length - 1;
+
+      while (left <= right) {
+        const mid = Math.floor((left + right) / 2);
+        renderSearchBars(left, right, mid, -1);
+        result.textContent = `Checking index ${mid}: value is ${searchData[mid]}`;
+        await sleep(speed);
+
+        if (searchData[mid] === target) {
+          renderSearchBars(-1, -1, -1, mid);
+          result.textContent = `✅ Found ${target} at index ${mid}!`;
+          result.style.color = 'var(--success)';
+          searching = false;
+          return;
+        } else if (searchData[mid] < target) {
+          left = mid + 1;
+        } else {
+          right = mid - 1;
+        }
+      }
+
+      renderSearchBars(-1, -1, -1, -1);
+      result.textContent = `❌ ${target} not found in the list.`;
+      result.style.color = 'var(--danger)';
+      searching = false;
+    }
+
+    function resetSearch() {
+      if (searching) return;
+      renderSearchBars();
+      const result = document.getElementById('search-result');
+      result.textContent = '';
+      result.style.color = '';
+    }
+
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    // Init
+    renderBubbleBars();
+    renderSelectionBars();
+    renderSearchBars();
+  </script>
+</body>
+</html>

@@ -43,7 +43,7 @@
     <!-- HOW TO USE THIS PAGE -->
     <div class="callout" style="margin-bottom:2rem;">
       <div class="callout-title">📖 How to Use These Lessons</div>
-      <p>Each lesson has 4 parts: <strong>Learn</strong> (explanation), <strong>Try It</strong> (run code), <strong>Exercise</strong> (practice), and <strong>Checkpoint</strong> (quiz). Do them in order. Don't skip the exercises — that's where the real learning happens.</p>
+      <p>Each lesson has: <strong>Learn</strong> (read the explanation), <strong>Try It</strong> (run the example), <strong>Your Turn</strong> (blank space for you to code), and <strong>Answer</strong> (check your work). Type your code in the blank boxes and click Run.</p>
     </div>
 
     <!-- LESSON 1 -->
@@ -83,19 +83,27 @@ print("I am learning to code")</textarea>
       </div>
 
       <div class="exercise-box">
-        <h4>✏️ Exercise 1.1: Introduce Yourself</h4>
-        <p>Write code that prints:</p>
-        <ul>
-          <li>Your name</li>
-          <li>Your age</li>
-          <li>One thing you like</li>
-        </ul>
-        <details class="solution">
-          <summary>👀 Show Solution</summary>
-          <pre><code>print("My name is Yuen Hui")
+        <h4>✏️ Your Turn: Introduce Yourself</h4>
+        <p>Type code that prints your name, age, and one thing you like:</p>
+        
+        <div class="code-runner">
+          <div class="code-runner-header">
+            <span>📝 Type your code here</span>
+            <button class="run-btn" onclick="runPython(this)">▶ Run</button>
+          </div>
+          <textarea class="code-input" spellcheck="false" placeholder="# Type your code here
+# Example: print("Your name")
+
+"></textarea>
+          <div class="code-output">Click Run to see output...</div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <pre style="margin:0;"><code>print("My name is Yuen Hui")
 print("I am 19 years old")
 print("I like learning to code")</code></pre>
-        </details>
+        </div>
       </div>
 
       <div class="checkpoint">
@@ -183,22 +191,28 @@ print(name, "is", age, "years old")</textarea>
       </div>
 
       <div class="exercise-box">
-        <h4>✏️ Exercise 2.1: Create Your Profile</h4>
-        <p>Create variables for:</p>
-        <ol>
-          <li>Your name (string)</li>
-          <li>Your age (number)</li>
-          <li>Your favorite number (number)</li>
-          <li>Your hobby (string)</li>
-        </ol>
-        <p>Then print a sentence using all four variables.</p>
-        <details class="hint-box">
-          <summary>💡 Hint</summary>
-          <p>Strings need quotes. Numbers don't. Use commas in print() to combine them.</p>
-        </details>
-        <details class="solution">
-          <summary>👀 Show Solution</summary>
-          <pre><code>name = "Yuen Hui"
+        <h4>✏️ Your Turn: Create Your Profile</h4>
+        <p>Create 4 variables (name, age, fav_num, hobby) and print them:</p>
+        
+        <div class="code-runner">
+          <div class="code-runner-header">
+            <span>📝 Type your code here</span>
+            <button class="run-btn" onclick="runPython(this)">▶ Run</button>
+          </div>
+          <textarea class="code-input" spellcheck="false" placeholder="# Create your variables here
+# name = 
+# age = 
+# fav_num = 
+# hobby = 
+
+# Then print them
+"></textarea>
+          <div class="code-output">Click Run to see output...</div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <pre style="margin:0;"><code>name = "Yuen Hui"
 age = 19
 fav_num = 7
 hobby = "coding"
@@ -206,7 +220,7 @@ hobby = "coding"
 print(name, "is", age, "years old.")
 print("Their favorite number is", fav_num)
 print("They enjoy", hobby)</code></pre>
-        </details>
+        </div>
       </div>
 
       <div class="checkpoint">
@@ -268,21 +282,33 @@ print("2 to the power 5 =", 2 ** 5)</textarea>
       </div>
 
       <div class="exercise-box">
-        <h4>✏️ Exercise 3.1: Shopping Calculator</h4>
-        <p>You have $50. You buy 3 items that cost $12.50 each. Calculate:</p>
-        <ol>
-          <li>Total cost</li>
-          <li>Money left</li>
-          <li>Tax (8% of total cost)</li>
-          <li>Final total (cost + tax)</li>
-        </ol>
-        <details class="hint-box">
-          <summary>💡 Hint</summary>
-          <p>Tax = total * 0.08. Use variables for each value.</p>
-        </details>
-        <details class="solution">
-          <summary>👀 Show Solution</summary>
-          <pre><code>budget = 50
+        <h4>✏️ Your Turn: Shopping Calculator</h4>
+        <p>You have $50. You buy 3 items at $12.50 each. Calculate total cost, money left, tax (8%), and final total:</p>
+        
+        <div class="code-runner">
+          <div class="code-runner-header">
+            <span>📝 Type your code here</span>
+            <button class="run-btn" onclick="runPython(this)">▶ Run</button>
+          </div>
+          <textarea class="code-input" spellcheck="false" placeholder="# Set up your variables
+# budget = 
+# price = 
+# quantity = 
+
+# Do the calculations
+# total_cost = 
+# money_left = 
+# tax = 
+# final_total = 
+
+# Print the results
+"></textarea>
+          <div class="code-output">Click Run to see output...</div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <pre style="margin:0;"><code>budget = 50
 price = 12.50
 quantity = 3
 
@@ -295,7 +321,7 @@ print("Total cost:", total_cost)
 print("Money left:", money_left)
 print("Tax:", tax)
 print("Final total:", final_total)</code></pre>
-        </details>
+        </div>
       </div>
 
       <div class="checkpoint">
@@ -364,22 +390,34 @@ print("Contains 'Yuen'?", "Yuen" in full)</textarea>
       </div>
 
       <div class="exercise-box">
-        <h4>✏️ Exercise 4.1: Email Generator</h4>
-        <p>Create an email address from a first name and last name:</p>
-        <ol>
-          <li>Create variables: first = "john", last = "doe"</li>
-          <li>Combine them into: john.doe@email.com</li>
-          <li>Print the email</li>
-          <li>Print the length of the email</li>
-        </ol>
-        <details class="solution">
-          <summary>👀 Show Solution</summary>
-          <pre><code>first = "john"
+        <h4>✏️ Your Turn: Email Generator</h4>
+        <p>Create an email from first name + last name. Print the email and its length:</p>
+        
+        <div class="code-runner">
+          <div class="code-runner-header">
+            <span>📝 Type your code here</span>
+            <button class="run-btn" onclick="runPython(this)">▶ Run</button>
+          </div>
+          <textarea class="code-input" spellcheck="false" placeholder="# Create variables
+# first = 
+# last = 
+
+# Combine into email
+# email = 
+
+# Print results
+"></textarea>
+          <div class="code-output">Click Run to see output...</div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <pre style="margin:0;"><code>first = "john"
 last = "doe"
 email = first + "." + last + "@email.com"
 print("Email:", email)
 print("Length:", len(email))</code></pre>
-        </details>
+        </div>
       </div>
 
       <div class="checkpoint">
@@ -463,18 +501,29 @@ else:
       </div>
 
       <div class="exercise-box">
-        <h4>✏️ Exercise 5.1: Grade Checker</h4>
-        <p>Write code that checks a score and prints the grade:</p>
-        <ul>
-          <li>90+ → "A"</li>
-          <li>80-89 → "B"</li>
-          <li>70-79 → "C"</li>
-          <li>60-69 → "D"</li>
-          <li>Below 60 → "F"</li>
-        </ul>
-        <details class="solution">
-          <summary>👀 Show Solution</summary>
-          <pre><code>score = 85
+        <h4>✏️ Your Turn: Grade Checker</h4>
+        <p>Check a score and print the grade (A=90+, B=80+, C=70+, D=60+, F=below 60):</p>
+        
+        <div class="code-runner">
+          <div class="code-runner-header">
+            <span>📝 Type your code here</span>
+            <button class="run-btn" onclick="runPython(this)">▶ Run</button>
+          </div>
+          <textarea class="code-input" spellcheck="false" placeholder="# Set the score
+# score = 
+
+# Check the grade with if/elif/else
+# if score >= 90:
+#     print("A")
+# elif ...
+
+"></textarea>
+          <div class="code-output">Click Run to see output...</div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <pre style="margin:0;"><code>score = 85
 
 if score >= 90:
     print("A")
@@ -486,7 +535,7 @@ elif score >= 60:
     print("D")
 else:
     print("F")</code></pre>
-        </details>
+        </div>
       </div>
 
       <div class="checkpoint">
@@ -566,30 +615,56 @@ for fruit in fruits:
       </div>
 
       <div class="exercise-box">
-        <h4>✏️ Exercise 6.1: Multiplication Table</h4>
-        <p>Print the multiplication table for 7 (7×1 through 7×10).</p>
-        <details class="hint-box">
-          <summary>💡 Hint</summary>
-          <p>Use <code>for i in range(1, 11):</code> and multiply by 7 each time.</p>
-        </details>
-        <details class="solution">
-          <summary>👀 Show Solution</summary>
-          <pre><code>for i in range(1, 11):
+        <h4>✏️ Your Turn: Multiplication Table</h4>
+        <p>Print the 7 times table (7×1 to 7×10):</p>
+        
+        <div class="code-runner">
+          <div class="code-runner-header">
+            <span>📝 Type your code here</span>
+            <button class="run-btn" onclick="runPython(this)">▶ Run</button>
+          </div>
+          <textarea class="code-input" spellcheck="false" placeholder="# Use a for loop
+# for i in range(...):
+#     print(...)
+
+"></textarea>
+          <div class="code-output">Click Run to see output...</div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <pre style="margin:0;"><code>for i in range(1, 11):
     print("7 x", i, "=", 7 * i)</code></pre>
-        </details>
+        </div>
       </div>
 
       <div class="exercise-box">
-        <h4>✏️ Exercise 6.2: Countdown</h4>
-        <p>Use a while loop to count down from 10 to 1, then print "Blast off!"</p>
-        <details class="solution">
-          <summary>👀 Show Solution</summary>
-          <pre><code>count = 10
+        <h4>✏️ Your Turn: Countdown</h4>
+        <p>Use a while loop to count down from 10 to 1, then print "Blast off!":</p>
+        
+        <div class="code-runner">
+          <div class="code-runner-header">
+            <span>📝 Type your code here</span>
+            <button class="run-btn" onclick="runPython(this)">▶ Run</button>
+          </div>
+          <textarea class="code-input" spellcheck="false" placeholder="# Set starting count
+# count = 
+
+# While loop
+# while ...
+
+"></textarea>
+          <div class="code-output">Click Run to see output...</div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <pre style="margin:0;"><code>count = 10
 while count > 0:
     print(count)
     count = count - 1
 print("Blast off!")</code></pre>
-        </details>
+        </div>
       </div>
 
       <div class="checkpoint">
@@ -671,16 +746,31 @@ print("3 + 7 =", add(3, 7))</textarea>
       </div>
 
       <div class="exercise-box">
-        <h4>✏️ Exercise 7.1: Area Calculator</h4>
-        <p>Write functions to calculate:</p>
-        <ol>
-          <li><code>area_rectangle(width, height)</code> — returns width * height</li>
-          <li><code>area_circle(radius)</code> — returns 3.14 * radius * radius</li>
-          <li>Test both with sample values</li>
-        </ol>
-        <details class="solution">
-          <summary>👀 Show Solution</summary>
-          <pre><code>def area_rectangle(width, height):
+        <h4>✏️ Your Turn: Area Calculator</h4>
+        <p>Write two functions: area_rectangle(width, height) and area_circle(radius). Then test them:</p>
+        
+        <div class="code-runner">
+          <div class="code-runner-header">
+            <span>📝 Type your code here</span>
+            <button class="run-btn" onclick="runPython(this)">▶ Run</button>
+          </div>
+          <textarea class="code-input" spellcheck="false" placeholder="# Define your functions
+# def area_rectangle(width, height):
+#     ...
+
+# def area_circle(radius):
+#     ...
+
+# Test them
+# print(...)
+
+"></textarea>
+          <div class="code-output">Click Run to see output...</div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <pre style="margin:0;"><code>def area_rectangle(width, height):
     return width * height
 
 def area_circle(radius):
@@ -688,7 +778,7 @@ def area_circle(radius):
 
 print("Rectangle 5x3:", area_rectangle(5, 3))
 print("Circle r=4:", area_circle(4))</code></pre>
-        </details>
+        </div>
       </div>
 
       <div class="checkpoint">
@@ -762,24 +852,43 @@ for f in fruits:
       </div>
 
       <div class="exercise-box">
-        <h4>✏️ Exercise 8.1: Shopping List</h4>
-        <p>Create a shopping list with 5 items. Then:</p>
-        <ol>
-          <li>Print the first item</li>
-          <li>Print the total number of items</li>
-          <li>Add one more item</li>
-          <li>Remove the second item</li>
-          <li>Print the final list</li>
-        </ol>
-        <details class="solution">
-          <summary>👀 Show Solution</summary>
-          <pre><code>shopping = ["milk", "eggs", "bread", "butter", "cheese"]
+        <h4>✏️ Your Turn: Shopping List</h4>
+        <p>Create a list with 5 items. Print first item, count, add one, remove second, print final:</p>
+        
+        <div class="code-runner">
+          <div class="code-runner-header">
+            <span>📝 Type your code here</span>
+            <button class="run-btn" onclick="runPython(this)">▶ Run</button>
+          </div>
+          <textarea class="code-input" spellcheck="false" placeholder="# Create list
+# shopping = [...]
+
+# Print first item
+# print(...)
+
+# Print count
+# print(...)
+
+# Add and remove
+# shopping.append(...)
+# shopping.remove(...)
+
+# Print final
+# print(...)
+
+"></textarea>
+          <div class="code-output">Click Run to see output...</div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <pre style="margin:0;"><code>shopping = ["milk", "eggs", "bread", "butter", "cheese"]
 print("First:", shopping[0])
 print("Total:", len(shopping))
 shopping.append("juice")
 shopping.remove("eggs")
 print("Final:", shopping)</code></pre>
-        </details>
+        </div>
       </div>
 
       <div class="checkpoint">
@@ -852,15 +961,32 @@ for key, value in student.items():
       </div>
 
       <div class="exercise-box">
-        <h4>✏️ Exercise 9.1: Movie Database</h4>
-        <p>Create a dictionary for a movie with:</p>
-        <ul>
-          <li>title, year, director, rating</li>
-        </ul>
-        <p>Print each piece of info. Then update the rating.</p>
-        <details class="solution">
-          <summary>👀 Show Solution</summary>
-          <pre><code>movie = {
+        <h4>✏️ Your Turn: Movie Database</h4>
+        <p>Create a dictionary with title, year, director, rating. Print each, then update rating:</p>
+        
+        <div class="code-runner">
+          <div class="code-runner-header">
+            <span>📝 Type your code here</span>
+            <button class="run-btn" onclick="runPython(this)">▶ Run</button>
+          </div>
+          <textarea class="code-input" spellcheck="false" placeholder="# Create dictionary
+# movie = {
+#     "title": ...
+# }
+
+# Print info
+# print(movie["title"])
+
+# Update rating
+# movie["rating"] = 
+
+"></textarea>
+          <div class="code-output">Click Run to see output...</div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <pre style="margin:0;"><code>movie = {
     "title": "Inception",
     "year": 2010,
     "director": "Nolan",
@@ -873,7 +999,7 @@ print("Rating:", movie["rating"])
 
 movie["rating"] = 9.0
 print("New rating:", movie["rating"])</code></pre>
-        </details>
+        </div>
       </div>
 
       <div class="checkpoint">
@@ -919,17 +1045,31 @@ print("10 / 5 =", calculator(10, 5, "/"))</textarea>
       </div>
 
       <div class="exercise-box">
-        <h4>🎯 Final Challenges</h4>
-        <p>Complete these to finish the course:</p>
-        <ol>
-          <li><strong>Add operations:</strong> Add power (**) and remainder (%) to the calculator</li>
-          <li><strong>Error handling:</strong> Make it handle divide by zero gracefully</li>
-          <li><strong>Loop it:</strong> Make it loop until user types "quit" (use input())</li>
-          <li><strong>Memory:</strong> Store the last result and let user use it in next calculation</li>
-        </ol>
-        <details class="solution">
-          <summary>👀 Show Challenge 1 & 2 Solution</summary>
-          <pre><code>def calculator(a, b, operation):
+        <h4>🎯 Your Turn: Final Challenge</h4>
+        <p>Add power (**), remainder (%), and divide-by-zero handling to the calculator:</p>
+        
+        <div class="code-runner">
+          <div class="code-runner-header">
+            <span>📝 Type your code here</span>
+            <button class="run-btn" onclick="runPython(this)">▶ Run</button>
+          </div>
+          <textarea class="code-input" spellcheck="false" placeholder="# Complete the calculator
+# def calculator(a, b, operation):
+#     if operation == "+":
+#         return a + b
+#     # Add the rest here
+
+# Test it
+# print(calculator(10, 0, "/"))
+# print(calculator(2, 5, "**"))
+
+"></textarea>
+          <div class="code-output">Click Run to see output...</div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <pre style="margin:0;"><code>def calculator(a, b, operation):
     if operation == "+":
         return a + b
     elif operation == "-":
@@ -949,7 +1089,7 @@ print("10 / 5 =", calculator(10, 5, "/"))</textarea>
 
 print("10 / 0 =", calculator(10, 0, "/"))
 print("2 ** 5 =", calculator(2, 5, "**"))</code></pre>
-        </details>
+        </div>
       </div>
 
       <div class="callout" style="background:var(--success-dim); border-color:var(--success);">

@@ -91,10 +91,10 @@ print("I am learning to code")</textarea>
             <span>📝 Type your code here</span>
             <button class="run-btn" onclick="runPython(this)">▶ Run</button>
           </div>
-          <textarea class="code-input" spellcheck="false" placeholder="# Type your code here
-# Example: print("Your name")
-
-"></textarea>
+          <textarea class="code-input" spellcheck="false"># Type your code here
+print("Your name")
+print("Your age")
+print("Something you like")</textarea>
           <div class="code-output">Click Run to see output...</div>
         </div>
 
@@ -199,14 +199,16 @@ print(name, "is", age, "years old")</textarea>
             <span>📝 Type your code here</span>
             <button class="run-btn" onclick="runPython(this)">▶ Run</button>
           </div>
-          <textarea class="code-input" spellcheck="false" placeholder="# Create your variables here
-# name = 
-# age = 
-# fav_num = 
-# hobby = 
+          <textarea class="code-input" spellcheck="false"># Create your variables (fill in your own values)
+name = "Your Name"
+age = 19
+fav_num = 7
+hobby = "coding"
 
 # Then print them
-"></textarea>
+print(name)
+print(age)
+print(name, "is", age, "years old")</textarea>
           <div class="code-output">Click Run to see output...</div>
         </div>
 
@@ -290,19 +292,22 @@ print("2 to the power 5 =", 2 ** 5)</textarea>
             <span>📝 Type your code here</span>
             <button class="run-btn" onclick="runPython(this)">▶ Run</button>
           </div>
-          <textarea class="code-input" spellcheck="false" placeholder="# Set up your variables
-# budget = 
-# price = 
-# quantity = 
+          <textarea class="code-input" spellcheck="false"># Set up your variables
+budget = 50
+price = 12.50
+quantity = 3
 
 # Do the calculations
-# total_cost = 
-# money_left = 
-# tax = 
-# final_total = 
+total_cost = price * quantity
+money_left = budget - total_cost
+tax = total_cost * 0.08
+final_total = total_cost + tax
 
 # Print the results
-"></textarea>
+print("Total cost:", total_cost)
+print("Money left:", money_left)
+print("Tax:", tax)
+print("Final total:", final_total)</textarea>
           <div class="code-output">Click Run to see output...</div>
         </div>
 
@@ -398,15 +403,16 @@ print("Contains 'Yuen'?", "Yuen" in full)</textarea>
             <span>📝 Type your code here</span>
             <button class="run-btn" onclick="runPython(this)">▶ Run</button>
           </div>
-          <textarea class="code-input" spellcheck="false" placeholder="# Create variables
-# first = 
-# last = 
+          <textarea class="code-input" spellcheck="false"># Create variables
+first = "john"
+last = "doe"
 
 # Combine into email
-# email = 
+email = first + "." + last + "@email.com"
 
 # Print results
-"></textarea>
+print("Email:", email)
+print("Length:", len(email))</textarea>
           <div class="code-output">Click Run to see output...</div>
         </div>
 
@@ -509,15 +515,20 @@ else:
             <span>📝 Type your code here</span>
             <button class="run-btn" onclick="runPython(this)">▶ Run</button>
           </div>
-          <textarea class="code-input" spellcheck="false" placeholder="# Set the score
-# score = 
+          <textarea class="code-input" spellcheck="false"># Set the score
+score = 85
 
 # Check the grade with if/elif/else
-# if score >= 90:
-#     print("A")
-# elif ...
-
-"></textarea>
+if score >= 90:
+    print("A")
+elif score >= 80:
+    print("B")
+elif score >= 70:
+    print("C")
+elif score >= 60:
+    print("D")
+else:
+    print("F")</textarea>
           <div class="code-output">Click Run to see output...</div>
         </div>
 
@@ -623,11 +634,9 @@ for fruit in fruits:
             <span>📝 Type your code here</span>
             <button class="run-btn" onclick="runPython(this)">▶ Run</button>
           </div>
-          <textarea class="code-input" spellcheck="false" placeholder="# Use a for loop
-# for i in range(...):
-#     print(...)
-
-"></textarea>
+          <textarea class="code-input" spellcheck="false"># Use a for loop
+for i in range(1, 11):
+    print("7 x", i, "=", 7 * i)</textarea>
           <div class="code-output">Click Run to see output...</div>
         </div>
 
@@ -647,13 +656,14 @@ for fruit in fruits:
             <span>📝 Type your code here</span>
             <button class="run-btn" onclick="runPython(this)">▶ Run</button>
           </div>
-          <textarea class="code-input" spellcheck="false" placeholder="# Set starting count
-# count = 
+          <textarea class="code-input" spellcheck="false"># Set starting count
+count = 10
 
 # While loop
-# while ...
-
-"></textarea>
+while count > 0:
+    print(count)
+    count = count - 1
+print("Blast off!")</textarea>
           <div class="code-output">Click Run to see output...</div>
         </div>
 
@@ -754,17 +764,16 @@ print("3 + 7 =", add(3, 7))</textarea>
             <span>📝 Type your code here</span>
             <button class="run-btn" onclick="runPython(this)">▶ Run</button>
           </div>
-          <textarea class="code-input" spellcheck="false" placeholder="# Define your functions
-# def area_rectangle(width, height):
-#     ...
+          <textarea class="code-input" spellcheck="false"># Define your functions
+def area_rectangle(width, height):
+    return width * height
 
-# def area_circle(radius):
-#     ...
+def area_circle(radius):
+    return 3.14 * radius * radius
 
 # Test them
-# print(...)
-
-"></textarea>
+print("Rectangle 5x3:", area_rectangle(5, 3))
+print("Circle r=4:", area_circle(4))</textarea>
           <div class="code-output">Click Run to see output...</div>
         </div>
 
@@ -860,23 +869,21 @@ for f in fruits:
             <span>📝 Type your code here</span>
             <button class="run-btn" onclick="runPython(this)">▶ Run</button>
           </div>
-          <textarea class="code-input" spellcheck="false" placeholder="# Create list
-# shopping = [...]
+          <textarea class="code-input" spellcheck="false"># Create list
+shopping = ["milk", "eggs", "bread", "butter", "cheese"]
 
 # Print first item
-# print(...)
+print("First:", shopping[0])
 
 # Print count
-# print(...)
+print("Total:", len(shopping))
 
 # Add and remove
-# shopping.append(...)
-# shopping.remove(...)
+shopping.append("juice")
+shopping.remove("eggs")
 
 # Print final
-# print(...)
-
-"></textarea>
+print("Final:", shopping)</textarea>
           <div class="code-output">Click Run to see output...</div>
         </div>
 
@@ -969,18 +976,22 @@ for key, value in student.items():
             <span>📝 Type your code here</span>
             <button class="run-btn" onclick="runPython(this)">▶ Run</button>
           </div>
-          <textarea class="code-input" spellcheck="false" placeholder="# Create dictionary
-# movie = {
-#     "title": ...
-# }
+          <textarea class="code-input" spellcheck="false"># Create dictionary
+movie = {
+    "title": "Inception",
+    "year": 2010,
+    "director": "Nolan",
+    "rating": 8.8
+}
 
 # Print info
-# print(movie["title"])
+print(movie["title"], "(", movie["year"], ")")
+print("Directed by:", movie["director"])
+print("Rating:", movie["rating"])
 
 # Update rating
-# movie["rating"] = 
-
-"></textarea>
+movie["rating"] = 9.0
+print("New rating:", movie["rating"])</textarea>
           <div class="code-output">Click Run to see output...</div>
         </div>
 
@@ -1053,17 +1064,28 @@ print("10 / 5 =", calculator(10, 5, "/"))</textarea>
             <span>📝 Type your code here</span>
             <button class="run-btn" onclick="runPython(this)">▶ Run</button>
           </div>
-          <textarea class="code-input" spellcheck="false" placeholder="# Complete the calculator
-# def calculator(a, b, operation):
-#     if operation == "+":
-#         return a + b
-#     # Add the rest here
+          <textarea class="code-input" spellcheck="false"># Complete the calculator
+def calculator(a, b, operation):
+    if operation == "+":
+        return a + b
+    elif operation == "-":
+        return a - b
+    elif operation == "*":
+        return a * b
+    elif operation == "/":
+        if b == 0:
+            return "Error: can't divide by zero"
+        return a / b
+    elif operation == "**":
+        return a ** b
+    elif operation == "%":
+        return a % b
+    else:
+        return "Unknown operation"
 
 # Test it
-# print(calculator(10, 0, "/"))
-# print(calculator(2, 5, "**"))
-
-"></textarea>
+print("10 / 0 =", calculator(10, 0, "/"))
+print("2 ** 5 =", calculator(2, 5, "**"))</textarea>
           <div class="code-output">Click Run to see output...</div>
         </div>
 

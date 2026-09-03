@@ -296,7 +296,9 @@ section h2 {
   font-size: 0.85rem;
   min-height: 50px;
   white-space: pre-wrap;
+  word-break: break-word;
   color: var(--text-muted);
+  line-height: 1.6;
 }
 
 .code-output.has-content { color: var(--text); }

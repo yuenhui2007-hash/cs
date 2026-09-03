@@ -205,10 +205,10 @@ age = 19
 fav_num = 7
 hobby = "coding"
 
-# Then print them
-print(name)
-print(age)
-print(name, "is", age, "years old")</textarea>
+# Print a sentence using all four variables
+print(name, "is", age, "years old.")
+print("Favorite number:", fav_num)
+print("Hobby:", hobby)</textarea>
           <div class="code-output">Click Run to see output...</div>
         </div>
 
@@ -1162,6 +1162,9 @@ print("2 ** 5 =", calculator(2, 5, "**"))</code></pre>
 
         pyodide.setStdout({ batched: (text) => {
           output.textContent += text;
+          if (!text.endsWith('\n')) {
+            output.textContent += '\n';
+          }
           output.classList.add('has-content');
         }});
 

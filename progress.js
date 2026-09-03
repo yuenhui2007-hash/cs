@@ -1,5 +1,6 @@
 // Progress tracking using localStorage
 const STORAGE_KEY = 'cs-learning-progress';
+const HOURS_KEY = 'cs-learning-hours';
 
 function getProgress() {
   try {
@@ -57,6 +58,92 @@ function getCodeRuns() {
   return getProgress().codeRuns || 0;
 }
 
+// ── Weekly Study Hours ──────────────────────────────────────────
+
+function getWeeklyHours() {
+  try {
+    return JSON.parse(localStorage.getItem(HOURS_KEY)) || { goal: 5, actual: 0, weekStart: getWeekStart() };
+  } catch {
+    return { goal: 5, actual: 0, weekStart: getWeekStart() };
+  }
+}
+
+function saveWeeklyHours(data) {
+  localStorage.setItem(HOURS_KEY, JSON.stringify(data));
+}
+
+function getWeekStart() {
+  const d = new Date();
+  const day = d.getDay(); // 0 = Sunday
+  const diff = d.getDate() - day;
+  const start = new Date(d.setDate(diff));
+  start.setHours(0, 0, 0, 0);
+  return start.toISOString();
+}
+
+function isCurrentWeek(storedWeekStart) {
+  return storedWeekStart === getWeekStart();
+}
+
+function setWeeklyGoal(hours) {
+  const h = getWeeklyHours();
+  h.goal = Math.max(0, Math.min(168, parseFloat(hours) || 0));
+  if (!isCurrentWeek(h.weekStart)) {
+    h.actual = 0;
+    h.weekStart = getWeekStart();
+  }
+  saveWeeklyHours(h);
+  updateStudyHoursUI();
+}
+
+function addStudyHours(hours) {
+  const h = getWeeklyHours();
+  if (!isCurrentWeek(h.weekStart)) {
+    h.actual = 0;
+    h.weekStart = getWeekStart();
+  }
+  h.actual += Math.max(0, parseFloat(hours) || 0);
+  saveWeeklyHours(h);
+  updateStudyHoursUI();
+}
+
+function setStudyHoursActual(hours) {
+  const h = getWeeklyHours();
+  h.actual = Math.max(0, parseFloat(hours) || 0);
+  if (!isCurrentWeek(h.weekStart)) {
+    h.weekStart = getWeekStart();
+  }
+  saveWeeklyHours(h);
+  updateStudyHoursUI();
+}
+
+function updateStudyHoursUI() {
+  const h = getWeeklyHours();
+  if (!isCurrentWeek(h.weekStart)) {
+    h.actual = 0;
+    h.weekStart = getWeekStart();
+    saveWeeklyHours(h);
+  }
+
+  const goalEl = document.getElementById('studyGoal');
+  const actualEl = document.getElementById('studyActual');
+  const barEl = document.getElementById('studyBar');
+  const pctEl = document.getElementById('studyPct');
+  const inputGoalEl = document.getElementById('inputGoal');
+  const inputActualEl = document.getElementById('inputActual');
+
+  if (goalEl) goalEl.textContent = h.goal;
+  if (actualEl) actualEl.textContent = h.actual.toFixed(1);
+  if (pctEl) pctEl.textContent = Math.min(100, Math.round((h.actual / h.goal) * 100)) + '%';
+  if (barEl) {
+    const pct = Math.min(100, Math.round((h.actual / h.goal) * 100));
+    barEl.style.width = pct + '%';
+    barEl.style.background = pct >= 100 ? '#34d399' : '#60a5fa';
+  }
+  if (inputGoalEl) inputGoalEl.value = h.goal;
+  if (inputActualEl) inputActualEl.value = h.actual.toFixed(1);
+}
+
 function updateUI() {
   // Update hero stats
   const completedEl = document.getElementById('completedModules');
@@ -95,4 +182,7 @@ function updateUI() {
 }
 
 // Initialize
-document.addEventListener('DOMContentLoaded', updateUI);
+document.addEventListener('DOMContentLoaded', () => {
+  updateUI();
+  updateStudyHoursUI();
+});

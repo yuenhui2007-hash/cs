@@ -527,6 +527,98 @@ footer {
   border-top: 1px solid var(--border);
 }
 
+/* Study Hours Widget */
+.study-hours-section {
+  max-width: 480px;
+  margin: 0 auto 2rem;
+}
+
+.study-hours-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.study-hours-card h3 {
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.study-bar-bg {
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  height: 20px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.study-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: var(--radius-sm);
+  transition: width 0.4s ease, background 0.3s ease;
+  width: 0%;
+}
+
+.study-stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.study-stats strong {
+  color: var(--text);
+}
+
+.study-edit {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.study-edit label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.study-edit input {
+  width: 70px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.study-edit input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.study-edit button {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.study-edit button:hover {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+
 /* Exercise Box */
 .exercise-box {
   background: var(--surface);

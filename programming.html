@@ -24,14 +24,49 @@
     <div class="lesson-header">
       <div class="breadcrumb">CS Learning Hub / Learn to Code</div>
       <h1>💻 Learn to Code (Python)</h1>
-      <p style="color: var(--text-muted);">10 tiny lessons. No prior knowledge needed.</p>
+      <p style="color: var(--text-muted);">10 lessons with exercises, checkpoints, and projects. No prior knowledge needed.</p>
+      
+      <div class="lesson-progress" id="prog-bar">
+        <div class="lesson-progress-dot" title="Lesson 1"></div>
+        <div class="lesson-progress-dot" title="Lesson 2"></div>
+        <div class="lesson-progress-dot" title="Lesson 3"></div>
+        <div class="lesson-progress-dot" title="Lesson 4"></div>
+        <div class="lesson-progress-dot" title="Lesson 5"></div>
+        <div class="lesson-progress-dot" title="Lesson 6"></div>
+        <div class="lesson-progress-dot" title="Lesson 7"></div>
+        <div class="lesson-progress-dot" title="Lesson 8"></div>
+        <div class="lesson-progress-dot" title="Lesson 9"></div>
+        <div class="lesson-progress-dot" title="Lesson 10"></div>
+      </div>
+    </div>
+
+    <!-- HOW TO USE THIS PAGE -->
+    <div class="callout" style="margin-bottom:2rem;">
+      <div class="callout-title">📖 How to Use These Lessons</div>
+      <p>Each lesson has 4 parts: <strong>Learn</strong> (explanation), <strong>Try It</strong> (run code), <strong>Exercise</strong> (practice), and <strong>Checkpoint</strong> (quiz). Do them in order. Don't skip the exercises — that's where the real learning happens.</p>
     </div>
 
     <!-- LESSON 1 -->
-    <div class="lesson-section" id="lesson-1">
+    <div class="lesson-section" id="lesson-1" data-lesson="prog-hello">
       <div class="lesson-number">Lesson 1</div>
       <h2>Print: Talk to the Computer</h2>
-      <p>The simplest thing you can do: tell the computer to print some text.</p>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>What is print()?</h4>
+            <p><code>print()</code> is a command that shows text on the screen. It's the simplest way to make your program output something. Everything inside the quotes gets displayed.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Try it yourself</h4>
+            <p>Click the Run button below. Then change the text inside the quotes and run again.</p>
+          </div>
+        </div>
+      </div>
 
       <div class="code-runner">
         <div class="code-runner-header">
@@ -47,16 +82,59 @@ print("I am learning to code")</textarea>
         <strong>🏠 Real Life:</strong> <code>print()</code> is like speaking out loud. Whatever you put inside the quotes, the computer says it back.
       </div>
 
+      <div class="exercise-box">
+        <h4>✏️ Exercise 1.1: Introduce Yourself</h4>
+        <p>Write code that prints:</p>
+        <ul>
+          <li>Your name</li>
+          <li>Your age</li>
+          <li>One thing you like</li>
+        </ul>
+        <details class="solution">
+          <summary>👀 Show Solution</summary>
+          <pre><code>print("My name is Yuen Hui")
+print("I am 19 years old")
+print("I like learning to code")</code></pre>
+        </details>
+      </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 1</h4>
+        <p>What will this code print? <code>print("5 + 3")</code></p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">8</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">5 + 3</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">Error</button>
+        </div>
+        <p class="explain" style="display:none; margin-top:0.5rem; color:var(--text-muted);"></p>
+      </div>
+
       <div class="tip-box">
-        <strong>💡 Try This:</strong> Change the words inside the quotes. Add another <code>print()</code> line. Run it again.
+        <strong>💡 Key Rule:</strong> Text inside quotes is treated as words. Text without quotes is treated as code/math.
       </div>
     </div>
 
     <!-- LESSON 2 -->
-    <div class="lesson-section" id="lesson-2">
+    <div class="lesson-section" id="lesson-2" data-lesson="prog-variables">
       <div class="lesson-number">Lesson 2</div>
       <h2>Variables: Labeled Boxes</h2>
-      <p>A variable stores a value so you can use it later. Think of it as a box with a label.</p>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>What is a variable?</h4>
+            <p>A variable stores a value so you can use it later. Think of it as a box with a label on it. You put something inside, and whenever you need it, you just look at the label.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>How to create one</h4>
+            <p>Write a name, then <code>=</code>, then the value. The name goes on the left, the value goes on the right.</p>
+          </div>
+        </div>
+      </div>
 
       <div class="viz-container" style="padding:1.5rem;">
         <div style="display:flex; gap:2rem; justify-content:center; flex-wrap:wrap; align-items:flex-end;">
@@ -103,25 +181,73 @@ print(name, "is", age, "years old")</textarea>
       <div class="analogy-box">
         <strong>🏠 Real Life:</strong> Variables are like labeled containers in your kitchen. "Sugar" jar has sugar. "Salt" jar has salt. You don't have to remember what's inside — just read the label.
       </div>
+
+      <div class="exercise-box">
+        <h4>✏️ Exercise 2.1: Create Your Profile</h4>
+        <p>Create variables for:</p>
+        <ol>
+          <li>Your name (string)</li>
+          <li>Your age (number)</li>
+          <li>Your favorite number (number)</li>
+          <li>Your hobby (string)</li>
+        </ol>
+        <p>Then print a sentence using all four variables.</p>
+        <details class="hint-box">
+          <summary>💡 Hint</summary>
+          <p>Strings need quotes. Numbers don't. Use commas in print() to combine them.</p>
+        </details>
+        <details class="solution">
+          <summary>👀 Show Solution</summary>
+          <pre><code>name = "Yuen Hui"
+age = 19
+fav_num = 7
+hobby = "coding"
+
+print(name, "is", age, "years old.")
+print("Their favorite number is", fav_num)
+print("They enjoy", hobby)</code></pre>
+        </details>
+      </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 2</h4>
+        <p>What is the output of this code?</p>
+        <pre style="margin:0.5rem 0; background:var(--surface); padding:0.5rem; border-radius:var(--radius-sm);"><code>x = 5
+y = 10
+print(x + y)</code></pre>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">xy</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">510</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">15</button>
+        </div>
+      </div>
     </div>
 
     <!-- LESSON 3 -->
-    <div class="lesson-section" id="lesson-3">
+    <div class="lesson-section" id="lesson-3" data-lesson="prog-math">
       <div class="lesson-number">Lesson 3</div>
       <h2>Math with Code</h2>
-      <p>Computers are calculators. Here are the math symbols:</p>
-
-      <div class="viz-container">
-        <table style="width:100%; color:var(--text-muted); border-collapse:collapse;">
-          <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.5rem;"><code>+</code></td><td>add</td><td><code>5 + 3 → 8</code></td></tr>
-          <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.5rem;"><code>-</code></td><td>subtract</td><td><code>5 - 3 → 2</code></td></tr>
-          <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.5rem;"><code>*</code></td><td>multiply</td><td><code>5 * 3 → 15</code></td></tr>
-          <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.5rem;"><code>/</code></td><td>divide</td><td><code>5 / 2 → 2.5</code></td></tr>
-          <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.5rem;"><code>//</code></td><td>divide (whole number)</td><td><code>5 // 2 → 2</code></td></tr>
-          <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.5rem;"><code>%</code></td><td>remainder</td><td><code>5 % 2 → 1</code></td></tr>
-          <tr><td style="padding:0.5rem;"><code>**</code></td><td>power</td><td><code>2 ** 3 → 8</code></td></tr>
-        </table>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Computers are calculators</h4>
+            <p>Python can do all basic math. The symbols are slightly different from what you learned in school.</p>
+          </div>
+        </div>
       </div>
+
+      <table class="quick-ref">
+        <tr><th>Symbol</th><th>Operation</th><th>Example</th><th>Result</th></tr>
+        <tr><td><code>+</code></td><td>Add</td><td><code>5 + 3</code></td><td>8</td></tr>
+        <tr><td><code>-</code></td><td>Subtract</td><td><code>5 - 3</code></td><td>2</td></tr>
+        <tr><td><code>*</code></td><td>Multiply</td><td><code>5 * 3</code></td><td>15</td></tr>
+        <tr><td><code>/</code></td><td>Divide (decimal)</td><td><code>5 / 2</code></td><td>2.5</td></tr>
+        <tr><td><code>//</code></td><td>Divide (whole number)</td><td><code>5 // 2</code></td><td>2</td></tr>
+        <tr><td><code>%</code></td><td>Remainder</td><td><code>5 % 2</code></td><td>1</td></tr>
+        <tr><td><code>**</code></td><td>Power</td><td><code>2 ** 3</code></td><td>8</td></tr>
+      </table>
 
       <div class="code-runner">
         <div class="code-runner-header">
@@ -140,13 +266,71 @@ print("10 % 3 =", a % b)
 print("2 to the power 5 =", 2 ** 5)</textarea>
         <div class="code-output">Click Run to see output...</div>
       </div>
+
+      <div class="exercise-box">
+        <h4>✏️ Exercise 3.1: Shopping Calculator</h4>
+        <p>You have $50. You buy 3 items that cost $12.50 each. Calculate:</p>
+        <ol>
+          <li>Total cost</li>
+          <li>Money left</li>
+          <li>Tax (8% of total cost)</li>
+          <li>Final total (cost + tax)</li>
+        </ol>
+        <details class="hint-box">
+          <summary>💡 Hint</summary>
+          <p>Tax = total * 0.08. Use variables for each value.</p>
+        </details>
+        <details class="solution">
+          <summary>👀 Show Solution</summary>
+          <pre><code>budget = 50
+price = 12.50
+quantity = 3
+
+total_cost = price * quantity
+money_left = budget - total_cost
+tax = total_cost * 0.08
+final_total = total_cost + tax
+
+print("Total cost:", total_cost)
+print("Money left:", money_left)
+print("Tax:", tax)
+print("Final total:", final_total)</code></pre>
+        </details>
+      </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 3</h4>
+        <p>What does <code>17 % 5</code> equal?</p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">3.4</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">2</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">3</button>
+        </div>
+        <p style="margin-top:0.5rem; color:var(--text-muted); font-size:0.9rem;">% gives the remainder. 17 ÷ 5 = 3 remainder 2.</p>
+      </div>
     </div>
 
     <!-- LESSON 4 -->
-    <div class="lesson-section" id="lesson-4">
+    <div class="lesson-section" id="lesson-4" data-lesson="prog-strings">
       <div class="lesson-number">Lesson 4</div>
       <h2>Strings: Text in Code</h2>
-      <p>Text in code is called a <strong>string</strong> (like a string of characters). Put it in quotes.</p>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>What is a string?</h4>
+            <p>Text in code is called a <strong>string</strong> (like a string of characters). Put it in single or double quotes.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>String operations</h4>
+            <p>You can combine strings (+), repeat them (*), check their length (len), and change their case.</p>
+          </div>
+        </div>
+      </div>
 
       <div class="code-runner">
         <div class="code-runner-header">
@@ -158,7 +342,7 @@ last = "Hui"
 
 # Combine strings
 full = first + " " + last
-print(full)
+print("Full name:", full)
 
 # Repeat a string
 print("Ha! " * 3)
@@ -167,21 +351,69 @@ print("Ha! " * 3)
 print("Length:", len(full))
 
 # Upper and lower case
-print(full.upper())
-print(full.lower())</textarea>
+print("Upper:", full.upper())
+print("Lower:", full.lower())
+
+# Check if text contains something
+print("Contains 'Yuen'?", "Yuen" in full)</textarea>
         <div class="code-output">Click Run to see output...</div>
       </div>
 
       <div class="analogy-box">
         <strong>🏠 Real Life:</strong> A string is like a bead necklace. Each bead is a letter. You can count beads (<code>len</code>), combine necklaces (<code>+</code>), or make copies (<code>*</code>).
       </div>
+
+      <div class="exercise-box">
+        <h4>✏️ Exercise 4.1: Email Generator</h4>
+        <p>Create an email address from a first name and last name:</p>
+        <ol>
+          <li>Create variables: first = "john", last = "doe"</li>
+          <li>Combine them into: john.doe@email.com</li>
+          <li>Print the email</li>
+          <li>Print the length of the email</li>
+        </ol>
+        <details class="solution">
+          <summary>👀 Show Solution</summary>
+          <pre><code>first = "john"
+last = "doe"
+email = first + "." + last + "@email.com"
+print("Email:", email)
+print("Length:", len(email))</code></pre>
+        </details>
+      </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 4</h4>
+        <p>What does <code>"Hi" * 3</code> produce?</p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">Hi3</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">Hi Hi Hi</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">HiHiHi</button>
+        </div>
+      </div>
     </div>
 
     <!-- LESSON 5 -->
-    <div class="lesson-section" id="lesson-5">
+    <div class="lesson-section" id="lesson-5" data-lesson="prog-ifelse">
       <div class="lesson-number">Lesson 5</div>
       <h2>If / Else: Making Decisions</h2>
-      <p>Your program can choose different actions based on conditions.</p>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Why do we need decisions?</h4>
+            <p>Programs need to choose different actions based on conditions. Is the password correct? Is the user old enough? Is the game over?</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>The structure</h4>
+            <p><code>if</code> checks a condition. If it's true, run the indented code. <code>else</code> runs if the condition is false.</p>
+          </div>
+        </div>
+      </div>
 
       <div class="viz-container" style="padding:1.5rem;">
         <svg width="360" height="200" viewBox="0 0 360 200" style="max-width:100%;">
@@ -229,13 +461,60 @@ else:
       <div class="warning-box">
         <strong>⚠️ Important:</strong> The indented lines (with spaces) belong INSIDE the if/else. In Python, indentation is not optional — it's how the computer knows what belongs where.
       </div>
+
+      <div class="exercise-box">
+        <h4>✏️ Exercise 5.1: Grade Checker</h4>
+        <p>Write code that checks a score and prints the grade:</p>
+        <ul>
+          <li>90+ → "A"</li>
+          <li>80-89 → "B"</li>
+          <li>70-79 → "C"</li>
+          <li>60-69 → "D"</li>
+          <li>Below 60 → "F"</li>
+        </ul>
+        <details class="solution">
+          <summary>👀 Show Solution</summary>
+          <pre><code>score = 85
+
+if score >= 90:
+    print("A")
+elif score >= 80:
+    print("B")
+elif score >= 70:
+    print("C")
+elif score >= 60:
+    print("D")
+else:
+    print("F")</code></pre>
+        </details>
+      </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 5</h4>
+        <p>What symbol checks if two values are equal?</p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">=</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">==</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">===</button>
+        </div>
+        <p style="margin-top:0.5rem; color:var(--text-muted); font-size:0.9rem;"><code>=</code> assigns a value. <code>==</code> checks equality.</p>
+      </div>
     </div>
 
     <!-- LESSON 6 -->
-    <div class="lesson-section" id="lesson-6">
+    <div class="lesson-section" id="lesson-6" data-lesson="prog-loops">
       <div class="lesson-number">Lesson 6</div>
       <h2>Loops: Repeat Without Copy-Paste</h2>
-      <p>Loops let you repeat code. Two types:</p>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Why loops?</h4>
+            <p>Loops let you repeat code without writing it over and over. Imagine printing numbers 1 to 100 — you don't want to write 100 print statements!</p>
+          </div>
+        </div>
+      </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1rem 0;">
         <div class="viz-container">
@@ -285,13 +564,66 @@ for fruit in fruits:
     print("I like", fruit)</textarea>
         <div class="code-output">Click Run to see output...</div>
       </div>
+
+      <div class="exercise-box">
+        <h4>✏️ Exercise 6.1: Multiplication Table</h4>
+        <p>Print the multiplication table for 7 (7×1 through 7×10).</p>
+        <details class="hint-box">
+          <summary>💡 Hint</summary>
+          <p>Use <code>for i in range(1, 11):</code> and multiply by 7 each time.</p>
+        </details>
+        <details class="solution">
+          <summary>👀 Show Solution</summary>
+          <pre><code>for i in range(1, 11):
+    print("7 x", i, "=", 7 * i)</code></pre>
+        </details>
+      </div>
+
+      <div class="exercise-box">
+        <h4>✏️ Exercise 6.2: Countdown</h4>
+        <p>Use a while loop to count down from 10 to 1, then print "Blast off!"</p>
+        <details class="solution">
+          <summary>👀 Show Solution</summary>
+          <pre><code>count = 10
+while count > 0:
+    print(count)
+    count = count - 1
+print("Blast off!")</code></pre>
+        </details>
+      </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 6</h4>
+        <p>What does <code>range(3)</code> produce?</p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">1, 2, 3</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">0, 1, 2</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">3, 2, 1</button>
+        </div>
+      </div>
     </div>
 
     <!-- LESSON 7 -->
-    <div class="lesson-section" id="lesson-7">
+    <div class="lesson-section" id="lesson-7" data-lesson="prog-functions">
       <div class="lesson-number">Lesson 7</div>
       <h2>Functions: Reusable Recipes</h2>
-      <p>A function is a named block of code you can reuse. Like a recipe you can follow anytime.</p>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>What is a function?</h4>
+            <p>A function is a named block of code you can reuse. Like a recipe card — write it once, use it anytime with different ingredients.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Structure</h4>
+            <p><code>def</code> defines a function. Parameters are inputs inside parentheses. <code>return</code> sends back a result.</p>
+          </div>
+        </div>
+      </div>
 
       <div class="viz-container" style="padding:1.5rem;">
         <div style="display:flex; flex-direction:column; align-items:center; gap:1rem;">
@@ -337,13 +669,53 @@ print("3 + 7 =", add(3, 7))</textarea>
       <div class="analogy-box">
         <strong>🏠 Real Life:</strong> A function is like a recipe card. You write it once, then use it whenever you need it. Give it different ingredients (inputs), get different results (outputs).
       </div>
+
+      <div class="exercise-box">
+        <h4>✏️ Exercise 7.1: Area Calculator</h4>
+        <p>Write functions to calculate:</p>
+        <ol>
+          <li><code>area_rectangle(width, height)</code> — returns width * height</li>
+          <li><code>area_circle(radius)</code> — returns 3.14 * radius * radius</li>
+          <li>Test both with sample values</li>
+        </ol>
+        <details class="solution">
+          <summary>👀 Show Solution</summary>
+          <pre><code>def area_rectangle(width, height):
+    return width * height
+
+def area_circle(radius):
+    return 3.14 * radius * radius
+
+print("Rectangle 5x3:", area_rectangle(5, 3))
+print("Circle r=4:", area_circle(4))</code></pre>
+        </details>
+      </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 7</h4>
+        <p>What keyword defines a function?</p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">function</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">def</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">define</button>
+        </div>
+      </div>
     </div>
 
     <!-- LESSON 8 -->
-    <div class="lesson-section" id="lesson-8">
+    <div class="lesson-section" id="lesson-8" data-lesson="prog-lists">
       <div class="lesson-number">Lesson 8</div>
       <h2>Lists: A Row of Boxes</h2>
-      <p>A list stores multiple items in order. Each item has a number (index) starting from 0.</p>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>What is a list?</h4>
+            <p>A list stores multiple items in order. Each item has a number (index) starting from 0. Think of it as a row of numbered boxes.</p>
+          </div>
+        </div>
+      </div>
 
       <div class="viz-container" style="padding:1.5rem;">
         <div style="display:flex; justify-content:center; gap:0;">
@@ -388,13 +760,53 @@ for f in fruits:
     print("-", f)</textarea>
         <div class="code-output">Click Run to see output...</div>
       </div>
+
+      <div class="exercise-box">
+        <h4>✏️ Exercise 8.1: Shopping List</h4>
+        <p>Create a shopping list with 5 items. Then:</p>
+        <ol>
+          <li>Print the first item</li>
+          <li>Print the total number of items</li>
+          <li>Add one more item</li>
+          <li>Remove the second item</li>
+          <li>Print the final list</li>
+        </ol>
+        <details class="solution">
+          <summary>👀 Show Solution</summary>
+          <pre><code>shopping = ["milk", "eggs", "bread", "butter", "cheese"]
+print("First:", shopping[0])
+print("Total:", len(shopping))
+shopping.append("juice")
+shopping.remove("eggs")
+print("Final:", shopping)</code></pre>
+        </details>
+      </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 8</h4>
+        <p>What is the index of the first item in a list?</p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">1</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">0</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">-1</button>
+        </div>
+      </div>
     </div>
 
     <!-- LESSON 9 -->
-    <div class="lesson-section" id="lesson-9">
+    <div class="lesson-section" id="lesson-9" data-lesson="prog-dicts">
       <div class="lesson-number">Lesson 9</div>
       <h2>Dictionaries: Labels with Meaning</h2>
-      <p>A dictionary stores key-value pairs. Instead of remembering position 0, you use a meaningful name.</p>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>What is a dictionary?</h4>
+            <p>A dictionary stores key-value pairs. Instead of remembering position 0, you use a meaningful name (key) to get a value.</p>
+          </div>
+        </div>
+      </div>
 
       <div class="viz-container" style="padding:1.5rem;">
         <div style="display:flex; flex-direction:column; gap:0.5rem; max-width:300px; margin:0 auto;">
@@ -438,13 +850,48 @@ for key, value in student.items():
     print(key, "=", value)</textarea>
         <div class="code-output">Click Run to see output...</div>
       </div>
+
+      <div class="exercise-box">
+        <h4>✏️ Exercise 9.1: Movie Database</h4>
+        <p>Create a dictionary for a movie with:</p>
+        <ul>
+          <li>title, year, director, rating</li>
+        </ul>
+        <p>Print each piece of info. Then update the rating.</p>
+        <details class="solution">
+          <summary>👀 Show Solution</summary>
+          <pre><code>movie = {
+    "title": "Inception",
+    "year": 2010,
+    "director": "Nolan",
+    "rating": 8.8
+}
+
+print(movie["title"], "(", movie["year"], ")")
+print("Directed by:", movie["director"])
+print("Rating:", movie["rating"])
+
+movie["rating"] = 9.0
+print("New rating:", movie["rating"])</code></pre>
+        </details>
+      </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 9</h4>
+        <p>How do you access a value in a dictionary?</p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">dict.value</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">dict["key"]</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">dict(0)</button>
+        </div>
+      </div>
     </div>
 
     <!-- LESSON 10 -->
-    <div class="lesson-section" id="lesson-10">
+    <div class="lesson-section" id="lesson-10" data-lesson="prog-project">
       <div class="lesson-number">Lesson 10</div>
       <h2>Project: Build a Calculator</h2>
-      <p>Put everything together! This calculator uses functions, if/else, and user input.</p>
+      <p>Put everything together! This calculator uses functions, if/else, and variables.</p>
 
       <div class="code-runner">
         <div class="code-runner-header">
@@ -467,17 +914,48 @@ for key, value in student.items():
 print("10 + 5 =", calculator(10, 5, "+"))
 print("10 - 5 =", calculator(10, 5, "-"))
 print("10 * 5 =", calculator(10, 5, "*"))
-print("10 / 5 =", calculator(10, 5, "/"))
-
-# CHALLENGE:
-# 1. Add power (**) and remainder (%) operations
-# 2. Make it handle divide by zero
-# 3. Make it loop until user types "quit"</textarea>
+print("10 / 5 =", calculator(10, 5, "/"))</textarea>
         <div class="code-output">Click Run to see output...</div>
       </div>
 
-      <div class="tip-box">
-        <strong>💡 Next Steps:</strong> Try the challenges above! Then check out the <a href="algorithms.html">Algorithms</a> and <a href="web.html">Web Dev</a> sections.
+      <div class="exercise-box">
+        <h4>🎯 Final Challenges</h4>
+        <p>Complete these to finish the course:</p>
+        <ol>
+          <li><strong>Add operations:</strong> Add power (**) and remainder (%) to the calculator</li>
+          <li><strong>Error handling:</strong> Make it handle divide by zero gracefully</li>
+          <li><strong>Loop it:</strong> Make it loop until user types "quit" (use input())</li>
+          <li><strong>Memory:</strong> Store the last result and let user use it in next calculation</li>
+        </ol>
+        <details class="solution">
+          <summary>👀 Show Challenge 1 & 2 Solution</summary>
+          <pre><code>def calculator(a, b, operation):
+    if operation == "+":
+        return a + b
+    elif operation == "-":
+        return a - b
+    elif operation == "*":
+        return a * b
+    elif operation == "/":
+        if b == 0:
+            return "Error: can't divide by zero"
+        return a / b
+    elif operation == "**":
+        return a ** b
+    elif operation == "%":
+        return a % b
+    else:
+        return "Unknown operation"
+
+print("10 / 0 =", calculator(10, 0, "/"))
+print("2 ** 5 =", calculator(2, 5, "**"))</code></pre>
+        </details>
+      </div>
+
+      <div class="callout" style="background:var(--success-dim); border-color:var(--success);">
+        <div class="callout-title" style="color:var(--success);">🎉 Congratulations!</div>
+        <p>You've completed the Python basics course. You now know: print, variables, math, strings, if/else, loops, functions, lists, and dictionaries.</p>
+        <p style="margin-top:0.5rem;"><strong>Next:</strong> Try the <a href="algorithms.html">Algorithms</a> or <a href="web.html">Web Development</a> paths!</p>
       </div>
     </div>
 
@@ -538,6 +1016,46 @@ print("10 / 5 =", calculator(10, 5, "/"))
         btn.disabled = false;
       }
     }
+
+    // Checkpoint answer handler
+    function checkAnswer(btn, isCorrect) {
+      const checkpoint = btn.closest('.checkpoint');
+      const options = checkpoint.querySelectorAll('.checkpoint-option');
+      options.forEach(opt => opt.disabled = true);
+      
+      if (isCorrect) {
+        btn.classList.add('correct');
+        btn.textContent += ' ✅';
+      } else {
+        btn.classList.add('wrong');
+        btn.textContent += ' ❌';
+        // Highlight correct answer
+        options.forEach(opt => {
+          if (opt.onclick.toString().includes('true')) {
+            opt.classList.add('correct');
+          }
+        });
+      }
+    }
+
+    // Update progress bar based on scroll
+    function updateProgress() {
+      const lessons = document.querySelectorAll('.lesson-section');
+      const dots = document.querySelectorAll('.lesson-progress-dot');
+      const scrollPos = window.scrollY + window.innerHeight / 2;
+      
+      lessons.forEach((lesson, i) => {
+        if (scrollPos >= lesson.offsetTop) {
+          dots[i].classList.add('done');
+          dots[i].classList.remove('current');
+          if (i + 1 < dots.length) {
+            dots[i + 1].classList.add('current');
+          }
+        }
+      });
+    }
+    window.addEventListener('scroll', updateProgress);
+    window.addEventListener('load', updateProgress);
   </script>
 </body>
 </html>

@@ -527,10 +527,239 @@ footer {
   border-top: 1px solid var(--border);
 }
 
+/* Exercise Box */
+.exercise-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+.exercise-box h4 {
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+  font-size: 1.05rem;
+}
+.exercise-box ol, .exercise-box ul {
+  margin-left: 1.5rem;
+  color: var(--text-muted);
+}
+.exercise-box li {
+  margin-bottom: 0.5rem;
+}
+
+/* Checkpoint */
+.checkpoint {
+  background: var(--success-dim);
+  border: 1px solid var(--success);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+}
+.checkpoint h4 {
+  color: var(--success);
+  margin-bottom: 0.5rem;
+}
+.checkpoint p {
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+.checkpoint-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.checkpoint-option {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text);
+  text-align: left;
+}
+.checkpoint-option:hover {
+  border-color: var(--success);
+}
+.checkpoint-option.correct {
+  background: var(--success-dim);
+  border-color: var(--success);
+}
+.checkpoint-option.wrong {
+  background: var(--danger-dim);
+  border-color: var(--danger);
+}
+
+/* Hint Box */
+.hint-box {
+  background: var(--warning-dim);
+  border-left: 3px solid var(--warning);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+}
+.hint-box summary {
+  color: var(--warning);
+  cursor: pointer;
+  font-weight: 600;
+}
+.hint-box[open] summary {
+  margin-bottom: 0.5rem;
+}
+.hint-box p {
+  color: var(--text-muted);
+}
+
+/* Step by Step */
+.steps {
+  margin: 1.5rem 0;
+}
+.step {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  align-items: flex-start;
+}
+.step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.step-content h4 {
+  color: var(--text);
+  margin-bottom: 0.25rem;
+  font-size: 1rem;
+}
+.step-content p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Solution Reveal */
+.solution {
+  margin: 1rem 0;
+}
+.solution summary {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+  list-style: none;
+}
+.solution summary::-webkit-details-marker {
+  display: none;
+}
+.solution[open] summary {
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  border-bottom-color: transparent;
+}
+.solution pre {
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  margin: 0;
+  border-top: none;
+}
+
+/* Progress indicator */
+.lesson-progress {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  flex-wrap: wrap;
+}
+.lesson-progress-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.lesson-progress-dot.done {
+  background: var(--success);
+  border-color: var(--success);
+}
+.lesson-progress-dot.current {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+/* Callout boxes */
+.callout {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin: 1rem 0;
+}
+.callout-title {
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+.callout p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Before/After comparison */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.compare-box {
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+}
+.compare-box h5 {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+/* Quick Ref table */
+.quick-ref {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+.quick-ref th {
+  text-align: left;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.quick-ref td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+.quick-ref tr:hover td {
+  background: var(--surface-hover);
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .nav-links { display: none; }
   .hero h1 { font-size: 1.75rem; }
   .container { padding: 0 1rem 3rem; }
   .lesson-container { padding: 1rem; }
+  .compare { grid-template-columns: 1fr; }
 }

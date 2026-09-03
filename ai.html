@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>How AI Works — CS Learning Hub</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"></script>
 </head>
 <body>
   <nav class="navbar">
@@ -23,14 +24,38 @@
     <div class="lesson-header">
       <div class="breadcrumb">CS Learning Hub / How AI Works</div>
       <h1>🤖 How AI Actually Works</h1>
-      <p style="color: var(--text-muted);">No jargon. No magic. Just patterns and math.</p>
+      <p style="color: var(--text-muted);">No jargon. No magic. Just patterns and math. 7 lessons.</p>
+      
+      <div class="lesson-progress" id="prog-bar">
+        <div class="lesson-progress-dot" title="Lesson 1"></div>
+        <div class="lesson-progress-dot" title="Lesson 2"></div>
+        <div class="lesson-progress-dot" title="Lesson 3"></div>
+        <div class="lesson-progress-dot" title="Lesson 4"></div>
+        <div class="lesson-progress-dot" title="Lesson 5"></div>
+        <div class="lesson-progress-dot" title="Lesson 6"></div>
+        <div class="lesson-progress-dot" title="Lesson 7"></div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-bottom:2rem;">
+      <div class="callout-title">📖 How to Use These Lessons</div>
+      <p>Each lesson has: <strong>Learn</strong> (read the concept), <strong>Try It</strong> (interactive demo), <strong>Your Turn</strong> (code practice), and <strong>Checkpoint</strong> (quiz). The code exercises use Python to show how AI concepts work behind the scenes.</p>
     </div>
 
     <!-- LESSON 1 -->
-    <div class="lesson-section" id="lesson-1">
+    <div class="lesson-section" id="lesson-1" data-lesson="ai-what">
       <div class="lesson-number">Lesson 1</div>
       <h2>AI Doesn't "Think"</h2>
-      <p>Let's get this straight: AI does not think, understand, or feel. It finds <strong>patterns</strong> in data and uses them to make predictions.</p>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>The truth about AI</h4>
+            <p>AI does not think, understand, or feel. It finds <strong>patterns</strong> in data and uses them to make predictions.</p>
+          </div>
+        </div>
+      </div>
 
       <div class="viz-container" style="text-align:center; padding:2rem;">
         <svg width="420" height="160" viewBox="0 0 420 160">
@@ -57,46 +82,79 @@
       <div class="analogy-box">
         <strong>🏠 Real Life:</strong> AI is like a very sophisticated spreadsheet. You give it thousands of rows of data, it finds the formula that best fits, then uses that formula to predict new rows.
       </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 1</h4>
+        <p>What does AI actually do?</p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">Thinks like a human</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">Finds patterns in data</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">Has feelings</button>
+        </div>
+      </div>
     </div>
 
     <!-- LESSON 2 -->
-    <div class="lesson-section" id="lesson-2">
+    <div class="lesson-section" id="lesson-2" data-lesson="ai-types">
       <div class="lesson-number">Lesson 2</div>
       <h2>Three Types of Machine Learning</h2>
 
-      <div style="display:flex; flex-direction:column; gap:1rem; margin:1rem 0;">
-        <div class="viz-container" style="display:flex; gap:1rem; align-items:flex-start;">
-          <div style="background:var(--success); color:var(--bg); width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0;">1</div>
-          <div>
-            <div style="font-weight:600; color:var(--success);">Supervised Learning</div>
-            <div style="color:var(--text-muted); font-size:0.9rem; margin-top:0.25rem;">You give it examples with correct answers. Like flashcards with the answer on the back. The AI learns the pattern between question and answer.</div>
-            <div style="color:var(--text-muted); font-size:0.85rem; margin-top:0.25rem;"><strong>Example:</strong> Spam detection — thousands of emails labeled "spam" or "not spam"</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Supervised Learning</h4>
+            <p>You give examples with correct answers. Like flashcards with answers on the back. AI learns the pattern between input and output.</p>
           </div>
         </div>
-        <div class="viz-container" style="display:flex; gap:1rem; align-items:flex-start;">
-          <div style="background:var(--accent); color:var(--bg); width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0;">2</div>
-          <div>
-            <div style="font-weight:600; color:var(--accent);">Unsupervised Learning</div>
-            <div style="color:var(--text-muted); font-size:0.9rem; margin-top:0.25rem;">You give it data without answers. The AI finds groups or patterns on its own.</div>
-            <div style="color:var(--text-muted); font-size:0.85rem; margin-top:0.25rem;"><strong>Example:</strong> Customer segmentation — grouping shoppers by behavior without knowing the groups in advance</div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Unsupervised Learning</h4>
+            <p>You give data without answers. AI finds groups or patterns on its own.</p>
           </div>
         </div>
-        <div class="viz-container" style="display:flex; gap:1rem; align-items:flex-start;">
-          <div style="background:var(--warning); color:var(--bg); width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0;">3</div>
-          <div>
-            <div style="font-weight:600; color:var(--warning);">Reinforcement Learning</div>
-            <div style="color:var(--text-muted); font-size:0.9rem; margin-top:0.25rem;">The AI tries things in an environment and gets rewards or penalties. It learns by trial and error.</div>
-            <div style="color:var(--text-muted); font-size:0.85rem; margin-top:0.25rem;"><strong>Example:</strong> Game-playing AI — gets points for winning, loses points for mistakes</div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Reinforcement Learning</h4>
+            <p>AI tries things and gets rewards or penalties. It learns by trial and error, like training a dog with treats.</p>
           </div>
+        </div>
+      </div>
+
+      <table class="quick-ref">
+        <tr><th>Type</th><th>You provide</th><th>AI learns</th><th>Example</th></tr>
+        <tr><td>Supervised</td><td>Data + correct answers</td><td>Input → Output mapping</td><td>Spam detection</td></tr>
+        <tr><td>Unsupervised</td><td>Data only</td><td>Hidden groups/patterns</td><td>Customer segments</td></tr>
+        <tr><td>Reinforcement</td><td>Environment + rewards</td><td>Best actions</td><td>Game-playing AI</td></tr>
+      </table>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 2</h4>
+        <p>Which type learns from rewards and penalties?</p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">Supervised</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">Unsupervised</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">Reinforcement</button>
         </div>
       </div>
     </div>
 
     <!-- LESSON 3 -->
-    <div class="lesson-section" id="lesson-3">
+    <div class="lesson-section" id="lesson-3" data-lesson="ai-perceptron">
       <div class="lesson-number">Lesson 3</div>
       <h2>The Perceptron: A Tiny Brain Cell</h2>
-      <p>A neural network is made of simple building blocks called <strong>perceptrons</strong>. Each one is just a weighted sum plus a decision:</p>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>What is a perceptron?</h4>
+            <p>A neural network is made of simple building blocks called <strong>perceptrons</strong>. Each one takes inputs, multiplies them by weights, adds a bias, and outputs 0 or 1.</p>
+          </div>
+        </div>
+      </div>
 
       <div class="viz-container" style="text-align:center; padding:1.5rem;">
         <svg width="420" height="180" viewBox="0 0 420 180">
@@ -131,64 +189,82 @@
       </div>
 
       <div class="analogy-box">
-        <strong>🏠 Real Life:</strong> A perceptron is like a voting system. Each input is a person voting. Weights are how much their vote counts. The bias is the minimum votes needed to pass. If the total exceeds the threshold, the light turns on (output = 1).
+        <strong>🏠 Real Life:</strong> A perceptron is like a voting system. Each input is a person voting. Weights are how much their vote counts. The bias is the minimum votes needed to pass.
+      </div>
+
+      <div class="exercise-box">
+        <h4>✏️ Your Turn: Build a Perceptron in Python</h4>
+        <p>Code a simple perceptron that acts as an AND gate:</p>
+        
+        <div class="code-runner">
+          <div class="code-runner-header">
+            <span>📝 Type your code here</span>
+            <button class="run-btn" onclick="runPython(this)">▶ Run</button>
+          </div>
+          <textarea class="code-input" spellcheck="false">def perceptron(x1, x2):
+    # Weights and bias for AND gate
+    w1 = 0.5
+    w2 = 0.5
+    bias = -0.7
+    
+    # Calculate weighted sum
+    total = x1 * w1 + x2 * w2 + bias
+    
+    # Return 1 if positive, 0 otherwise
+    if total > 0:
+        return 1
+    else:
+        return 0
+
+# Test all combinations
+print("0 AND 0 =", perceptron(0, 0))
+print("0 AND 1 =", perceptron(0, 1))
+print("1 AND 0 =", perceptron(1, 0))
+print("1 AND 1 =", perceptron(1, 1))</textarea>
+          <div class="code-output">Click Run to see output...</div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <pre style="margin:0;"><code>def perceptron(x1, x2):
+    w1 = 0.5
+    w2 = 0.5
+    bias = -0.7
+    total = x1 * w1 + x2 * w2 + bias
+    return 1 if total > 0 else 0
+
+print("0 AND 0 =", perceptron(0, 0))
+print("0 AND 1 =", perceptron(0, 1))
+print("1 AND 0 =", perceptron(1, 0))
+print("1 AND 1 =", perceptron(1, 1))</code></pre>
+        </div>
+      </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 3</h4>
+        <p>What does a perceptron output?</p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">Any number</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">0 or 1</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">A word</button>
+        </div>
       </div>
     </div>
 
     <!-- LESSON 4 -->
-    <div class="lesson-section" id="lesson-4">
+    <div class="lesson-section" id="lesson-4" data-lesson="ai-training">
       <div class="lesson-number">Lesson 4</div>
-      <h2>Interactive Perceptron</h2>
-      <p>Drag the sliders to build different logic gates. Watch how the outputs change:</p>
-
-      <div class="viz-container">
-        <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:1rem; margin-bottom:1rem;">
-          <div>
-            <label style="color:var(--text-muted); font-size:0.85rem;">Weight 1 (w₁)</label>
-            <input type="range" id="w1" min="-2" max="2" step="0.1" value="0.5" style="width:100%;" oninput="updatePerceptron()">
-            <div id="w1-val" style="text-align:center; color:var(--accent); font-weight:bold;">0.5</div>
+      <h2>How Training Works</h2>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>The 4-step loop</h4>
+            <p>Training is just repeating these steps thousands of times until the AI gets good.</p>
           </div>
-          <div>
-            <label style="color:var(--text-muted); font-size:0.85rem;">Weight 2 (w₂)</label>
-            <input type="range" id="w2" min="-2" max="2" step="0.1" value="0.5" style="width:100%;" oninput="updatePerceptron()">
-            <div id="w2-val" style="text-align:center; color:var(--accent); font-weight:bold;">0.5</div>
-          </div>
-        </div>
-        <div style="margin-bottom:1rem;">
-          <label style="color:var(--text-muted); font-size:0.85rem;">Bias (b)</label>
-          <input type="range" id="bias" min="-2" max="2" step="0.1" value="-0.7" style="width:100%;" oninput="updatePerceptron()">
-          <div id="bias-val" style="text-align:center; color:var(--accent); font-weight:bold;">-0.7</div>
-        </div>
-        <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:0.5rem; text-align:center;">
-          <div style="background:var(--bg); padding:1rem; border-radius:var(--radius-sm);">
-            <div style="color:var(--text-muted); font-size:0.8rem;">Input (0,0)</div>
-            <div id="out-00" style="font-size:1.5rem; font-weight:bold; margin-top:0.5rem;">0</div>
-          </div>
-          <div style="background:var(--bg); padding:1rem; border-radius:var(--radius-sm);">
-            <div style="color:var(--text-muted); font-size:0.8rem;">Input (0,1)</div>
-            <div id="out-01" style="font-size:1.5rem; font-weight:bold; margin-top:0.5rem;">0</div>
-          </div>
-          <div style="background:var(--bg); padding:1rem; border-radius:var(--radius-sm);">
-            <div style="color:var(--text-muted); font-size:0.8rem;">Input (1,0)</div>
-            <div id="out-10" style="font-size:1.5rem; font-weight:bold; margin-top:0.5rem;">0</div>
-          </div>
-          <div style="background:var(--bg); padding:1rem; border-radius:var(--radius-sm);">
-            <div style="color:var(--text-muted); font-size:0.8rem;">Input (1,1)</div>
-            <div id="out-11" style="font-size:1.5rem; font-weight:bold; margin-top:0.5rem;">1</div>
-          </div>
-        </div>
-        <div style="display:flex; gap:0.5rem; justify-content:center; margin-top:1rem;">
-          <button class="viz-btn" onclick="setPreset('and')">AND Gate</button>
-          <button class="viz-btn" onclick="setPreset('or')">OR Gate</button>
-          <button class="viz-btn" onclick="setPreset('nand')">NAND Gate</button>
         </div>
       </div>
-    </div>
-
-    <!-- LESSON 5 -->
-    <div class="lesson-section" id="lesson-5">
-      <div class="lesson-number">Lesson 5</div>
-      <h2>How Training Works (In 4 Steps)</h2>
 
       <div style="display:flex; flex-direction:column; gap:1rem; margin:1rem 0;">
         <div class="viz-container" style="display:flex; gap:1rem; align-items:center;">
@@ -222,15 +298,186 @@
       </div>
 
       <div class="analogy-box">
-        <strong>🏠 Real Life:</strong> Training AI is like teaching a kid to throw a basketball. First throw is random. You say "too far left." They adjust. You say "still too far." They adjust again. After 1000 throws, they're making baskets.
+        <strong>🏠 Real Life:</strong> Training AI is like teaching a kid to throw a basketball. First throw is random. You say "too far left." They adjust. After 1000 throws, they're making baskets.
+      </div>
+
+      <div class="exercise-box">
+        <h4>✏️ Your Turn: Simple Training Simulation</h4>
+        <p>Simulate training by adjusting a guess toward the correct answer:</p>
+        
+        <div class="code-runner">
+          <div class="code-runner-header">
+            <span>📝 Type your code here</span>
+            <button class="run-btn" onclick="runPython(this)">▶ Run</button>
+          </div>
+          <textarea class="code-input" spellcheck="false"># Simulating AI training
+correct_answer = 10
+guess = 3  # Start with random guess
+learning_rate = 0.5
+
+for step in range(5):
+    error = correct_answer - guess
+    print(f"Step {step}: guess={guess}, error={error}")
+    
+    # Adjust guess toward correct answer
+    guess = guess + learning_rate * error
+
+print(f"\nFinal guess: {guess}")</textarea>
+          <div class="code-output">Click Run to see output...</div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <pre style="margin:0;"><code>correct_answer = 10
+guess = 3
+learning_rate = 0.5
+
+for step in range(5):
+    error = correct_answer - guess
+    print(f"Step {step}: guess={guess}, error={error}")
+    guess = guess + learning_rate * error
+
+print(f"Final guess: {guess}")</code></pre>
+        </div>
+      </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 4</h4>
+        <p>What does training do to the weights?</p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">Randomizes them</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">Adjusts them to reduce error</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">Deletes them</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LESSON 5 -->
+    <div class="lesson-section" id="lesson-5" data-lesson="ai-nn">
+      <div class="lesson-number">Lesson 5</div>
+      <h2>Neural Networks: Layers of Perceptrons</h2>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Why layers?</h4>
+            <p>One perceptron can only learn simple patterns (AND, OR). Stack them in layers and you can learn complex things like recognizing images or understanding language.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="viz-container" style="text-align:center; padding:1.5rem;">
+        <svg width="400" height="200" viewBox="0 0 400 200">
+          <text x="200" y="20" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="600">A Simple Neural Network</text>
+          
+          <!-- Input layer -->
+          <text x="50" y="40" text-anchor="middle" fill="#8b95a8" font-size="10">Input Layer</text>
+          <circle cx="50" cy="70" r="15" fill="#1a1d23" stroke="#60a5fa" stroke-width="2"/>
+          <circle cx="50" cy="110" r="15" fill="#1a1d23" stroke="#60a5fa" stroke-width="2"/>
+          <circle cx="50" cy="150" r="15" fill="#1a1d23" stroke="#60a5fa" stroke-width="2"/>
+          
+          <!-- Hidden layer -->
+          <text x="200" y="40" text-anchor="middle" fill="#8b95a8" font-size="10">Hidden Layer</text>
+          <circle cx="200" cy="70" r="15" fill="#1a1d23" stroke="#a78bfa" stroke-width="2"/>
+          <circle cx="200" cy="110" r="15" fill="#1a1d23" stroke="#a78bfa" stroke-width="2"/>
+          <circle cx="200" cy="150" r="15" fill="#1a1d23" stroke="#a78bfa" stroke-width="2"/>
+          
+          <!-- Output layer -->
+          <text x="350" y="40" text-anchor="middle" fill="#8b95a8" font-size="10">Output Layer</text>
+          <circle cx="350" cy="90" r="15" fill="#1a1d23" stroke="#34d399" stroke-width="2"/>
+          <circle cx="350" cy="130" r="15" fill="#1a1d23" stroke="#34d399" stroke-width="2"/>
+          
+          <!-- Connections -->
+          <path d="M 65 70 L 185 70" stroke="#252a36" stroke-width="1"/>
+          <path d="M 65 70 L 185 110" stroke="#252a36" stroke-width="1"/>
+          <path d="M 65 110 L 185 70" stroke="#252a36" stroke-width="1"/>
+          <path d="M 65 110 L 185 110" stroke="#252a36" stroke-width="1"/>
+          <path d="M 65 150 L 185 110" stroke="#252a36" stroke-width="1"/>
+          <path d="M 65 150 L 185 150" stroke="#252a36" stroke-width="1"/>
+          
+          <path d="M 215 70 L 335 90" stroke="#252a36" stroke-width="1"/>
+          <path d="M 215 110 L 335 90" stroke="#252a36" stroke-width="1"/>
+          <path d="M 215 110 L 335 130" stroke="#252a36" stroke-width="1"/>
+          <path d="M 215 150 L 335 130" stroke="#252a36" stroke-width="1"/>
+        </svg>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.5rem;">Each circle is a perceptron. Each line is a weight. Information flows left to right.</p>
+      </div>
+
+      <div class="exercise-box">
+        <h4>✏️ Your Turn: Predict with a Simple Network</h4>
+        <p>Code a tiny neural network that predicts if a student passes based on study hours and sleep:</p>
+        
+        <div class="code-runner">
+          <div class="code-runner-header">
+            <span>📝 Type your code here</span>
+            <button class="run-btn" onclick="runPython(this)">▶ Run</button>
+          </div>
+          <textarea class="code-input" spellcheck="false">def predict_pass(study_hours, sleep_hours):
+    # Simple prediction based on heuristics
+    if study_hours >= 5 and sleep_hours >= 7:
+        return "Pass"
+    elif study_hours >= 8:
+        return "Pass"
+    else:
+        return "Fail"
+
+# Test predictions
+students = [
+    (6, 8),   # Good study, good sleep
+    (3, 5),   # Bad study, bad sleep
+    (9, 4),   # Lots of study, little sleep
+    (4, 9),   # Low study, lots of sleep
+]
+
+for study, sleep in students:
+    result = predict_pass(study, sleep)
+    print(f"Study: {study}h, Sleep: {sleep}h → {result}")</textarea>
+          <div class="code-output">Click Run to see output...</div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <pre style="margin:0;"><code>def predict_pass(study_hours, sleep_hours):
+    if study_hours >= 5 and sleep_hours >= 7:
+        return "Pass"
+    elif study_hours >= 8:
+        return "Pass"
+    else:
+        return "Fail"
+
+students = [(6, 8), (3, 5), (9, 4), (4, 9)]
+for study, sleep in students:
+    result = predict_pass(study, sleep)
+    print(f"Study: {study}h, Sleep: {sleep}h → {result}")</code></pre>
+        </div>
+      </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 5</h4>
+        <p>Why do we need multiple layers?</p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">To make it slower</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">To learn complex patterns</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">To use less memory</button>
+        </div>
       </div>
     </div>
 
     <!-- LESSON 6 -->
-    <div class="lesson-section" id="lesson-6">
+    <div class="lesson-section" id="lesson-6" data-lesson="ai-llm">
       <div class="lesson-number">Lesson 6</div>
       <h2>What ChatGPT Actually Does</h2>
-      <p>ChatGPT doesn't "know" anything. It predicts the next word, one at a time:</p>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Word-by-word prediction</h4>
+            <p>ChatGPT doesn't "know" anything. It predicts the next word, one at a time, based on all previous words.</p>
+          </div>
+        </div>
+      </div>
 
       <div class="viz-container" style="padding:1.5rem;">
         <div style="display:flex; align-items:center; justify-content:center; gap:0.5rem; flex-wrap:wrap;">
@@ -249,19 +496,38 @@
             <div>"Paris" (99% likely)</div>
           </div>
         </div>
-        <p style="color:var(--text-muted); font-size:0.85rem; text-align:center; margin-top:1rem;">It generates one word at a time, each based on all previous words. That's it. No understanding, just very good guessing.</p>
+        <p style="color:var(--text-muted); font-size:0.85rem; text-align:center; margin-top:1rem;">It generates one word at a time, each based on all previous words. No understanding, just very good guessing.</p>
       </div>
 
       <div class="warning-box">
         <strong>⚠️ Important:</strong> ChatGPT can be confidently wrong. It doesn't fact-check — it predicts what sounds right. Always verify important information.
       </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 6</h4>
+        <p>How does ChatGPT generate text?</p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">It looks up facts in a database</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">It predicts the next word, one at a time</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">It thinks like a human</button>
+        </div>
+      </div>
     </div>
 
     <!-- LESSON 7 -->
-    <div class="lesson-section" id="lesson-7">
+    <div class="lesson-section" id="lesson-7" data-lesson="ai-ethics">
       <div class="lesson-number">Lesson 7</div>
       <h2>AI Ethics: The Real Issues</h2>
-      <p>AI is powerful, but it has real problems we need to think about:</p>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>AI has real problems</h4>
+            <p>AI is powerful, but it comes with serious ethical concerns we need to understand.</p>
+          </div>
+        </div>
+      </div>
 
       <div style="display:flex; flex-direction:column; gap:1rem; margin:1rem 0;">
         <div class="viz-container">
@@ -281,6 +547,81 @@
           <div style="color:var(--text-muted); font-size:0.9rem;">AI can generate fake videos, voices, and text that look real. Trust but verify.</div>
         </div>
       </div>
+
+      <div class="exercise-box">
+        <h4>✏️ Your Turn: Detect Bias in Data</h4>
+        <p>Write code to check if a dataset is balanced:</p>
+        
+        <div class="code-runner">
+          <div class="code-runner-header">
+            <span>📝 Type your code here</span>
+            <button class="run-btn" onclick="runPython(this)">▶ Run</button>
+          </div>
+          <textarea class="code-input" spellcheck="false"># Sample hiring data
+applicants = [
+    {"name": "Alice", "gender": "F", "hired": True},
+    {"name": "Bob", "gender": "M", "hired": True},
+    {"name": "Carol", "gender": "F", "hired": False},
+    {"name": "David", "gender": "M", "hired": True},
+    {"name": "Eve", "gender": "F", "hired": False},
+    {"name": "Frank", "gender": "M", "hired": True},
+]
+
+# Count hires by gender
+male_hired = 0
+male_total = 0
+female_hired = 0
+female_total = 0
+
+for person in applicants:
+    if person["gender"] == "M":
+        male_total += 1
+        if person["hired"]:
+            male_hired += 1
+    else:
+        female_total += 1
+        if person["hired"]:
+            female_hired += 1
+
+print(f"Male: {male_hired}/{male_total} hired ({male_hired/male_total*100:.0f}%)")
+print(f"Female: {female_hired}/{female_total} hired ({female_hired/female_total*100:.0f}%)")
+
+if male_hired/male_total != female_hired/female_total:
+    print("\n⚠️ Warning: Potential bias detected!")</textarea>
+          <div class="code-output">Click Run to see output...</div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <pre style="margin:0;"><code>applicants = [
+    {"name": "Alice", "gender": "F", "hired": True},
+    {"name": "Bob", "gender": "M", "hired": True},
+    {"name": "Carol", "gender": "F", "hired": False},
+    {"name": "David", "gender": "M", "hired": True},
+    {"name": "Eve", "gender": "F", "hired": False},
+    {"name": "Frank", "gender": "M", "hired": True},
+]
+
+male_hired = male_total = female_hired = female_total = 0
+
+for p in applicants:
+    if p["gender"] == "M":
+        male_total += 1
+        if p["hired"]: male_hired += 1
+    else:
+        female_total += 1
+        if p["hired"]: female_hired += 1
+
+print(f"Male: {male_hired}/{male_total} hired")
+print(f"Female: {female_hired}/{female_total} hired")</code></pre>
+        </div>
+      </div>
+
+      <div class="callout" style="background:var(--success-dim); border-color:var(--success);">
+        <div class="callout-title" style="color:var(--success);">🎉 Congratulations!</div>
+        <p>You've completed the AI course. You now understand: what AI really is, types of learning, perceptrons, training, neural networks, LLMs, and ethics.</p>
+        <p style="margin-top:0.5rem;"><strong>Next:</strong> Go back to <a href="programming.html">Programming</a> to practice coding, or build projects!</p>
+      </div>
     </div>
 
     <div class="lesson-nav">
@@ -294,48 +635,92 @@
   </footer>
 
   <script>
-    // Perceptron Demo
-    function updatePerceptron() {
-      const w1 = parseFloat(document.getElementById('w1').value);
-      const w2 = parseFloat(document.getElementById('w2').value);
-      const bias = parseFloat(document.getElementById('bias').value);
+    let pyodide = null;
+    let pyodideLoading = false;
 
-      document.getElementById('w1-val').textContent = w1.toFixed(1);
-      document.getElementById('w2-val').textContent = w2.toFixed(1);
-      document.getElementById('bias-val').textContent = bias.toFixed(1);
+    async function initPyodide() {
+      if (pyodide) return;
+      if (pyodideLoading) {
+        while (pyodideLoading) await new Promise(r => setTimeout(r, 100));
+        return;
+      }
+      pyodideLoading = true;
+      pyodide = await loadPyodide();
+      pyodideLoading = false;
+    }
 
-      function step(x) { return x > 0 ? 1 : 0; }
+    async function runPython(btn) {
+      const runner = btn.closest('.code-runner');
+      const input = runner.querySelector('.code-input');
+      const output = runner.querySelector('.code-output');
 
-      const out00 = step(0*w1 + 0*w2 + bias);
-      const out01 = step(0*w1 + 1*w2 + bias);
-      const out10 = step(1*w1 + 0*w2 + bias);
-      const out11 = step(1*w1 + 1*w2 + bias);
+      btn.disabled = true;
+      btn.textContent = '⏳ Loading...';
+      output.textContent = 'Loading Python (first time may take 10s)...';
+      output.classList.remove('error', 'has-content');
 
-      document.getElementById('out-00').textContent = out00;
-      document.getElementById('out-01').textContent = out01;
-      document.getElementById('out-10').textContent = out10;
-      document.getElementById('out-11').textContent = out11;
+      try {
+        await initPyodide();
+        btn.textContent = '▶ Run';
 
-      ['00','01','10','11'].forEach(id => {
-        const el = document.getElementById('out-'+id);
-        el.style.color = el.textContent === '1' ? 'var(--success)' : 'var(--danger)';
+        pyodide.setStdout({ batched: (text) => {
+          output.textContent += text;
+          if (!text.endsWith('\n')) {
+            output.textContent += '\n';
+          }
+          output.classList.add('has-content');
+        }});
+
+        output.textContent = '';
+        await pyodide.runPythonAsync(input.value);
+
+        if (output.textContent === '') {
+          output.textContent = '(No output)';
+        }
+      } catch (err) {
+        output.textContent = err.message;
+        output.classList.add('error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function checkAnswer(btn, isCorrect) {
+      const checkpoint = btn.closest('.checkpoint');
+      const options = checkpoint.querySelectorAll('.checkpoint-option');
+      options.forEach(opt => opt.disabled = true);
+      
+      if (isCorrect) {
+        btn.classList.add('correct');
+        btn.textContent += ' ✅';
+      } else {
+        btn.classList.add('wrong');
+        btn.textContent += ' ❌';
+        options.forEach(opt => {
+          if (opt.onclick.toString().includes('true')) {
+            opt.classList.add('correct');
+          }
+        });
+      }
+    }
+
+    function updateProgress() {
+      const lessons = document.querySelectorAll('.lesson-section');
+      const dots = document.querySelectorAll('.lesson-progress-dot');
+      const scrollPos = window.scrollY + window.innerHeight / 2;
+      
+      lessons.forEach((lesson, i) => {
+        if (scrollPos >= lesson.offsetTop) {
+          dots[i].classList.add('done');
+          dots[i].classList.remove('current');
+          if (i + 1 < dots.length) {
+            dots[i + 1].classList.add('current');
+          }
+        }
       });
     }
-
-    function setPreset(gate) {
-      const presets = {
-        and: { w1: 0.5, w2: 0.5, bias: -0.7 },
-        or: { w1: 0.6, w2: 0.6, bias: -0.3 },
-        nand: { w1: -0.5, w2: -0.5, bias: 0.7 }
-      };
-      const p = presets[gate];
-      document.getElementById('w1').value = p.w1;
-      document.getElementById('w2').value = p.w2;
-      document.getElementById('bias').value = p.bias;
-      updatePerceptron();
-    }
-
-    updatePerceptron();
+    window.addEventListener('scroll', updateProgress);
+    window.addEventListener('load', updateProgress);
   </script>
 </body>
 </html>

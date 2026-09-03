@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Think Like a Computer — CS Learning Hub</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"></script>
 </head>
 <body>
   <nav class="navbar">
@@ -23,14 +24,44 @@
     <div class="lesson-header">
       <div class="breadcrumb">CS Learning Hub / Think Like a Computer</div>
       <h1>📊 Think Like a Computer</h1>
-      <p style="color: var(--text-muted);">How do computers sort, search, and organize data? See it happen.</p>
+      <p style="color: var(--text-muted);">How do computers sort, search, and organize data? 6 lessons with code practice.</p>
+      
+      <div class="lesson-progress" id="prog-bar">
+        <div class="lesson-progress-dot" title="Lesson 1"></div>
+        <div class="lesson-progress-dot" title="Lesson 2"></div>
+        <div class="lesson-progress-dot" title="Lesson 3"></div>
+        <div class="lesson-progress-dot" title="Lesson 4"></div>
+        <div class="lesson-progress-dot" title="Lesson 5"></div>
+        <div class="lesson-progress-dot" title="Lesson 6"></div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-bottom:2rem;">
+      <div class="callout-title">📖 How to Use These Lessons</div>
+      <p>Each lesson has: <strong>Learn</strong> (read + watch visualization), <strong>Your Turn</strong> (code the algorithm yourself), and <strong>Answer</strong> (check your work). The visualizations show you what happens; the code exercises make you implement it.</p>
     </div>
 
     <!-- LESSON 1 -->
-    <div class="lesson-section" id="lesson-1">
+    <div class="lesson-section" id="lesson-1" data-lesson="algo-intro">
       <div class="lesson-number">Lesson 1</div>
       <h2>Why Do We Need Algorithms?</h2>
-      <p>Imagine you have 1000 books to sort alphabetically. You could check every book against every other book... but that would take forever.</p>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>The Problem</h4>
+            <p>You have 1000 books to sort alphabetically. Checking every book against every other book would take ~1,000,000 comparisons. Too slow!</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>The Solution</h4>
+            <p>An <strong>algorithm</strong> is a smart strategy. The right algorithm turns "impossible" into "instant."</p>
+          </div>
+        </div>
+      </div>
 
       <div class="viz-container" style="text-align:center; padding:2rem;">
         <svg width="420" height="180" viewBox="0 0 420 180">
@@ -48,47 +79,136 @@
         </svg>
       </div>
 
-      <p>An <strong>algorithm</strong> is just a smart strategy for solving a problem. The right algorithm can turn "impossible" into "instant."</p>
+      <div class="exercise-box">
+        <h4>✏️ Your Turn: Find the Maximum</h4>
+        <p>Write code to find the largest number in a list:</p>
+        
+        <div class="code-runner">
+          <div class="code-runner-header">
+            <span>📝 Type your code here</span>
+            <button class="run-btn" onclick="runPython(this)">▶ Run</button>
+          </div>
+          <textarea class="code-input" spellcheck="false">numbers = [3, 7, 2, 9, 1, 5]
+
+# Start by assuming the first number is the biggest
+biggest = numbers[0]
+
+# Loop through the rest
+for num in numbers:
+    # If current number is bigger, update biggest
+    if num > biggest:
+        biggest = num
+
+print("Biggest number:", biggest)</textarea>
+          <div class="code-output">Click Run to see output...</div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <pre style="margin:0;"><code>numbers = [3, 7, 2, 9, 1, 5]
+biggest = numbers[0]
+
+for num in numbers:
+    if num > biggest:
+        biggest = num
+
+print("Biggest number:", biggest)</code></pre>
+        </div>
+      </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 1</h4>
+        <p>Why do we need algorithms?</p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">To make code look fancy</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">To solve problems efficiently</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">To use more memory</button>
+        </div>
+      </div>
     </div>
 
     <!-- LESSON 2 -->
-    <div class="lesson-section" id="lesson-2">
+    <div class="lesson-section" id="lesson-2" data-lesson="algo-big-o">
       <div class="lesson-number">Lesson 2</div>
       <h2>Big O: How Slow Is It?</h2>
-      <p>Big O tells you how much slower something gets as your data grows. It's like comparing cars by how they handle long trips:</p>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>What is Big O?</h4>
+            <p>Big O tells you how much slower something gets as your data grows. It describes the "shape" of the slowness curve.</p>
+          </div>
+        </div>
+      </div>
 
-      <div class="viz-container" style="padding:1.5rem;">
-        <div style="display:flex; flex-direction:column; gap:1rem;">
-          <div style="display:flex; align-items:center; gap:1rem;">
-            <div style="background:var(--success); color:var(--bg); padding:0.5rem 1rem; border-radius:var(--radius-sm); font-weight:700; min-width:80px; text-align:center;">O(1)</div>
-            <div>
-              <div style="font-weight:600;">Constant Time</div>
-              <div style="color:var(--text-muted); font-size:0.9rem;">Same speed no matter how big the data. Like looking at your watch — doesn't matter if 10 or 10,000 people are in the room.</div>
-            </div>
+      <table class="quick-ref">
+        <tr><th>Notation</th><th>Name</th><th>What it means</th><th>Example</th></tr>
+        <tr><td><code>O(1)</code></td><td>Constant</td><td>Same speed always</td><td>Looking at your watch</td></tr>
+        <tr><td><code>O(n)</code></td><td>Linear</td><td>Double data = double time</td><td>Handing out flyers</td></tr>
+        <tr><td><code>O(n²)</code></td><td>Quadratic</td><td>Double data = 4× time</td><td>Comparing everyone</td></tr>
+        <tr><td><code>O(log n)</code></td><td>Logarithmic</td><td>Super fast even with huge data</td><td>Dictionary lookup</td></tr>
+      </table>
+
+      <div class="exercise-box">
+        <h4>✏️ Your Turn: Count Operations</h4>
+        <p>This loop runs through a list once. What is its Big O?</p>
+        
+        <div class="code-runner">
+          <div class="code-runner-header">
+            <span>📝 Run to see how many steps</span>
+            <button class="run-btn" onclick="runPython(this)">▶ Run</button>
           </div>
-          <div style="display:flex; align-items:center; gap:1rem;">
-            <div style="background:var(--accent); color:var(--bg); padding:0.5rem 1rem; border-radius:var(--radius-sm); font-weight:700; min-width:80px; text-align:center;">O(n)</div>
-            <div>
-              <div style="font-weight:600;">Linear Time</div>
-              <div style="color:var(--text-muted); font-size:0.9rem;">Double the data = double the time. Like handing out flyers to every person in line.</div>
-            </div>
-          </div>
-          <div style="display:flex; align-items:center; gap:1rem;">
-            <div style="background:var(--warning); color:var(--bg); padding:0.5rem 1rem; border-radius:var(--radius-sm); font-weight:700; min-width:80px; text-align:center;">O(n²)</div>
-            <div>
-              <div style="font-weight:600;">Quadratic Time</div>
-              <div style="color:var(--text-muted); font-size:0.9rem;">Double the data = 4× the time. Like comparing every person to every other person. Gets slow fast!</div>
-            </div>
-          </div>
+          <textarea class="code-input" spellcheck="false">items = ["a", "b", "c", "d", "e"]
+steps = 0
+
+for item in items:
+    steps += 1
+    print("Step", steps, ": looked at", item)
+
+print("\nTotal steps:", steps)
+print("List size:", len(items))</textarea>
+          <div class="code-output">Click Run to see output...</div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <p style="margin:0; color:var(--text-muted);">This is <strong>O(n)</strong> — linear time. The number of steps equals the number of items. 5 items = 5 steps.</p>
+        </div>
+      </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 2</h4>
+        <p>Which is fastest for large amounts of data?</p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">O(n²)</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">O(n)</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">O(log n)</button>
         </div>
       </div>
     </div>
 
     <!-- LESSON 3 -->
-    <div class="lesson-section" id="lesson-3">
+    <div class="lesson-section" id="lesson-3" data-lesson="algo-sorting">
       <div class="lesson-number">Lesson 3</div>
       <h2>Bubble Sort: The Simple (Slow) Way</h2>
-      <p>Imagine sorting books on a shelf by repeatedly swapping neighbors that are out of order.</p>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>The Idea</h4>
+            <p>Walk through the list. Compare neighbors. If they're in the wrong order, swap them. Repeat until no more swaps are needed.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Why it's called Bubble Sort</h4>
+            <p>The biggest items "bubble up" to the end of the list, like bubbles rising in water.</p>
+          </div>
+        </div>
+      </div>
 
       <div class="viz-container">
         <div class="viz-bars" id="bubble-bars"></div>
@@ -109,19 +229,81 @@
       </div>
 
       <div class="analogy-box">
-        <strong>🏠 Real Life:</strong> Bubble sort is like organizing a line of people by height. You walk along the line, and whenever two neighbors are in the wrong order, you swap them. You keep doing passes until nobody needs swapping.
+        <strong>🏠 Real Life:</strong> Bubble sort is like organizing a line of people by height. Walk along, swap neighbors who are out of order. Keep doing passes until sorted.
       </div>
 
       <div class="warning-box">
-        <strong>⚠️ The Catch:</strong> Bubble sort is simple but slow: O(n²). For 100 items, it might need ~10,000 comparisons. We can do better!
+        <strong>⚠️ The Catch:</strong> Bubble sort is O(n²). For 100 items, ~10,000 comparisons. We can do better!
+      </div>
+
+      <div class="exercise-box">
+        <h4>✏️ Your Turn: Implement Bubble Sort</h4>
+        <p>Complete the bubble sort function:</p>
+        
+        <div class="code-runner">
+          <div class="code-runner-header">
+            <span>📝 Type your code here</span>
+            <button class="run-btn" onclick="runPython(this)">▶ Run</button>
+          </div>
+          <textarea class="code-input" spellcheck="false">def bubble_sort(arr):
+    n = len(arr)
+    # Outer loop: repeat n times
+    for i in range(n):
+        # Inner loop: compare neighbors
+        for j in range(n - 1):
+            # If out of order, swap
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr
+
+# Test it
+numbers = [64, 34, 25, 12, 22, 11, 90]
+print("Before:", numbers)
+print("After:", bubble_sort(numbers))</textarea>
+          <div class="code-output">Click Run to see output...</div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <pre style="margin:0;"><code>def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        for j in range(n - 1):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr
+
+numbers = [64, 34, 25, 12, 22, 11, 90]
+print("Before:", numbers)
+print("After:", bubble_sort(numbers))</code></pre>
+        </div>
+      </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 3</h4>
+        <p>What is Bubble Sort's Big O?</p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">O(n)</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">O(n²)</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">O(log n)</button>
+        </div>
       </div>
     </div>
 
     <!-- LESSON 4 -->
-    <div class="lesson-section" id="lesson-4">
+    <div class="lesson-section" id="lesson-4" data-lesson="algo-selection">
       <div class="lesson-number">Lesson 4</div>
       <h2>Selection Sort: Smarter Swapping</h2>
-      <p>Instead of swapping neighbors constantly, find the smallest item and put it at the front. Repeat.</p>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>The Idea</h4>
+            <p>Instead of swapping neighbors constantly, find the smallest item and put it at the front. Then find the next smallest, put it second. Repeat.</p>
+          </div>
+        </div>
+      </div>
 
       <div class="viz-container">
         <div class="viz-bars" id="selection-bars"></div>
@@ -136,15 +318,87 @@
       </div>
 
       <div class="analogy-box">
-        <strong>🏠 Real Life:</strong> Selection sort is like sorting your laundry. You scan the whole pile, grab the smallest item, and put it in a new "sorted" pile. Then repeat with what's left.
+        <strong>🏠 Real Life:</strong> Selection sort is like sorting laundry. Scan the whole pile, grab the smallest item, put it in a new "sorted" pile. Repeat with what's left.
+      </div>
+
+      <div class="exercise-box">
+        <h4>✏️ Your Turn: Implement Selection Sort</h4>
+        <p>Complete the selection sort function:</p>
+        
+        <div class="code-runner">
+          <div class="code-runner-header">
+            <span>📝 Type your code here</span>
+            <button class="run-btn" onclick="runPython(this)">▶ Run</button>
+          </div>
+          <textarea class="code-input" spellcheck="false">def selection_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        # Find the minimum element in remaining array
+        min_idx = i
+        for j in range(i + 1, n):
+            if arr[j] < arr[min_idx]:
+                min_idx = j
+        # Swap the found minimum with the first element
+        arr[i], arr[min_idx] = arr[min_idx], arr[i]
+    return arr
+
+# Test it
+numbers = [64, 25, 12, 22, 11]
+print("Before:", numbers)
+print("After:", selection_sort(numbers))</textarea>
+          <div class="code-output">Click Run to see output...</div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <pre style="margin:0;"><code>def selection_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        min_idx = i
+        for j in range(i + 1, n):
+            if arr[j] < arr[min_idx]:
+                min_idx = j
+        arr[i], arr[min_idx] = arr[min_idx], arr[i]
+    return arr
+
+numbers = [64, 25, 12, 22, 11]
+print("Before:", numbers)
+print("After:", selection_sort(numbers))</code></pre>
+        </div>
+      </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 4</h4>
+        <p>How many swaps does Selection Sort do for n items?</p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">n² swaps</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">n swaps (one per position)</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">No swaps, only comparisons</button>
+        </div>
       </div>
     </div>
 
     <!-- LESSON 5 -->
-    <div class="lesson-section" id="lesson-5">
+    <div class="lesson-section" id="lesson-5" data-lesson="algo-searching">
       <div class="lesson-number">Lesson 5</div>
       <h2>Binary Search: The Fast Way</h2>
-      <p>If your list is already sorted, you can find things incredibly fast by cutting the search space in half each time.</p>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>The Requirement</h4>
+            <p>Binary search ONLY works on <strong>sorted</strong> lists. If the list isn't sorted, you can't use it.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>The Strategy</h4>
+            <p>Check the middle item. If your target is smaller, search the left half. If bigger, search the right half. Repeat until found.</p>
+          </div>
+        </div>
+      </div>
 
       <div class="viz-container">
         <div style="display:flex; gap:4px; justify-content:center; flex-wrap:wrap; margin:1rem 0;" id="search-bars"></div>
@@ -173,14 +427,101 @@
       </div>
 
       <div class="analogy-box">
-        <strong>🏠 Real Life:</strong> Binary search is like finding a word in a dictionary. You don't check every page — you open to the middle, see if your word is before or after, and repeat. Way faster than checking page by page!
+        <strong>🏠 Real Life:</strong> Binary search is like finding a word in a dictionary. Open to the middle, see if your word is before or after, and repeat. Way faster than checking page by page!
+      </div>
+
+      <div class="exercise-box">
+        <h4>✏️ Your Turn: Implement Binary Search</h4>
+        <p>Complete the binary search function:</p>
+        
+        <div class="code-runner">
+          <div class="code-runner-header">
+            <span>📝 Type your code here</span>
+            <button class="run-btn" onclick="runPython(this)">▶ Run</button>
+          </div>
+          <textarea class="code-input" spellcheck="false">def binary_search(arr, target):
+    left = 0
+    right = len(arr) - 1
+    
+    while left <= right:
+        mid = (left + right) // 2
+        
+        if arr[mid] == target:
+            return mid  # Found it!
+        elif arr[mid] < target:
+            left = mid + 1  # Search right half
+        else:
+            right = mid - 1  # Search left half
+    
+    return -1  # Not found
+
+# Test it (must be sorted!)
+numbers = [2, 5, 8, 12, 16, 23, 38, 45, 56, 67]
+target = 23
+
+result = binary_search(numbers, target)
+if result != -1:
+    print(f"Found {target} at index {result}")
+else:
+    print(f"{target} not found")</textarea>
+          <div class="code-output">Click Run to see output...</div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <pre style="margin:0;"><code>def binary_search(arr, target):
+    left = 0
+    right = len(arr) - 1
+    
+    while left <= right:
+        mid = (left + right) // 2
+        
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    
+    return -1
+
+numbers = [2, 5, 8, 12, 16, 23, 38, 45, 56, 67]
+print(binary_search(numbers, 23))</code></pre>
+        </div>
+      </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 5</h4>
+        <p>What is Binary Search's Big O?</p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">O(n)</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">O(log n)</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">O(n²)</button>
+        </div>
       </div>
     </div>
 
     <!-- LESSON 6 -->
-    <div class="lesson-section" id="lesson-6">
+    <div class="lesson-section" id="lesson-6" data-lesson="algo-stacks">
       <div class="lesson-number">Lesson 6</div>
       <h2>Stacks & Queues: Two Ways to Organize</h2>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Stack: Last In, First Out (LIFO)</h4>
+            <p>Like a stack of plates. You add to the top, you remove from the top. The last plate you put on is the first one you take off.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Queue: First In, First Out (FIFO)</h4>
+            <p>Like a line at a store. The first person in line is the first person served. Fair and orderly.</p>
+          </div>
+        </div>
+      </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1rem 0;">
         <div class="viz-container" style="text-align:center;">
@@ -190,7 +531,7 @@
             <div style="border:2px solid var(--danger); padding:0.5rem 1.5rem; border-radius:4px; background:var(--bg);">Newest</div>
             <div style="border:2px solid var(--border); padding:0.5rem 1.5rem; border-radius:4px; background:var(--bg);">Middle</div>
             <div style="border:2px solid var(--border); padding:0.5rem 1.5rem; border-radius:4px; background:var(--bg);">Oldest</div>
-            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.25rem;">first out ← No, bottom stays!</div>
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.25rem;">first out</div>
           </div>
           <div style="margin-top:1rem; color:var(--text-muted); font-size:0.85rem;">Like a stack of plates.<br>You add to the top, remove from the top.</div>
         </div>
@@ -201,33 +542,74 @@
             <div style="border:2px solid var(--border); padding:0.5rem 1rem; border-radius:4px; background:var(--bg);">1st</div>
             <div style="border:2px solid var(--border); padding:0.5rem 1rem; border-radius:4px; background:var(--bg);">2nd</div>
             <div style="border:2px solid var(--border); padding:0.5rem 1rem; border-radius:4px; background:var(--bg);">3rd</div>
-            <div style="border:2px solid var(--danger); padding:0.5rem 1rem; border-radius:4px; background:var(--bg);">New</div>
             <div style="font-size:0.75rem; color:var(--text-muted);">→ out</div>
           </div>
-          <div style="margin-top:1rem; color:var(--text-muted); font-size:0.85rem;">Like a line at a store.<br>First person in line is first to be served.</div>
+          <div style="margin-top:1rem; color:var(--text-muted); font-size:0.85rem;">Like a line at a store.<br>First in line is first served.</div>
         </div>
       </div>
 
-      <div class="code-block">
-<pre><span class="comment"># Stack: Last In, First Out</span>
+      <div class="exercise-box">
+        <h4>✏️ Your Turn: Stack and Queue in Python</h4>
+        <p>Python lists can be both stacks and queues. Try both:</p>
+        
+        <div class="code-runner">
+          <div class="code-runner-header">
+            <span>📝 Type your code here</span>
+            <button class="run-btn" onclick="runPython(this)">▶ Run</button>
+          </div>
+          <textarea class="code-input" spellcheck="false"># Stack: use append() and pop()
 stack = []
-stack.append(<span class="string">"A"</span>)   <span class="comment"># push</span>
-stack.append(<span class="string">"B"</span>)
-stack.append(<span class="string">"C"</span>)
-<span class="function">print</span>(stack.pop())   <span class="comment"># C (last in, first out)</span>
+stack.append("A")
+stack.append("B")
+stack.append("C")
+print("Stack after pushes:", stack)
+print("Popped:", stack.pop())
+print("Stack after pop:", stack)
 
-<span class="comment"># Queue: First In, First Out</span>
-<span class="keyword">from</span> collections <span class="keyword">import</span> deque
-queue = deque()
-queue.append(<span class="string">"A"</span>)
-queue.append(<span class="string">"B"</span>)
-queue.append(<span class="string">"C"</span>)
-<span class="function">print</span>(queue.popleft()) <span class="comment"># A (first in, first out)</span></pre>
+print()
+
+# Queue: use append() and pop(0)
+queue = []
+queue.append("Alice")
+queue.append("Bob")
+queue.append("Charlie")
+print("Queue after arrivals:", queue)
+print("Served:", queue.pop(0))
+print("Queue after serving:", queue)</textarea>
+          <div class="code-output">Click Run to see output...</div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <pre style="margin:0;"><code>stack = []
+stack.append("A")
+stack.append("B")
+stack.append("C")
+print("Stack:", stack)
+print("Popped:", stack.pop())
+
+queue = []
+queue.append("Alice")
+queue.append("Bob")
+queue.append("Charlie")
+print("Queue:", queue)
+print("Served:", queue.pop(0))</code></pre>
+        </div>
+      </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 6</h4>
+        <p>Which data structure is "First In, First Out"?</p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">Stack</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">Queue</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">Both</button>
+        </div>
       </div>
     </div>
 
     <div class="lesson-nav">
-      <a href="programming.html">← Code</a>
+      <a href="programming.html">← Programming</a>
       <a href="web.html">Web Dev →</a>
     </div>
   </main>
@@ -237,150 +619,272 @@ queue.append(<span class="string">"C"</span>)
   </footer>
 
   <script>
-    // Bubble Sort Viz
-    let bubbleArray = [64, 34, 25, 12, 89, 45, 72, 18, 56, 9];
-    let sorting = false;
+    // Pyodide setup
+    let pyodide = null;
+    let pyodideLoading = false;
 
-    function renderBubbleBars(highlight = [], swap = [], sorted = []) {
-      const container = document.getElementById('bubble-bars');
-      container.innerHTML = '';
-      const max = Math.max(...bubbleArray);
-      bubbleArray.forEach((val, i) => {
-        const bar = document.createElement('div');
-        bar.className = 'viz-bar';
-        bar.style.height = (val / max * 180) + 'px';
-        bar.textContent = val;
-        if (swap.includes(i)) bar.classList.add('swapping');
-        else if (highlight.includes(i)) bar.classList.add('comparing');
-        else if (sorted.includes(i)) bar.classList.add('sorted');
-        container.appendChild(bar);
+    async function initPyodide() {
+      if (pyodide) return;
+      if (pyodideLoading) {
+        while (pyodideLoading) await new Promise(r => setTimeout(r, 100));
+        return;
+      }
+      pyodideLoading = true;
+      pyodide = await loadPyodide();
+      pyodideLoading = false;
+    }
+
+    async function runPython(btn) {
+      const runner = btn.closest('.code-runner');
+      const input = runner.querySelector('.code-input');
+      const output = runner.querySelector('.code-output');
+
+      btn.disabled = true;
+      btn.textContent = '⏳ Loading...';
+      output.textContent = 'Loading Python (first time may take 10s)...';
+      output.classList.remove('error', 'has-content');
+
+      try {
+        await initPyodide();
+        btn.textContent = '▶ Run';
+
+        pyodide.setStdout({ batched: (text) => {
+          output.textContent += text;
+          if (!text.endsWith('\n')) {
+            output.textContent += '\n';
+          }
+          output.classList.add('has-content');
+        }});
+
+        output.textContent = '';
+        await pyodide.runPythonAsync(input.value);
+
+        if (output.textContent === '') {
+          output.textContent = '(No output)';
+        }
+      } catch (err) {
+        output.textContent = err.message;
+        output.classList.add('error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // Checkpoint handler
+    function checkAnswer(btn, isCorrect) {
+      const checkpoint = btn.closest('.checkpoint');
+      const options = checkpoint.querySelectorAll('.checkpoint-option');
+      options.forEach(opt => opt.disabled = true);
+      
+      if (isCorrect) {
+        btn.classList.add('correct');
+        btn.textContent += ' ✅';
+      } else {
+        btn.classList.add('wrong');
+        btn.textContent += ' ❌';
+        options.forEach(opt => {
+          if (opt.onclick.toString().includes('true')) {
+            opt.classList.add('correct');
+          }
+        });
+      }
+    }
+
+    // Progress bar
+    function updateProgress() {
+      const lessons = document.querySelectorAll('.lesson-section');
+      const dots = document.querySelectorAll('.lesson-progress-dot');
+      const scrollPos = window.scrollY + window.innerHeight / 2;
+      
+      lessons.forEach((lesson, i) => {
+        if (scrollPos >= lesson.offsetTop) {
+          dots[i].classList.add('done');
+          dots[i].classList.remove('current');
+          if (i + 1 < dots.length) {
+            dots[i + 1].classList.add('current');
+          }
+        }
       });
+    }
+    window.addEventListener('scroll', updateProgress);
+    window.addEventListener('load', updateProgress);
+
+    // Visualization code
+    const bubbleData = [64, 34, 25, 12, 22, 11, 90, 5];
+    let bubbleBars = [];
+
+    function createBars(containerId, data, suffix = '') {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      const bars = [];
+      const max = Math.max(...data);
+      data.forEach((val, i) => {
+        const bar = document.createElement('div');
+        bar.className = 'viz-bar' + suffix;
+        bar.style.height = (val / max * 160) + 'px';
+        bar.textContent = val;
+        bar.dataset.value = val;
+        bar.dataset.index = i;
+        container.appendChild(bar);
+        bars.push(bar);
+      });
+      return bars;
+    }
+
+    function initBubble() {
+      bubbleBars = createBars('bubble-bars', [...bubbleData]);
     }
 
     async function bubbleSort() {
-      if (sorting) return;
-      sorting = true;
-      const n = bubbleArray.length;
-      const speed = 1050 - parseInt(document.getElementById('bubble-speed').value);
+      const speed = 850 - document.getElementById('bubble-speed').value;
+      const data = bubbleBars.map(b => parseInt(b.dataset.value));
+      const n = data.length;
 
       for (let i = 0; i < n; i++) {
-        for (let j = 0; j < n - i - 1; j++) {
-          renderBubbleBars([j, j + 1], [], Array.from({length: i}, (_, k) => n - 1 - k));
-          await sleep(speed);
-          if (bubbleArray[j] > bubbleArray[j + 1]) {
-            renderBubbleBars([], [j, j + 1], Array.from({length: i}, (_, k) => n - 1 - k));
-            await sleep(speed);
-            [bubbleArray[j], bubbleArray[j + 1]] = [bubbleArray[j + 1], bubbleArray[j]];
-            renderBubbleBars([], [], Array.from({length: i}, (_, k) => n - 1 - k));
-            await sleep(speed);
+        for (let j = 0; j < n - 1; j++) {
+          bubbleBars[j].classList.add('comparing');
+          bubbleBars[j + 1].classList.add('comparing');
+          await new Promise(r => setTimeout(r, speed));
+
+          if (data[j] > data[j + 1]) {
+            bubbleBars[j].classList.remove('comparing');
+            bubbleBars[j + 1].classList.remove('comparing');
+            bubbleBars[j].classList.add('swapping');
+            bubbleBars[j + 1].classList.add('swapping');
+
+            [data[j], data[j + 1]] = [data[j + 1], data[j]];
+            const max = Math.max(...data);
+            bubbleBars[j].style.height = (data[j] / max * 160) + 'px';
+            bubbleBars[j].textContent = data[j];
+            bubbleBars[j].dataset.value = data[j];
+            bubbleBars[j + 1].style.height = (data[j + 1] / max * 160) + 'px';
+            bubbleBars[j + 1].textContent = data[j + 1];
+            bubbleBars[j + 1].dataset.value = data[j + 1];
+
+            await new Promise(r => setTimeout(r, speed));
+            bubbleBars[j].classList.remove('swapping');
+            bubbleBars[j + 1].classList.remove('swapping');
+          } else {
+            bubbleBars[j].classList.remove('comparing');
+            bubbleBars[j + 1].classList.remove('comparing');
           }
         }
+        bubbleBars[n - 1 - i].classList.add('sorted');
       }
-      renderBubbleBars([], [], Array.from({length: n}, (_, k) => k));
-      sorting = false;
+      bubbleBars[0].classList.add('sorted');
     }
 
     function resetBubble() {
-      if (sorting) return;
-      bubbleArray = [64, 34, 25, 12, 89, 45, 72, 18, 56, 9];
-      renderBubbleBars();
+      initBubble();
+      bubbleBars.forEach(b => b.classList.remove('sorted', 'comparing', 'swapping'));
     }
 
-    // Selection Sort Viz
-    let selectionArray = [64, 34, 25, 12, 89, 45, 72, 18, 56, 9];
-    let selSorting = false;
+    const selectionData = [64, 25, 12, 22, 11, 90, 5];
+    let selectionBars = [];
 
-    function renderSelectionBars(minIdx = -1, curr = -1, sorted = []) {
-      const container = document.getElementById('selection-bars');
-      container.innerHTML = '';
-      const max = Math.max(...selectionArray);
-      selectionArray.forEach((val, i) => {
-        const bar = document.createElement('div');
-        bar.className = 'viz-bar';
-        bar.style.height = (val / max * 180) + 'px';
-        bar.textContent = val;
-        if (sorted.includes(i)) bar.classList.add('sorted');
-        else if (i === minIdx) bar.classList.add('swapping');
-        else if (i === curr) bar.classList.add('comparing');
-        container.appendChild(bar);
-      });
+    function initSelection() {
+      selectionBars = createBars('selection-bars', [...selectionData]);
     }
 
     async function selectionSort() {
-      if (selSorting) return;
-      selSorting = true;
-      const n = selectionArray.length;
-      const speed = 1100 - parseInt(document.getElementById('selection-speed').value);
+      const speed = 1100 - document.getElementById('selection-speed').value;
+      const data = selectionBars.map(b => parseInt(b.dataset.value));
+      const n = data.length;
 
       for (let i = 0; i < n; i++) {
         let minIdx = i;
+        selectionBars[i].classList.add('comparing');
+
         for (let j = i + 1; j < n; j++) {
-          renderSelectionBars(minIdx, j, Array.from({length: i}, (_, k) => k));
-          await sleep(speed);
-          if (selectionArray[j] < selectionArray[minIdx]) {
+          selectionBars[j].classList.add('swapping');
+          await new Promise(r => setTimeout(r, speed / 2));
+
+          if (data[j] < data[minIdx]) {
+            if (minIdx !== i) selectionBars[minIdx].classList.remove('comparing');
             minIdx = j;
+            selectionBars[minIdx].classList.add('comparing');
           }
+          selectionBars[j].classList.remove('swapping');
         }
+
         if (minIdx !== i) {
-          renderSelectionBars(minIdx, i, Array.from({length: i}, (_, k) => k));
-          await sleep(speed);
-          [selectionArray[i], selectionArray[minIdx]] = [selectionArray[minIdx], selectionArray[i]];
+          [data[i], data[minIdx]] = [data[minIdx], data[i]];
+          const max = Math.max(...data);
+          selectionBars[i].style.height = (data[i] / max * 160) + 'px';
+          selectionBars[i].textContent = data[i];
+          selectionBars[i].dataset.value = data[i];
+          selectionBars[minIdx].style.height = (data[minIdx] / max * 160) + 'px';
+          selectionBars[minIdx].textContent = data[minIdx];
+          selectionBars[minIdx].dataset.value = data[minIdx];
+          selectionBars[minIdx].classList.remove('comparing');
         }
-        renderSelectionBars(-1, -1, Array.from({length: i + 1}, (_, k) => k));
-        await sleep(speed);
+        selectionBars[i].classList.remove('comparing');
+        selectionBars[i].classList.add('sorted');
       }
-      selSorting = false;
     }
 
     function resetSelection() {
-      if (selSorting) return;
-      selectionArray = [64, 34, 25, 12, 89, 45, 72, 18, 56, 9];
-      renderSelectionBars();
+      initSelection();
+      selectionBars.forEach(b => b.classList.remove('sorted', 'comparing', 'swapping'));
     }
 
-    // Binary Search Viz
-    const searchData = [2, 5, 8, 12, 16, 23, 38, 45, 56, 67, 78, 89, 95, 101, 120];
-    let searching = false;
+    const searchData = [2, 5, 8, 12, 16, 23, 38, 42, 45, 56, 67, 78];
+    let searchBars = [];
 
-    function renderSearchBars(low = -1, high = -1, mid = -1, found = -1) {
+    function initSearch() {
       const container = document.getElementById('search-bars');
       container.innerHTML = '';
+      searchBars = [];
       searchData.forEach((val, i) => {
         const bar = document.createElement('div');
         bar.className = 'viz-bar';
-        bar.style.height = '50px';
-        bar.style.width = '40px';
-        bar.style.fontSize = '0.7rem';
+        bar.style.width = '36px';
+        bar.style.height = '40px';
+        bar.style.borderRadius = '4px';
+        bar.style.display = 'flex';
+        bar.style.alignItems = 'center';
+        bar.style.justifyContent = 'center';
+        bar.style.fontSize = '0.75rem';
+        bar.style.fontWeight = '600';
+        bar.style.color = 'var(--bg)';
+        bar.style.background = 'var(--accent)';
         bar.textContent = val;
-        if (i === found) bar.classList.add('sorted');
-        else if (i === mid) bar.classList.add('swapping');
-        else if (i >= low && i <= high) bar.classList.add('comparing');
-        else bar.style.opacity = '0.3';
+        bar.dataset.value = val;
+        bar.dataset.index = i;
         container.appendChild(bar);
+        searchBars.push(bar);
       });
+      document.getElementById('search-result').textContent = '';
     }
 
     async function binarySearch() {
-      if (searching) return;
-      searching = true;
+      const speed = parseInt(document.getElementById('search-speed').value);
       const target = parseInt(document.getElementById('search-target').value);
-      const speed = 1700 - parseInt(document.getElementById('search-speed').value);
-      const result = document.getElementById('search-result');
-
-      let left = 0, right = searchData.length - 1;
+      const resultEl = document.getElementById('search-result');
+      
+      searchBars.forEach(b => b.style.background = 'var(--accent)');
+      
+      let left = 0;
+      let right = searchData.length - 1;
+      let found = false;
 
       while (left <= right) {
         const mid = Math.floor((left + right) / 2);
-        renderSearchBars(left, right, mid, -1);
-        result.textContent = `Checking index ${mid}: value is ${searchData[mid]}`;
-        await sleep(speed);
+        
+        searchBars.forEach((b, i) => {
+          if (i >= left && i <= right) b.style.opacity = '1';
+          else b.style.opacity = '0.3';
+        });
+        
+        searchBars[mid].style.background = 'var(--warning)';
+        await new Promise(r => setTimeout(r, speed));
 
         if (searchData[mid] === target) {
-          renderSearchBars(-1, -1, -1, mid);
-          result.textContent = `✅ Found ${target} at index ${mid}!`;
-          result.style.color = 'var(--success)';
-          searching = false;
-          return;
+          searchBars[mid].style.background = 'var(--success)';
+          resultEl.textContent = `Found ${target} at index ${mid}!`;
+          resultEl.style.color = 'var(--success)';
+          found = true;
+          break;
         } else if (searchData[mid] < target) {
           left = mid + 1;
         } else {
@@ -388,28 +892,21 @@ queue.append(<span class="string">"C"</span>)
         }
       }
 
-      renderSearchBars(-1, -1, -1, -1);
-      result.textContent = `❌ ${target} not found in the list.`;
-      result.style.color = 'var(--danger)';
-      searching = false;
+      if (!found) {
+        resultEl.textContent = `${target} not found in the list.`;
+        resultEl.style.color = 'var(--danger)';
+      }
     }
 
     function resetSearch() {
-      if (searching) return;
-      renderSearchBars();
-      const result = document.getElementById('search-result');
-      result.textContent = '';
-      result.style.color = '';
+      initSearch();
     }
 
-    function sleep(ms) {
-      return new Promise(resolve => setTimeout(resolve, ms));
-    }
-
-    // Init
-    renderBubbleBars();
-    renderSelectionBars();
-    renderSearchBars();
+    window.addEventListener('load', () => {
+      initBubble();
+      initSelection();
+      initSearch();
+    });
   </script>
 </body>
 </html>

@@ -23,14 +23,38 @@
     <div class="lesson-header">
       <div class="breadcrumb">CS Learning Hub / Build Websites</div>
       <h1>🌐 Build Websites</h1>
-      <p style="color: var(--text-muted);">Make real web pages. See your code come alive as you type.</p>
+      <p style="color: var(--text-muted);">Make real web pages. See your code come alive as you type. 7 lessons.</p>
+      
+      <div class="lesson-progress" id="prog-bar">
+        <div class="lesson-progress-dot" title="Lesson 1"></div>
+        <div class="lesson-progress-dot" title="Lesson 2"></div>
+        <div class="lesson-progress-dot" title="Lesson 3"></div>
+        <div class="lesson-progress-dot" title="Lesson 4"></div>
+        <div class="lesson-progress-dot" title="Lesson 5"></div>
+        <div class="lesson-progress-dot" title="Lesson 6"></div>
+        <div class="lesson-progress-dot" title="Lesson 7"></div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-bottom:2rem;">
+      <div class="callout-title">📖 How to Use These Lessons</div>
+      <p>Each lesson has: <strong>Learn</strong> (read the concept), <strong>Try It</strong> (live editor), <strong>Your Turn</strong> (blank editor to practice), and <strong>Answer</strong> (check your work). Type in the boxes and click Update to see results instantly.</p>
     </div>
 
     <!-- LESSON 1 -->
-    <div class="lesson-section" id="lesson-1">
+    <div class="lesson-section" id="lesson-1" data-lesson="web-intro">
       <div class="lesson-number">Lesson 1</div>
       <h2>A Website Is Just Text Files</h2>
-      <p>Every website you visit is just text files your browser reads and displays. Three types:</p>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Three building blocks</h4>
+            <p>Every website is made of three types of files that work together.</p>
+          </div>
+        </div>
+      </div>
 
       <div class="viz-container" style="padding:1.5rem;">
         <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
@@ -55,108 +79,126 @@
       <div class="analogy-box">
         <strong>🏠 Real Life:</strong> HTML is like the skeleton of a house. CSS is the paint, furniture, and decorations. JavaScript is the electricity — lights, doorbells, anything that responds to you.
       </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 1</h4>
+        <p>Which technology controls what happens when you click a button?</p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">HTML</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">CSS</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">JavaScript</button>
+        </div>
+      </div>
     </div>
 
     <!-- LESSON 2 -->
-    <div class="lesson-section" id="lesson-2">
+    <div class="lesson-section" id="lesson-2" data-lesson="web-html">
       <div class="lesson-number">Lesson 2</div>
       <h2>HTML: Tags Are Like Labels</h2>
-      <p>HTML uses <strong>tags</strong> — words inside angle brackets — to label content:</p>
-
-      <div class="code-block">
-<pre><span class="comment">&lt;!-- Tags wrap content --&gt;</span>
-<span class="keyword">&lt;h1&gt;</span>This is a big heading<span class="keyword">&lt;/h1&gt;</span>
-<span class="keyword">&lt;p&gt;</span>This is a paragraph of text.<span class="keyword">&lt;/p&gt;</span>
-<span class="keyword">&lt;a</span> <span class="function">href</span>=<span class="string">"https://google.com"</span><span class="keyword">&gt;</span>This is a link<span class="keyword">&lt;/a&gt;</span>
-<span class="keyword">&lt;img</span> <span class="function">src</span>=<span class="string">"photo.jpg"</span> <span class="function">alt</span>=<span class="string">"My photo"</span><span class="keyword">&gt;</span>
-<span class="keyword">&lt;button&gt;</span>Click me<span class="keyword">&lt;/button&gt;</span></pre>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>What are tags?</h4>
+            <p>HTML uses <strong>tags</strong> — words inside angle brackets — to label content. Most tags come in pairs: an opening tag and a closing tag.</p>
+          </div>
+        </div>
       </div>
 
-      <div class="tip-box">
-        <strong>💡 Common Tags:</strong> <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code> (headings), <code>&lt;p&gt;</code> (paragraph), <code>&lt;a&gt;</code> (link), <code>&lt;img&gt;</code> (image), <code>&lt;div&gt;</code> (box/container), <code>&lt;button&gt;</code> (button), <code>&lt;ul&gt;/&lt;li&gt;</code> (lists).
+      <table class="quick-ref">
+        <tr><th>Tag</th><th>Purpose</th><th>Example</th></tr>
+        <tr><td><code>&lt;h1&gt;</code></td><td>Big heading</td><td><code>&lt;h1&gt;Title&lt;/h1&gt;</code></td></tr>
+        <tr><td><code>&lt;p&gt;</code></td><td>Paragraph</td><td><code>&lt;p&gt;Hello&lt;/p&gt;</code></td></tr>
+        <tr><td><code>&lt;a&gt;</code></td><td>Link</td><td><code>&lt;a href="url"&gt;Click&lt;/a&gt;</code></td></tr>
+        <tr><td><code>&lt;img&gt;</code></td><td>Image</td><td><code>&lt;img src="photo.jpg"&gt;</code></td></tr>
+        <tr><td><code>&lt;button&gt;</code></td><td>Button</td><td><code>&lt;button&gt;Go&lt;/button&gt;</code></td></tr>
+        <tr><td><code>&lt;ul&gt;/&lt;li&gt;</code></td><td>List</td><td><code>&lt;ul&gt;&lt;li&gt;Item&lt;/li&gt;&lt;/ul&gt;</code></td></tr>
+      </table>
+
+      <div class="exercise-box">
+        <h4>✏️ Your Turn: Build a Profile</h4>
+        <p>Create a simple profile page with your name, a paragraph about you, and a list of hobbies:</p>
+        
+        <div class="code-runner" style="display:grid; grid-template-columns:1fr 1fr; gap:0;">
+          <div style="border-right:1px solid var(--border);">
+            <div class="code-runner-header">
+              <span>✏️ HTML Code</span>
+              <button class="run-btn" onclick="updatePreview('profile-input', 'profile-preview')">▶ Update</button>
+            </div>
+            <textarea class="code-input" id="profile-input" spellcheck="false" style="min-height:200px;">&lt;h1&gt;Your Name&lt;/h1&gt;
+&lt;p&gt;Write a sentence about yourself here.&lt;/p&gt;
+
+&lt;h2&gt;My Hobbies&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;Hobby 1&lt;/li&gt;
+  &lt;li&gt;Hobby 2&lt;/li&gt;
+  &lt;li&gt;Hobby 3&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;a href="https://github.com"&gt;My GitHub&lt;/a&gt;</textarea>
+          </div>
+          <div>
+            <div class="code-runner-header">
+              <span>👁️ Result</span>
+            </div>
+            <div id="profile-preview" style="padding:1rem; min-height:200px; background:white; color:#333;"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <pre style="margin:0;"><code>&lt;h1&gt;Yuen Hui&lt;/h1&gt;
+&lt;p&gt;I am learning to build websites.&lt;/p&gt;
+
+&lt;h2&gt;My Hobbies&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;Coding&lt;/li&gt;
+  &lt;li&gt;Reading&lt;/li&gt;
+  &lt;li&gt;Gaming&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;a href="https://github.com"&gt;My GitHub&lt;/a&gt;</code></pre>
+        </div>
+      </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 2</h4>
+        <p>What tag creates a link?</p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">&lt;link&gt;</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">&lt;a&gt;</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">&lt;href&gt;</button>
+        </div>
       </div>
     </div>
 
     <!-- LESSON 3 -->
-    <div class="lesson-section" id="lesson-3">
+    <div class="lesson-section" id="lesson-3" data-lesson="web-css">
       <div class="lesson-number">Lesson 3</div>
-      <h2>Live HTML Editor</h2>
-      <p>Type HTML on the left, see the result instantly on the right:</p>
-
-      <div class="code-runner" style="display:grid; grid-template-columns:1fr 1fr; gap:0;">
-        <div style="border-right:1px solid var(--border);">
-          <div class="code-runner-header">
-            <span>✏️ HTML Code</span>
-            <button class="run-btn" onclick="updatePreview()">▶ Update</button>
-          </div>
-          <textarea class="code-input" id="html-input" spellcheck="false" style="min-height:250px;">&lt;h1&gt;My First Page&lt;/h1&gt;
-&lt;p&gt;Hi, I'm &lt;strong&gt;learning&lt;/strong&gt; web development!&lt;/p&gt;
-
-&lt;h2&gt;My Favorite Things&lt;/h2&gt;
-&lt;ul&gt;
-  &lt;li&gt;Coding&lt;/li&gt;
-  &lt;li&gt;AI&lt;/li&gt;
-  &lt;li&gt;Music&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;a href="https://github.com"&gt;Visit GitHub&lt;/a&gt;
-
-&lt;button&gt;Click Me!&lt;/button&gt;</textarea>
-        </div>
-        <div>
-          <div class="code-runner-header">
-            <span>👁️ Result</span>
-          </div>
-          <div id="html-preview" style="padding:1rem; min-height:250px; background:white; color:#333;"></div>
-        </div>
-      </div>
-
-      <div class="tip-box">
-        <strong>💡 Try This:</strong> Change the heading text. Add more items to the list. Change the link URL. Hit Update after each change.
-      </div>
-    </div>
-
-    <!-- LESSON 4 -->
-    <div class="lesson-section" id="lesson-4">
-      <div class="lesson-number">Lesson 4</div>
       <h2>CSS: Make It Pretty</h2>
-      <p>CSS selects HTML elements and applies styles to them:</p>
-
-      <div class="code-block">
-<pre><span class="comment">/* Select all h1 tags */</span>
-<span class="function">h1</span> {
-    <span class="keyword">color</span>: blue;
-    <span class="keyword">font-size</span>: 32px;
-    <span class="keyword">text-align</span>: center;
-}
-
-<span class="comment">/* Select by class (use .) */</span>
-<span class="function">.card</span> {
-    <span class="keyword">background</span>: white;
-    <span class="keyword">padding</span>: 20px;
-    <span class="keyword">border-radius</span>: 10px;
-}
-
-<span class="comment">/* Select by ID (use #) */</span>
-<span class="function">#main-title</span> {
-    <span class="keyword">color</span>: red;
-}</pre>
-      </div>
-    </div>
-
-    <!-- LESSON 5 -->
-    <div class="lesson-section" id="lesson-5">
-      <div class="lesson-number">Lesson 5</div>
-      <h2>Live CSS Editor</h2>
-      <p>Add CSS to style your HTML — see changes live:</p>
-
-      <div class="code-runner" style="display:grid; grid-template-columns:1fr 1fr; gap:0;">
-        <div style="border-right:1px solid var(--border);">
-          <div class="code-runner-header">
-            <span>✏️ HTML + CSS</span>
-            <button class="run-btn" onclick="updateCSSPreview()">▶ Update</button>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>How CSS works</h4>
+            <p>CSS selects HTML elements and applies styles. You can select by tag name, class (with <code>.</code>), or ID (with <code>#</code>).</p>
           </div>
-          <textarea class="code-input" id="css-input" spellcheck="false" style="min-height:280px;">&lt;style&gt;
+        </div>
+      </div>
+
+      <div class="exercise-box">
+        <h4>✏️ Your Turn: Style Your Profile</h4>
+        <p>Add CSS to make your profile look nice:</p>
+        
+        <div class="code-runner" style="display:grid; grid-template-columns:1fr 1fr; gap:0;">
+          <div style="border-right:1px solid var(--border);">
+            <div class="code-runner-header">
+              <span>✏️ HTML + CSS</span>
+              <button class="run-btn" onclick="updateCSSPreview('style-input', 'style-preview')">▶ Update</button>
+            </div>
+            <textarea class="code-input" id="style-input" spellcheck="false" style="min-height:250px;">&lt;style&gt;
   body {
     font-family: Arial;
     background: #f0f0f0;
@@ -171,123 +213,372 @@
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    margin: 10px 0;
-  }
-  button {
-    background: #007bff;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-  }
-  button:hover {
-    background: #0056b3;
   }
 &lt;/style&gt;
 
-&lt;h1&gt;My Styled Page&lt;/h1&gt;
+&lt;h1&gt;My Profile&lt;/h1&gt;
 &lt;div class="card"&gt;
-  &lt;h2&gt;Welcome!&lt;/h2&gt;
-  &lt;p&gt;This card has a shadow and rounded corners.&lt;/p&gt;
-  &lt;button&gt;Learn More&lt;/button&gt;
+  &lt;p&gt;Hello! I am learning web development.&lt;/p&gt;
 &lt;/div&gt;</textarea>
-        </div>
-        <div>
-          <div class="code-runner-header">
-            <span>👁️ Result</span>
           </div>
-          <iframe id="css-preview" style="width:100%; min-height:280px; border:none; background:white;"></iframe>
+          <div>
+            <div class="code-runner-header">
+              <span>👁️ Result</span>
+            </div>
+            <iframe id="style-preview" style="width:100%; min-height:250px; border:none; background:white;"></iframe>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <pre style="margin:0;"><code>&lt;style&gt;
+  body {
+    font-family: Arial;
+    background: #f0f0f0;
+    padding: 20px;
+  }
+  h1 {
+    color: #333;
+    text-align: center;
+  }
+  .card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;My Profile&lt;/h1&gt;
+&lt;div class="card"&gt;
+  &lt;p&gt;Hello! I am learning web development.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 3</h4>
+        <p>In CSS, what symbol selects a class?</p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">#</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">.</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">@</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LESSON 4 -->
+    <div class="lesson-section" id="lesson-4" data-lesson="web-js">
+      <div class="lesson-number">Lesson 4</div>
+      <h2>JavaScript: Make It Interactive</h2>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>What is JavaScript?</h4>
+            <p>JavaScript makes websites respond to user actions — clicks, typing, scrolling. It can change content, colors, and react to events.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-box">
+        <h4>✏️ Your Turn: Click Counter</h4>
+        <p>Build a button that counts clicks:</p>
+        
+        <div class="code-runner" style="display:grid; grid-template-columns:1fr 1fr; gap:0;">
+          <div style="border-right:1px solid var(--border);">
+            <div class="code-runner-header">
+              <span>✏️ Code</span>
+              <button class="run-btn" onclick="updateCSSPreview('counter-input', 'counter-preview')">▶ Update</button>
+            </div>
+            <textarea class="code-input" id="counter-input" spellcheck="false" style="min-height:250px;">&lt;style&gt;
+  body { font-family: Arial; text-align: center; padding: 40px; }
+  #count { font-size: 48px; margin: 20px; }
+  button { font-size: 20px; padding: 12px 24px; cursor: pointer; }
+&lt;/style&gt;
+
+&lt;h1&gt;Click Counter&lt;/h1&gt;
+&lt;div id="count"&gt;0&lt;/div&gt;
+&lt;button onclick="addOne()"&gt;Click Me!&lt;/button&gt;
+
+&lt;script&gt;
+  let count = 0;
+  function addOne() {
+    count = count + 1;
+    document.getElementById("count").textContent = count;
+  }
+&lt;/script&gt;</textarea>
+          </div>
+          <div>
+            <div class="code-runner-header">
+              <span>👁️ Result</span>
+            </div>
+            <iframe id="counter-preview" style="width:100%; min-height:250px; border:none; background:white;"></iframe>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <pre style="margin:0;"><code>&lt;style&gt;
+  body { font-family: Arial; text-align: center; padding: 40px; }
+  #count { font-size: 48px; margin: 20px; }
+  button { font-size: 20px; padding: 12px 24px; cursor: pointer; }
+&lt;/style&gt;
+
+&lt;h1&gt;Click Counter&lt;/h1&gt;
+&lt;div id="count"&gt;0&lt;/div&gt;
+&lt;button onclick="addOne()"&gt;Click Me!&lt;/button&gt;
+
+&lt;script&gt;
+  let count = 0;
+  function addOne() {
+    count = count + 1;
+    document.getElementById("count").textContent = count;
+  }
+&lt;/script&gt;</code></pre>
+        </div>
+      </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 4</h4>
+        <p>What does <code>document.getElementById()</code> do?</p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">Creates a new element</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">Finds an element on the page</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">Deletes an element</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LESSON 5 -->
+    <div class="lesson-section" id="lesson-5" data-lesson="web-dom">
+      <div class="lesson-number">Lesson 5</div>
+      <h2>The DOM: Changing Content</h2>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>What is the DOM?</h4>
+            <p>DOM = Document Object Model. It's how JavaScript sees your HTML page as a tree of objects it can read and modify.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-box">
+        <h4>✏️ Your Turn: Change Text with JavaScript</h4>
+        <p>Click a button to change the heading text:</p>
+        
+        <div class="code-runner" style="display:grid; grid-template-columns:1fr 1fr; gap:0;">
+          <div style="border-right:1px solid var(--border);">
+            <div class="code-runner-header">
+              <span>✏️ Code</span>
+              <button class="run-btn" onclick="updateCSSPreview('dom-input', 'dom-preview')">▶ Update</button>
+            </div>
+            <textarea class="code-input" id="dom-input" spellcheck="false" style="min-height:200px;">&lt;style&gt;
+  body { font-family: Arial; padding: 20px; text-align: center; }
+  button { padding: 10px 20px; margin: 5px; }
+&lt;/style&gt;
+
+&lt;h1 id="title"&gt;Original Title&lt;/h1&gt;
+&lt;button onclick="changeRed()"&gt;Make Red&lt;/button&gt;
+&lt;button onclick="changeBlue()"&gt;Make Blue&lt;/button&gt;
+
+&lt;script&gt;
+  function changeRed() {
+    document.getElementById("title").style.color = "red";
+    document.getElementById("title").textContent = "Red Title!";
+  }
+  function changeBlue() {
+    document.getElementById("title").style.color = "blue";
+    document.getElementById("title").textContent = "Blue Title!";
+  }
+&lt;/script&gt;</textarea>
+          </div>
+          <div>
+            <div class="code-runner-header">
+              <span>👁️ Result</span>
+            </div>
+            <iframe id="dom-preview" style="width:100%; min-height:200px; border:none; background:white;"></iframe>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <pre style="margin:0;"><code>&lt;h1 id="title"&gt;Original Title&lt;/h1&gt;
+&lt;button onclick="changeRed()"&gt;Make Red&lt;/button&gt;
+&lt;button onclick="changeBlue()"&gt;Make Blue&lt;/button&gt;
+
+&lt;script&gt;
+  function changeRed() {
+    document.getElementById("title").style.color = "red";
+    document.getElementById("title").textContent = "Red Title!";
+  }
+  function changeBlue() {
+    document.getElementById("title").style.color = "blue";
+    document.getElementById("title").textContent = "Blue Title!";
+  }
+&lt;/script&gt;</code></pre>
+        </div>
+      </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 5</h4>
+        <p>How do you change the text inside an element?</p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">element.innerHTML</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">element.textContent</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">element.change()</button>
         </div>
       </div>
     </div>
 
     <!-- LESSON 6 -->
-    <div class="lesson-section" id="lesson-6">
+    <div class="lesson-section" id="lesson-6" data-lesson="web-events">
       <div class="lesson-number">Lesson 6</div>
-      <h2>JavaScript: Make It Interactive</h2>
-      <p>JavaScript responds to user actions. Here's how to make a button do something:</p>
-
-      <div class="code-block">
-<pre><span class="comment">// Find the button on the page</span>
-<span class="keyword">const</span> button = document.querySelector(<span class="string">'button'</span>);
-
-<span class="comment">// When clicked, do this:</span>
-button.addEventListener(<span class="string">'click'</span>, () => {
-    alert(<span class="string">'You clicked me!'</span>);
-});
-
-<span class="comment">// Change text on the page</span>
-<span class="keyword">const</span> heading = document.querySelector(<span class="string">'h1'</span>);
-heading.textContent = <span class="string">'New Title!'</span>;
-heading.style.color = <span class="string">'red'</span>;</pre>
+      <h2>Events: Responding to Users</h2>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Common events</h4>
+            <p>Events are things users do: click, type, move mouse, scroll. JavaScript listens for these and reacts.</p>
+          </div>
+        </div>
       </div>
 
-      <div class="analogy-box">
-        <strong>🏠 Real Life:</strong> HTML is the light switch on the wall. CSS makes it look nice. JavaScript is the wiring that actually turns the light on when you flip the switch.
+      <table class="quick-ref">
+        <tr><th>Event</th><th>When it fires</th><th>How to use</th></tr>
+        <tr><td><code>onclick</code></td><td>User clicks</td><td><code>&lt;button onclick="func()"&gt;</code></td></tr>
+        <tr><td><code>onmouseover</code></td><td>Mouse enters element</td><td><code>&lt;div onmouseover="func()"&gt;</code></td></tr>
+        <tr><td><code>onkeydown</code></td><td>Key is pressed</td><td><code>document.onkeydown = func</code></td></tr>
+        <tr><td><code>onload</code></td><td>Page finishes loading</td><td><code>&lt;body onload="func()"&gt;</code></td></tr>
+      </table>
+
+      <div class="exercise-box">
+        <h4>✏️ Your Turn: Mouse Color Box</h4>
+        <p>Create a box that changes color when you hover over it:</p>
+        
+        <div class="code-runner" style="display:grid; grid-template-columns:1fr 1fr; gap:0;">
+          <div style="border-right:1px solid var(--border);">
+            <div class="code-runner-header">
+              <span>✏️ Code</span>
+              <button class="run-btn" onclick="updateCSSPreview('event-input', 'event-preview')">▶ Update</button>
+            </div>
+            <textarea class="code-input" id="event-input" spellcheck="false" style="min-height:200px;">&lt;style&gt;
+  #box {
+    width: 200px; height: 200px;
+    background: gray; margin: 20px auto;
+    display: flex; align-items: center;
+    justify-content: center; color: white;
+    font-size: 24px; transition: 0.3s;
+  }
+&lt;/style&gt;
+
+&lt;div id="box" onmouseover="goGreen()" onmouseout="goGray()"&gt;
+  Hover me!
+&lt;/div&gt;
+
+&lt;script&gt;
+  function goGreen() {
+    document.getElementById("box").style.background = "green";
+  }
+  function goGray() {
+    document.getElementById("box").style.background = "gray";
+  }
+&lt;/script&gt;</textarea>
+          </div>
+          <div>
+            <div class="code-runner-header">
+              <span>👁️ Result</span>
+            </div>
+            <iframe id="event-preview" style="width:100%; min-height:200px; border:none; background:white;"></iframe>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem; padding:1rem; background:var(--surface); border-radius:var(--radius-sm);">
+          <div style="color:var(--success); font-weight:600; margin-bottom:0.5rem;">✅ Answer:</div>
+          <pre style="margin:0;"><code>&lt;div id="box" onmouseover="goGreen()" onmouseout="goGray()"&gt;
+  Hover me!
+&lt;/div&gt;
+
+&lt;script&gt;
+  function goGreen() {
+    document.getElementById("box").style.background = "green";
+  }
+  function goGray() {
+    document.getElementById("box").style.background = "gray";
+  }
+&lt;/script&gt;</code></pre>
+        </div>
+      </div>
+
+      <div class="checkpoint">
+        <h4>🧠 Checkpoint 6</h4>
+        <p>Which event fires when the mouse enters an element?</p>
+        <div class="checkpoint-options">
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">onclick</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, true)">onmouseover</button>
+          <button class="checkpoint-option" onclick="checkAnswer(this, false)">onkeydown</button>
+        </div>
       </div>
     </div>
 
     <!-- LESSON 7 -->
-    <div class="lesson-section" id="lesson-7">
+    <div class="lesson-section" id="lesson-7" data-lesson="web-project">
       <div class="lesson-number">Lesson 7</div>
-      <h2>Project: Build a Counter</h2>
-      <p>A button that counts up when clicked — a classic first project:</p>
+      <h2>Project: Build a Todo List</h2>
+      <p>Combine everything! A todo list with add, complete, and delete:</p>
 
       <div class="code-runner" style="display:grid; grid-template-columns:1fr 1fr; gap:0;">
         <div style="border-right:1px solid var(--border);">
           <div class="code-runner-header">
             <span>✏️ Code</span>
-            <button class="run-btn" onclick="updateProjectPreview()">▶ Update</button>
+            <button class="run-btn" onclick="updateCSSPreview('todo-input', 'todo-preview')">▶ Update</button>
           </div>
-          <textarea class="code-input" id="project-input" spellcheck="false" style="min-height:250px;">&lt;style&gt;
-  body { font-family: Arial; text-align: center; padding: 40px; }
-  #counter { font-size: 64px; color: #333; margin: 20px; }
-  button { 
-    font-size: 20px; padding: 12px 24px; margin: 5px;
-    border: none; border-radius: 8px; cursor: pointer;
-  }
-  #up { background: #28a745; color: white; }
-  #down { background: #dc3545; color: white; }
-  #reset { background: #6c757d; color: white; }
+          <textarea class="code-input" id="todo-input" spellcheck="false" style="min-height:300px;">&lt;style&gt;
+  body { font-family: Arial; max-width: 400px; margin: 20px auto; }
+  input { padding: 10px; width: 70%; }
+  button { padding: 10px; }
+  li { padding: 8px; border-bottom: 1px solid #ddd; }
+  .done { text-decoration: line-through; color: gray; }
 &lt;/style&gt;
 
-&lt;h1&gt;Counter&lt;/h1&gt;
-&lt;div id="counter"&gt;0&lt;/div&gt;
-&lt;button id="up"&gt;+1&lt;/button&gt;
-&lt;button id="down"&gt;-1&lt;/button&gt;
-&lt;button id="reset"&gt;Reset&lt;/button&gt;
+&lt;h1&gt;My Todo List&lt;/h1&gt;
+&lt;input id="task" placeholder="Enter a task"&gt;
+&lt;button onclick="addTask()"&gt;Add&lt;/button&gt;
+&lt;ul id="list"&gt;&lt;/ul&gt;
 
 &lt;script&gt;
-  let count = 0;
-  const counter = document.getElementById('counter');
-  
-  document.getElementById('up').onclick = () =&gt; {
-    count++;
-    counter.textContent = count;
-  };
-  
-  document.getElementById('down').onclick = () =&gt; {
-    count--;
-    counter.textContent = count;
-  };
-  
-  document.getElementById('reset').onclick = () =&gt; {
-    count = 0;
-    counter.textContent = count;
-  };
+  function addTask() {
+    const task = document.getElementById("task").value;
+    if (task === "") return;
+    
+    const li = document.createElement("li");
+    li.textContent = task;
+    li.onclick = function() {
+      this.classList.toggle("done");
+    };
+    
+    document.getElementById("list").appendChild(li);
+    document.getElementById("task").value = "";
+  }
 &lt;/script&gt;</textarea>
         </div>
         <div>
           <div class="code-runner-header">
             <span>👁️ Result</span>
           </div>
-          <iframe id="project-preview" style="width:100%; min-height:250px; border:none; background:white;"></iframe>
+          <iframe id="todo-preview" style="width:100%; min-height:300px; border:none; background:white;"></iframe>
         </div>
       </div>
 
-      <div class="tip-box">
-        <strong>💡 Challenge:</strong> Add a "×2" button that doubles the count. Add a limit so it can't go below 0. Change the color when the number gets high!
+      <div class="callout" style="background:var(--success-dim); border-color:var(--success);">
+        <div class="callout-title" style="color:var(--success);">🎉 Congratulations!</div>
+        <p>You've completed the Web Development course. You now know HTML structure, CSS styling, and JavaScript interactivity.</p>
+        <p style="margin-top:0.5rem;"><strong>Next:</strong> Try the <a href="ai.html">AI & Machine Learning</a> path!</p>
       </div>
     </div>
 
@@ -302,27 +593,64 @@ heading.style.color = <span class="string">'red'</span>;</pre>
   </footer>
 
   <script>
-    function updatePreview() {
-      const html = document.getElementById('html-input').value;
-      document.getElementById('html-preview').innerHTML = html;
+    function updatePreview(inputId, previewId) {
+      const html = document.getElementById(inputId).value;
+      document.getElementById(previewId).innerHTML = html;
     }
 
-    function updateCSSPreview() {
-      const code = document.getElementById('css-input').value;
-      const iframe = document.getElementById('css-preview');
+    function updateCSSPreview(inputId, previewId) {
+      const code = document.getElementById(inputId).value;
+      const iframe = document.getElementById(previewId);
       iframe.srcdoc = code;
     }
 
-    function updateProjectPreview() {
-      const code = document.getElementById('project-input').value;
-      const iframe = document.getElementById('project-preview');
-      iframe.srcdoc = code;
+    // Init previews on load
+    window.addEventListener('load', () => {
+      updatePreview('profile-input', 'profile-preview');
+      updateCSSPreview('style-input', 'style-preview');
+      updateCSSPreview('counter-input', 'counter-preview');
+      updateCSSPreview('dom-input', 'dom-preview');
+      updateCSSPreview('event-input', 'event-preview');
+      updateCSSPreview('todo-input', 'todo-preview');
+    });
+
+    // Checkpoint handler
+    function checkAnswer(btn, isCorrect) {
+      const checkpoint = btn.closest('.checkpoint');
+      const options = checkpoint.querySelectorAll('.checkpoint-option');
+      options.forEach(opt => opt.disabled = true);
+      
+      if (isCorrect) {
+        btn.classList.add('correct');
+        btn.textContent += ' ✅';
+      } else {
+        btn.classList.add('wrong');
+        btn.textContent += ' ❌';
+        options.forEach(opt => {
+          if (opt.onclick.toString().includes('true')) {
+            opt.classList.add('correct');
+          }
+        });
+      }
     }
 
-    // Init previews
-    updatePreview();
-    updateCSSPreview();
-    updateProjectPreview();
+    // Progress bar
+    function updateProgress() {
+      const lessons = document.querySelectorAll('.lesson-section');
+      const dots = document.querySelectorAll('.lesson-progress-dot');
+      const scrollPos = window.scrollY + window.innerHeight / 2;
+      
+      lessons.forEach((lesson, i) => {
+        if (scrollPos >= lesson.offsetTop) {
+          dots[i].classList.add('done');
+          dots[i].classList.remove('current');
+          if (i + 1 < dots.length) {
+            dots[i + 1].classList.add('current');
+          }
+        }
+      });
+    }
+    window.addEventListener('scroll', updateProgress);
   </script>
 </body>
 </html>
